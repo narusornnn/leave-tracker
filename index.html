@@ -3,8 +3,8 @@
 <head data-k>
 <meta charset="utf-8" data-k>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" data-k>
-<title data-k>บันทึกการลางาน</title>
-<meta name="claude:search" content="เว็บแอปบันทึกวันลาและใบเตือนของพนักงาน ดีไซน์มินิมอลแบบกระจกมีแสงเงา เปลี่ยนโทนสว่างหรือมืดตามธีมของเครื่อง แถบเมนูด้านข้างเลื่อนซ่อนได้ เจ้าของเข้าสู่ระบบเพื่อบันทึกข้อมูลและจัดการพนักงาน เจ้าของสร้างบัญชีและกำหนดสิทธิ์ได้ Admin บันทึกการลาได้ทุกคน User ดูได้เฉพาะสถิติของรหัสพนักงานตัวเอง เลือกภาษาไทยหรือภาษาพม่าได้ และสลับโทนสว่างหรือมืดได้ ข้อมูลเก็บในฐานข้อมูลกลางจึงเห็นตรงกันทุกเครื่อง" data-k>
+<title data-k>สถิติการลา</title>
+<meta name="claude:search" content="สถิติการลา เว็บแอปบันทึกวันลาและใบเตือนของพนักงาน ดีไซน์มินิมอลแบบกระจกมีแสงเงา เปลี่ยนโทนสว่างหรือมืดตามธีมของเครื่อง แถบเมนูด้านข้างเลื่อนซ่อนได้ เจ้าของเข้าสู่ระบบเพื่อบันทึกข้อมูลและจัดการพนักงาน เจ้าของสร้างบัญชีและกำหนดสิทธิ์ได้ Admin บันทึกการลาได้ทุกคน User ดูได้เฉพาะสถิติของรหัสพนักงานตัวเอง มีหน้าตั้งค่าสำหรับเลือกภาษาไทยหรือพม่า โทนสว่างหรือมืด ดูเวอร์ชัน และลงชื่อออก ข้อมูลเก็บในฐานข้อมูลกลางจึงเห็นตรงกันทุกเครื่อง" data-k>
 <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)" data-k>
 <meta name="theme-color" content="#0c0c0b" media="(prefers-color-scheme: dark)" data-k>
 <link rel="icon" href="icon.svg" type="image/svg+xml" data-k>
@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest" data-k>
 <meta name="apple-mobile-web-app-capable" content="yes" data-k>
 <meta name="apple-mobile-web-app-status-bar-style" content="default" data-k>
-<meta name="apple-mobile-web-app-title" content="บันทึกการลา" data-k>
+<meta name="apple-mobile-web-app-title" content="สถิติการลา" data-k>
 <link rel="preconnect" href="https://fonts.googleapis.com" data-k>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Noto+Sans+Myanmar:wght@300;400;500;600&display=swap" rel="stylesheet" data-k>
 <style data-k>
@@ -70,7 +70,12 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:color-mix(in s
 .nv[aria-current]{color:var(--ink);font-weight:500;background:var(--solid);box-shadow:inset 0 1px 0 var(--hi),0 6px 18px -10px var(--sh)}
 .nv[aria-current]::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--gold);box-shadow:0 0 10px var(--gold)}
 .sfoot{margin-top:auto;display:flex;flex-direction:column;gap:4px;padding-top:14px;border-top:1px solid var(--line)}
-.prefs{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px 10px}
+.me{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 10px;border-radius:16px;border:1px solid transparent;background:none;text-align:start;color:var(--ink);transition:background .2s,border-color .2s}
+.me:hover{background:var(--soft);border-color:var(--line)}
+.me>svg{width:20px;height:20px;margin-left:auto;flex:none;fill:none;stroke:var(--mute);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s}
+.me:hover>svg{transform:rotate(60deg)}
+.me-t{min-width:0;line-height:1.3}.me-t b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.me-t small{font-size:12px;color:var(--mute)}
+.av.sm{width:36px;height:36px;font-size:13px;flex:none}
 .role{padding:4px 14px 8px;font-size:13px;color:var(--mute);line-height:1.5}
 .role b{display:block;color:var(--ink);font-size:14px}
 .role .em{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -89,7 +94,7 @@ main{margin-left:0;padding-inline:16px}
 </style>
 <div id="scrim"></div>
 <aside class="side" id="side">
-  <div class="brand"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#161614"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="118" y="134" width="64" height="64" rx="16" fill="#f4f1ea"/><path d="M134 166l14 14 22-26" stroke="#161614" stroke-width="12"/><path d="M224 166h170" stroke="#f4f1ea" stroke-width="22"/><rect x="118" y="224" width="64" height="64" rx="16" fill="#c9a66b"/><path d="M134 256l14 14 22-26" stroke="#161614" stroke-width="12"/><path d="M224 256h140" stroke="#f4f1ea" stroke-width="22"/><rect x="124" y="320" width="52" height="52" rx="13" stroke="#f4f1ea" stroke-opacity=".55" stroke-width="10"/><path d="M224 346h110" stroke="#f4f1ea" stroke-opacity=".55" stroke-width="22"/></g></svg><span>บันทึกการลา<small id="brand-sub">โหมดผู้ชม</small></span><button class="ib x2" id="close" type="button" aria-label="ซ่อนเมนู"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+  <div class="brand"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#161614"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="118" y="134" width="64" height="64" rx="16" fill="#f4f1ea"/><path d="M134 166l14 14 22-26" stroke="#161614" stroke-width="12"/><path d="M224 166h170" stroke="#f4f1ea" stroke-width="22"/><rect x="118" y="224" width="64" height="64" rx="16" fill="#c9a66b"/><path d="M134 256l14 14 22-26" stroke="#161614" stroke-width="12"/><path d="M224 256h140" stroke="#f4f1ea" stroke-width="22"/><rect x="124" y="320" width="52" height="52" rx="13" stroke="#f4f1ea" stroke-opacity=".55" stroke-width="10"/><path d="M224 346h110" stroke="#f4f1ea" stroke-opacity=".55" stroke-width="22"/></g></svg><span><span data-i="app">สถิติการลา</span><small id="brand-sub"></small></span><button class="ib x2" id="close" type="button" aria-label="ซ่อนเมนู"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div>
   <nav>
     <a class="nv" href="#entry" data-v="entry" data-own hidden><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>บันทึกข้อมูล</a>
     <a class="nv" href="#stats" data-v="stats"><svg viewBox="0 0 24 24"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg><span data-i="stats">สถิติการลา</span></a>
@@ -97,13 +102,11 @@ main{margin-left:0;padding-inline:16px}
     <a class="nv" href="#users" data-v="users" data-own hidden><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>ผู้ใช้งาน</a>
   </nav>
   <div class="sfoot">
-    <div class="prefs"><div class="lang" role="group" aria-label="ภาษา / ဘာသာစကား"><button type="button" data-lang="th">ไทย</button><button type="button" data-lang="my">မြန်မာ</button></div><button type="button" class="thm"></button></div>
-    <div class="role" id="role"></div>
-    <button class="nv" id="auth" type="button"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="auth-t">เข้าสู่ระบบเจ้าของ</span></button>
+    <button class="me" id="set-open" type="button" aria-label="ตั้งค่า"><span class="av sm" id="me-av"></span><span class="me-t"><b id="me-n"></b><small id="me-r"></small></span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
 </aside>
 <main>
-<div class="top"><button class="ib" id="open" type="button" aria-label="เปิดเมนู"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><span class="crumb" id="crumb"></span><span style="margin-left:auto;display:flex;gap:8px;align-items:center"><div class="lang" role="group" aria-label="ภาษา / ဘာသာစကား"><button type="button" data-lang="th">ไทย</button><button type="button" data-lang="my">မြန်မာ</button></div><button type="button" class="thm"></button></span></div>
+<div class="top"><button class="ib" id="open" type="button" aria-label="เปิดเมนู"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><span class="crumb" id="crumb"></span><button class="ib" id="set-open2" type="button" aria-label="ตั้งค่า" style="margin-left:auto"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
 
 <style>
 .egrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
@@ -302,7 +305,7 @@ main{margin-left:0;padding-inline:16px}
 </style>
 <div id="gate" hidden><div class="gtop"><div class="lang" role="group" aria-label="ภาษา / ဘာသာစကား"><button type="button" data-lang="th">ไทย</button><button type="button" data-lang="my">မြန်မာ</button></div><button type="button" class="thm"></button></div><div class="panel">
   <svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#161614"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="118" y="134" width="64" height="64" rx="16" fill="#f4f1ea"/><path d="M134 166l14 14 22-26" stroke="#161614" stroke-width="12"/><path d="M224 166h170" stroke="#f4f1ea" stroke-width="22"/><rect x="118" y="224" width="64" height="64" rx="16" fill="#c9a66b"/><path d="M134 256l14 14 22-26" stroke="#161614" stroke-width="12"/><path d="M224 256h140" stroke="#f4f1ea" stroke-width="22"/><rect x="124" y="320" width="52" height="52" rx="13" stroke="#f4f1ea" stroke-opacity=".55" stroke-width="10"/><path d="M224 346h110" stroke="#f4f1ea" stroke-opacity=".55" stroke-width="22"/></g></svg>
-  <h1 data-i="app">บันทึกการลา</h1>
+  <h1 data-i="app">สถิติการลา</h1>
   <p class="mute" style="margin:6px 0 0" data-i="gsub">เข้าสู่ระบบเพื่อดูข้อมูล</p>
   <form id="g-f" novalidate>
     <div class="field" style="margin-bottom:14px"><label for="g-u" data-i="user">ชื่อผู้ใช้</label><input type="text" id="g-u" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
@@ -311,6 +314,54 @@ main{margin-left:0;padding-inline:16px}
     <button class="btn pri" type="submit" id="g-go" style="width:100%" data-i="login">เข้าสู่ระบบ</button>
   </form>
   <p class="hint" data-i="ghint">ยังไม่มีบัญชี? ติดต่อเจ้าของเพื่อขอชื่อผู้ใช้และรหัสผ่าน</p>
+</div></div>
+<style>
+#set .panel{max-width:440px;padding:0;overflow-x:hidden;overflow-y:auto;max-height:calc(100vh - 32px);background:var(--solid)}
+.sh-h{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 0}
+.sh-h h2{margin:0;font-size:18px}
+.prof{display:flex;align-items:center;gap:14px;margin:16px 20px 6px;padding:16px;border-radius:18px;background:linear-gradient(135deg,rgb(201 166 107/.20),transparent 70%),var(--soft);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--hi)}
+.prof .av{width:52px;height:52px;font-size:18px}
+.prof b{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.prof small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:12px;font-weight:500;border-radius:999px;padding:1px 10px;margin-top:6px;background:linear-gradient(135deg,rgb(201 166 107/.38),rgb(201 166 107/.14));color:light-dark(#7a5a25,#e3c48e)}
+.grp2{padding:14px 20px;border-top:1px solid var(--line)}
+.grp2:first-of-type{border-top:0}
+.grp2 h3{margin:0 0 10px;font-size:13px;font-weight:400;color:var(--mute)}
+.seg3{display:grid;grid-template-columns:repeat(var(--n,2),1fr);background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:3px;gap:3px}
+.seg3 button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border:0;border-radius:11px;background:none;color:var(--mute);font-size:14px;transition:all .2s}
+.seg3 button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.seg3 button[aria-pressed=true]{background:var(--solid);color:var(--ink);font-weight:500;box-shadow:inset 0 1px 0 var(--hi),0 4px 12px -6px var(--sh)}
+.out{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:14px;border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);background:color-mix(in srgb,var(--warn) 8%,transparent);color:var(--warn);font-weight:500}
+.out svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ver{padding:16px 20px 20px;border-top:1px solid var(--line);background:var(--soft)}
+.ver-r{display:flex;align-items:center;gap:12px}
+.ver-r svg{width:34px;height:34px;border-radius:9px;flex:none}
+.ver-r b{font-size:14px}.ver-r small{display:block;font-size:12px;color:var(--mute)}
+.vpill{margin-left:auto;font:500 12px/1 ui-monospace,"SF Mono",Menlo,monospace;padding:6px 10px;border-radius:999px;background:var(--solid);border:1px solid var(--line);box-shadow:0 0 14px rgb(201 166 107/.25);color:var(--ink);white-space:nowrap}
+.ver details{margin-top:12px;font-size:13px}
+.ver summary{cursor:pointer;color:var(--mute);list-style:none;min-height:32px;display:flex;align-items:center;gap:6px}
+.ver summary::-webkit-details-marker{display:none}
+.ver summary::after{content:"›";transition:transform .2s}.ver details[open] summary::after{transform:rotate(90deg)}
+.cl{list-style:none;margin:6px 0 0;padding:0;border-left:1px solid var(--line);margin-left:6px}
+.cl li{position:relative;padding:4px 0 8px 16px;color:var(--mute);line-height:1.5}
+.cl li::before{content:"";position:absolute;left:-4px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--line)}
+.cl li:first-child::before{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.cl li b{color:var(--ink);font-weight:500;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;margin-right:6px}
+@media(max-width:600px){#set{place-items:end center;padding:0}#set .panel{max-width:none;border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom);max-height:92vh;overflow-y:auto;animation:up .3s cubic-bezier(.2,.8,.2,1)}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+</style>
+<div id="set" class="ov" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="set-h">
+  <div class="sh-h"><h2 id="set-h" data-i="settings">ตั้งค่า</h2><button class="x" id="set-x" type="button" aria-label="ปิด">×</button></div>
+  <div class="prof"><span class="av" id="pf-av"></span><div style="min-width:0"><b id="pf-n"></b><small id="pf-u"></small><span class="badge" id="pf-r"></span></div></div>
+  <div class="grp2"><h3 data-i="language">ภาษา</h3><div class="seg3 lang" role="group"><button type="button" data-lang="th">ไทย</button><button type="button" data-lang="my">မြန်မာ</button></div></div>
+  <div class="grp2"><h3 data-i="theme">โทนสี</h3><div class="seg3" style="--n:3" id="thm-seg"></div></div>
+  <div class="grp2" id="pf-sync-g"><h3 data-i="dbstat">สถานะฐานข้อมูล</h3><span id="sync" style="font-size:14px"></span></div>
+  <div class="grp2"><button class="out" id="auth" type="button"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg><span id="auth-t">ลงชื่อออก</span></button></div>
+  <div class="ver">
+    <div class="ver-r"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#161614"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="118" y="134" width="64" height="64" rx="16" fill="#f4f1ea"/><path d="M134 166l14 14 22-26" stroke="#161614" stroke-width="12"/><path d="M224 166h170" stroke="#f4f1ea" stroke-width="22"/><rect x="118" y="224" width="64" height="64" rx="16" fill="#c9a66b"/><path d="M134 256l14 14 22-26" stroke="#161614" stroke-width="12"/><path d="M224 256h140" stroke="#f4f1ea" stroke-width="22"/><rect x="124" y="320" width="52" height="52" rx="13" stroke="#f4f1ea" stroke-opacity=".55" stroke-width="10"/><path d="M224 346h110" stroke="#f4f1ea" stroke-opacity=".55" stroke-width="22"/></g></svg>
+      <div><b data-i="app">สถิติการลา</b><small id="ver-d"></small></div><span class="vpill" id="ver-p"></span></div>
+    <details id="ver-cl"><summary data-i="whatsnew">มีอะไรใหม่</summary><ul class="cl" id="cl"></ul></details>
+  </div>
 </div></div>
 <div id="toast" role="status"></div>
 </div>
@@ -348,18 +399,18 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 /* LANGUAGE + THEME */
 const L10N={
- th:{app:'บันทึกการลา',gsub:'เข้าสู่ระบบเพื่อดูข้อมูล',user:'ชื่อผู้ใช้',pass:'รหัสผ่าน',login:'เข้าสู่ระบบ',logging:'กำลังเข้าสู่ระบบ…',ghint:'ยังไม่มีบัญชี? ติดต่อเจ้าของเพื่อขอชื่อผู้ใช้และรหัสผ่าน',
+ th:{app:'สถิติการลา',gsub:'เข้าสู่ระบบเพื่อดูข้อมูล',user:'ชื่อผู้ใช้',pass:'รหัสผ่าน',login:'เข้าสู่ระบบ',logging:'กำลังเข้าสู่ระบบ…',ghint:'ยังไม่มีบัญชี? ติดต่อเจ้าของเพื่อขอชื่อผู้ใช้และรหัสผ่าน',
   needup:'กรุณาใส่ชื่อผู้ใช้และรหัสผ่าน',badup:'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง',net:'เชื่อมต่อไม่ได้ ตรวจสอบอินเทอร์เน็ต',signedin:'เข้าสู่ระบบแล้ว',
-  logout:'ออกจากระบบ',logoutq:'ออกจากระบบ?',cancel:'ยกเลิก',signedout:'ออกจากระบบแล้ว',expired:'เซสชันหมดอายุ กรุณาเข้าสู่ระบบอีกครั้ง',
+  logout:'ลงชื่อออก',logoutq:'ลงชื่อออกจากระบบ?',settings:'ตั้งค่า',language:'ภาษา',theme:'โทนสี',dbstat:'สถานะฐานข้อมูล',whatsnew:'มีอะไรใหม่',updated:'อัปเดตล่าสุด',cancel:'ยกเลิก',signedout:'ออกจากระบบแล้ว',expired:'เซสชันหมดอายุ กรุณาเข้าสู่ระบบอีกครั้ง',
   stats:'สถิติการลา',ssub:'เลือกพนักงานและช่วงวันที่ เพื่อดูวันลาและใบเตือน',ssubme:'เลือกช่วงวันที่ เพื่อดูวันลาและใบเตือนของคุณ',q:'รหัสพนักงานหรือชื่อ',qph:'พิมพ์รหัสหรือชื่อ',from:'ตั้งแต่วันที่',to:'ถึงวันที่',
   onlyme:'บัญชีนี้ดูได้เฉพาะข้อมูลของตัวเอง',leave:'วันลา',warn:'ใบเตือน',list:'รายการ',all:'ทั้งหมด',day:'วัน',time:'ครั้ง',half:'ครึ่งวัน',until:'ถึง',none:'ไม่มีรายการในช่วงนี้',
   alld:'ข้อมูลทั้งหมด',start:'เริ่มต้น',latest:'ล่าสุด',loading:'กำลังโหลดข้อมูล…',pick:'เลือกรหัสพนักงานหรือชื่อด้านบน',nomatch:'ไม่พบรหัสพนักงานที่ตรงกับบัญชีนี้',nomatch2:'ติดต่อเจ้าของให้ตั้งชื่อผู้ใช้เป็นรหัสพนักงานของคุณ',
   badrange:'วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม',loaderr:'ดึงข้อมูลจากฐานข้อมูลไม่ได้',notfound:'ไม่พบพนักงานนี้',many:n=>`พบ ${n} คน เลือกจากรายการหรือพิมพ์ให้เจาะจงขึ้น`,
   owner:'เจ้าของ',admin:'Admin',userR:'User',light:'โทนสว่าง',dark:'โทนมืด',auto:'ตามเครื่อง',
   types:{l1:'ลาพักร้อน',l2:'ลาป่วย',l3:'ลากิจ',l4:'ขาดงาน',w1:'วาจา',w2:'ลายลักษณ์อักษร',w3:'พักงาน'},wpre:'ใบเตือน'},
- my:{app:'ခွင့်မှတ်တမ်း',gsub:'အချက်အလက်ကြည့်ရန် အကောင့်ဝင်ပါ',user:'အသုံးပြုသူအမည်',pass:'စကားဝှက်',login:'အကောင့်ဝင်မည်',logging:'ဝင်နေသည်…',ghint:'အကောင့်မရှိသေးပါက အသုံးပြုသူအမည်နှင့် စကားဝှက်အတွက် ပိုင်ရှင်ထံ ဆက်သွယ်ပါ',
+ my:{app:'ခွင့်စာရင်းအင်း',gsub:'အချက်အလက်ကြည့်ရန် အကောင့်ဝင်ပါ',user:'အသုံးပြုသူအမည်',pass:'စကားဝှက်',login:'အကောင့်ဝင်မည်',logging:'ဝင်နေသည်…',ghint:'အကောင့်မရှိသေးပါက အသုံးပြုသူအမည်နှင့် စကားဝှက်အတွက် ပိုင်ရှင်ထံ ဆက်သွယ်ပါ',
   needup:'အသုံးပြုသူအမည်နှင့် စကားဝှက် ထည့်ပါ',badup:'အသုံးပြုသူအမည် သို့မဟုတ် စကားဝှက် မှားနေသည်',net:'ချိတ်ဆက်၍မရပါ။ အင်တာနက်ကို စစ်ဆေးပါ',signedin:'အကောင့်ဝင်ပြီးပါပြီ',
-  logout:'အကောင့်မှထွက်မည်',logoutq:'အကောင့်မှ ထွက်မည်လား?',cancel:'မလုပ်တော့ပါ',signedout:'အကောင့်မှ ထွက်ပြီးပါပြီ',expired:'အချိန်ကုန်သွားပါပြီ။ ပြန်လည်ဝင်ရောက်ပါ',
+  logout:'အကောင့်မှထွက်မည်',settings:'ဆက်တင်များ',language:'ဘာသာစကား',theme:'အရောင်ပုံစံ',dbstat:'ဒေတာဘေ့စ် အခြေအနေ',whatsnew:'အသစ်များ',updated:'နောက်ဆုံးအပ်ဒိတ်',logoutq:'အကောင့်မှ ထွက်မည်လား?',cancel:'မလုပ်တော့ပါ',signedout:'အကောင့်မှ ထွက်ပြီးပါပြီ',expired:'အချိန်ကုန်သွားပါပြီ။ ပြန်လည်ဝင်ရောက်ပါ',
   stats:'ခွင့်စာရင်းအင်း',ssub:'ခွင့်နှင့် သတိပေးစာများကို ကြည့်ရန် ဝန်ထမ်းနှင့် ရက်စွဲကို ရွေးပါ',ssubme:'သင်၏ ခွင့်နှင့် သတိပေးစာများကို ကြည့်ရန် ရက်စွဲကို ရွေးပါ',q:'ဝန်ထမ်းကုဒ် သို့မဟုတ် အမည်',qph:'ကုဒ် သို့မဟုတ် အမည် ရိုက်ထည့်ပါ',from:'စတင်ရက်',to:'ပြီးဆုံးရက်',
   onlyme:'ဤအကောင့်သည် မိမိ၏ အချက်အလက်ကိုသာ ကြည့်နိုင်သည်',leave:'ခွင့်ရက်',warn:'သတိပေးစာ',list:'မှတ်တမ်းများ',all:'အားလုံး',day:'ရက်',time:'ကြိမ်',half:'နေ့တစ်ဝက်',until:'အထိ',none:'ဤကာလတွင် မှတ်တမ်းမရှိပါ',
   alld:'အချက်အလက်အားလုံး',start:'အစ',latest:'နောက်ဆုံး',loading:'ဖွင့်နေသည်…',pick:'အပေါ်တွင် ဝန်ထမ်းကုဒ် သို့မဟုတ် အမည်ကို ရွေးပါ',nomatch:'ဤအကောင့်နှင့် ကိုက်ညီသော ဝန်ထမ်းကုဒ် မတွေ့ပါ',nomatch2:'သင်၏ ဝန်ထမ်းကုဒ်ကို အသုံးပြုသူအမည်အဖြစ် သတ်မှတ်ရန် ပိုင်ရှင်ထံ ဆက်သွယ်ပါ',
@@ -373,15 +424,20 @@ function applyLang(){document.documentElement.lang=LANG==='my'?'my':'th';
  for(const el of document.querySelectorAll('[data-i]'))el.textContent=tr(el.dataset.i);
  for(const el of document.querySelectorAll('[data-ip]'))el.placeholder=tr(el.dataset.ip);
  for(const el of document.querySelectorAll('.lang button'))el.setAttribute('aria-pressed',String(el.dataset.lang===LANG))}
-function setLang(l){LANG=l;LS.set('lv-lang',l);applyLang();if(AUTH()){rRole();render()}}
+function setLang(l){LANG=l;LS.set('lv-lang',l);applyLang();applyTheme();rVer();if(AUTH()){rRole();render()}}
 document.addEventListener('click',e=>{const b=e.target.closest('.lang button');if(b)setLang(b.dataset.lang)});
 const TH=['auto','light','dark'];let THEME=TH.includes(LS.get('lv-theme'))?LS.get('lv-theme'):'auto';
 const TICON={auto:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>',light:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',dark:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'};
-function applyTheme(){const r=document.documentElement;THEME==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',THEME);
+function applyTheme(){const r=document.documentElement;
+ const sg=document.getElementById('thm-seg');if(sg)sg.innerHTML=TH.map(k=>`<button type="button" data-th="${k}" aria-pressed="${k===THEME}">${TICON[k]}${tr(k)}</button>`).join('');THEME==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',THEME);
  for(const b of document.querySelectorAll('.thm')){b.innerHTML=TICON[THEME];b.setAttribute('aria-label',tr(THEME));b.title=tr(THEME)}
  const dk=THEME==='dark'||(THEME==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
  for(const m of document.querySelectorAll('meta[name=theme-color]'))m.content=dk?'#0c0c0b':'#f5f4f0'}
-document.addEventListener('click',e=>{const b=e.target.closest('.thm');if(!b)return;THEME=TH[(TH.indexOf(THEME)+1)%3];LS.set('lv-theme',THEME);applyTheme();toast(tr(THEME))});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-th]');if(s){THEME=s.dataset.th;LS.set('lv-theme',THEME);applyTheme();return}const b=e.target.closest('.thm');if(!b)return;THEME=TH[(TH.indexOf(THEME)+1)%3];LS.set('lv-theme',THEME);applyTheme();toast(tr(THEME))});
+const APP={v:'1.5.0',date:'2026-12-12'};
+const CHANGES=[['1.5.0','หน้าตั้งค่า รวมภาษา โทนสี และลงชื่อออก · เปลี่ยนชื่อเป็นสถิติการลา'],['1.4.0','ภาษาพม่า และโหมดสว่าง/มืด'],['1.3.0','สิทธิ์ Admin / User ผูกกับรหัสพนักงาน'],['1.2.0','บัญชีผู้ใช้ และฐานข้อมูลกลาง Supabase'],['1.1.0','ดีไซน์ใหม่ และ sidebar เลื่อนซ่อนได้'],['1.0.0','เวอร์ชันแรก บันทึกการลาและใบเตือน']];
+function rVer(){const p=document.getElementById('ver-p');if(!p)return;p.textContent='v'+APP.v;$('#ver-d').textContent=tr('updated')+' '+th(APP.date);
+ $('#cl').innerHTML=CHANGES.map(([v,t])=>`<li><b>v${v}</b>${esc(t)}</li>`).join('');$('#ver-cl').hidden=LANG!=='th'}
 applyLang();applyTheme();
 
 /* toast + confirm */
@@ -442,15 +498,21 @@ const RN={get owner(){return tr('owner')},get admin(){return tr('admin')},get us
 function rRole(){
  for(const a of document.querySelectorAll('[data-own]'))a.hidden=a.dataset.v==='entry'?!CANREC():!OWNER;
  const who=OWNER?(sess&&sess.email||''):vs?(vs.display_name||vs.username):'';
+ const name=OWNER?(sess&&sess.email||'').split('@')[0]:vs?(vs.display_name||vs.username):'',sub=OWNER?(sess&&sess.email||''):vs?'@'+vs.username:'';
+ const pa=ROLE()==='owner'?PAL[0]:ROLE()==='admin'?PAL[4]:PAL[1],avs=`--a:${pa[0]};--b:${pa[1]}`,ii=name?esc(ini({first:name,last:''})):'';
  $('#brand-sub').textContent=RN[ROLE()]||'';
- $('#role').innerHTML=`<b>${RN[ROLE()]||''}</b><span class="em">${esc(who)}</span>${CANREC()?'<span id="sync"></span>':''}`;
- $('#auth-t').textContent=tr('logout');$('#auth').setAttribute('aria-label',tr('logout'));
+ for(const [a,n,r] of [['#me-av','#me-n','#me-r'],['#pf-av','#pf-n','#pf-r']]){const av=$(a);av.setAttribute('style',avs);av.innerHTML=ii;$(n).textContent=name;$(r).textContent=RN[ROLE()]||''}
+ $('#pf-u').textContent=sub;$('#pf-sync-g').hidden=!CANREC();
+ $('#auth-t').textContent=tr('logout');
  $('#gate').hidden=AUTH();document.documentElement.classList.toggle('locked',!AUTH());status()}
 function signOut(msg){const t=sess&&sess.access_token,v=vs&&vs.token;
  keepSess(null);OWNER=false;vs=null;LS.del('lv-vt');LS.del('lv-cache');D={emps:[],recs:[]};LOADED=false;U=null;UI={};keepUI();sq.value='';
  location.hash='';rRole();render();$('#g-p').value='';if(msg)toast(msg);
  if(t)authReq('logout',{},t).catch(()=>{});if(v)rpc('viewer_logout',{p_token:v}).catch(()=>{})}
-$('#auth').onclick=()=>{$('#m-no').textContent=tr('cancel');ask(tr('logoutq'),tr('logout'),()=>{$('#m-no').textContent='ยกเลิก';signOut(tr('signedout'))})};
+const openSet=()=>{rVer();$('#set').hidden=false;status();$('#set-x').focus()},closeSet=()=>{$('#set').hidden=true};
+$('#set-open').onclick=openSet;$('#set-open2').onclick=openSet;$('#set-x').onclick=closeSet;
+$('#set').addEventListener('click',e=>{if(e.target.id==='set')closeSet()});
+$('#auth').onclick=()=>{closeSet();$('#m-no').textContent=tr('cancel');ask(tr('logoutq'),tr('logout'),()=>{$('#m-no').textContent='ยกเลิก';signOut(tr('signedout'))})};
 $('#m-no').addEventListener('click',()=>{$('#m-no').textContent='ยกเลิก'});
 $('#g-f').addEventListener('submit',async e=>{e.preventDefault();const u=$('#g-u').value.trim(),pw=$('#g-p').value;
  if(!u||!pw){$('#g-err').textContent=tr('needup');return}
@@ -615,7 +677,7 @@ function render(){const v=cur();
  if(v==='entry')rEntry();else if(v==='stats')rStats();else if(v==='users')rUsers();else rStaff();
  status()}
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#modal').hidden)$('#m-no').click();else if(mq.matches&&app.classList.contains('open'))setNav(false)});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#modal').hidden)$('#m-no').click();else if(!$('#set').hidden)closeSet();else if(mq.matches&&app.classList.contains('open'))setNav(false)});
 rRole();render();load();
 }
 </script>
