@@ -63,3 +63,8 @@ insert into employees (id, code, first_name, last_name, sort) values
 ('e29','T692460','MAUNG SHAN','',29),
 ('e30','T6946510','SOE LIN HTIKE','',30)
 on conflict (id) do nothing;
+
+-- เปิดสิทธิ์ให้แอปเข้าถึงตาราง (จำเป็นสำหรับโปรเจกต์ที่ไม่เปิด Data API ให้ตารางใหม่อัตโนมัติ)
+grant usage on schema public to anon, authenticated;
+grant select on public.employees, public.leave_records to anon, authenticated;
+grant insert, update, delete on public.employees, public.leave_records to authenticated;
