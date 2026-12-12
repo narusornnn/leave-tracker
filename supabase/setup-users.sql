@@ -76,7 +76,8 @@ begin
 end $$;
 
 -- เจ้าของจัดการผู้ใช้ (ต้องล็อกอินบัญชีเจ้าของใน Supabase Auth)
-create or replace function public.admin_list_users()
+drop function if exists public.admin_list_users();
+create function public.admin_list_users()
 returns table (id uuid, username text, display_name text, active boolean, created_at timestamptz, last_login timestamptz)
 language plpgsql security definer set search_path = public as $$
 begin
