@@ -4,7 +4,7 @@
 <meta charset="utf-8" data-k>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" data-k>
 <title data-k>สถิติการลา</title>
-<meta name="claude:search" content="สถิติการลา เว็บแอปบันทึกวันลาและใบเตือนของพนักงาน ดีไซน์มินิมอลแบบกระจกมีแสงเงา เปลี่ยนโทนสว่างหรือมืดตามธีมของเครื่อง แถบเมนูด้านข้างเลื่อนซ่อนได้ เจ้าของเข้าสู่ระบบเพื่อบันทึกข้อมูลและจัดการพนักงาน เจ้าของสร้างบัญชีและกำหนดสิทธิ์ได้ Admin บันทึกการลาได้ทุกคน User ดูได้เฉพาะสถิติของรหัสพนักงานตัวเอง ใบเตือนเห็นเฉพาะเจ้าของ มีปุ่มดูตั้งแต่ 1 มกราคมถึงวันนี้ มีหน้าตั้งค่าสำหรับเลือกภาษาไทยหรือพม่า โทนสว่างหรือมืด ดูเวอร์ชัน และลงชื่อออก ข้อมูลเก็บในฐานข้อมูลกลางจึงเห็นตรงกันทุกเครื่อง" data-k>
+<meta name="claude:search" content="สถิติการลา เว็บแอปบันทึกวันลาและใบเตือนของพนักงาน ดีไซน์มินิมอลแบบกระจกมีแสงเงา เปลี่ยนโทนสว่างหรือมืดตามธีมของเครื่อง แถบเมนูด้านข้างเลื่อนซ่อนได้ เจ้าของเข้าสู่ระบบเพื่อบันทึกข้อมูลและจัดการพนักงาน เจ้าของสร้างบัญชีและกำหนดสิทธิ์ได้ Admin บันทึกการลาได้ทุกคน User ดูได้เฉพาะสถิติของรหัสพนักงานตัวเอง ใบเตือนเห็นเฉพาะเจ้าของ มีปฏิทินวันลารายเดือนแสดงจุดสีและจำนวนคนที่ลาแต่ละวัน มีปุ่มดูตั้งแต่ 1 มกราคมถึงวันนี้ มีหน้าตั้งค่าสำหรับเลือกภาษาไทยหรือพม่า โทนสว่างหรือมืด ดูเวอร์ชัน และลงชื่อออก ข้อมูลเก็บในฐานข้อมูลกลางจึงเห็นตรงกันทุกเครื่อง" data-k>
 <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)" data-k>
 <meta name="theme-color" content="#0c0c0b" media="(prefers-color-scheme: dark)" data-k>
 <link rel="icon" href="icon.svg" type="image/svg+xml" data-k>
@@ -44,7 +44,7 @@ button{cursor:pointer}
 .tp{display:inline-flex;align-items:center;gap:7px;font-weight:400;white-space:nowrap}
 .tp i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent),0 0 10px color-mix(in srgb,var(--c) 60%,transparent)}
 label,.fl{display:block;font-size:14px;font-weight:400;color:var(--mute);margin:0 0 6px}
-select,input[type=date],input[type=text],input[type=search],input[type=password],input[type=email],textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);font-weight:400;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none}
+select,input[type=date],input[type=month],input[type=text],input[type=search],input[type=password],input[type=email],textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);font-weight:400;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none}
 select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:38px}
 input:disabled{opacity:.75}
 select:focus,input:focus,textarea:focus{outline:none;border-color:color-mix(in srgb,var(--gold) 70%,transparent);background:var(--solid);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 18%,transparent)}
@@ -98,6 +98,7 @@ main{margin-left:0;padding-inline:16px}
   <nav>
     <a class="nv" href="#entry" data-v="entry" data-own hidden><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>บันทึกข้อมูล</a>
     <a class="nv" href="#stats" data-v="stats"><svg viewBox="0 0 24 24"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg><span data-i="stats">สถิติการลา</span></a>
+    <a class="nv" href="#cal" data-v="cal"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r=".8" fill="currentColor"/><circle cx="12" cy="14.5" r=".8" fill="currentColor"/><circle cx="15.5" cy="14.5" r=".8" fill="currentColor"/></svg><span data-i="cal">ปฏิทินวันลา</span></a>
     <a class="nv" href="#staff" data-v="staff" data-own hidden><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/></svg>รายชื่อพนักงาน</a>
     <a class="nv" href="#users" data-v="users" data-own hidden><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>ผู้ใช้งาน</a>
   </nav>
@@ -221,6 +222,51 @@ main{margin-left:0;padding-inline:16px}
   </div>
   <div class="panel" id="s-out"></div>
 </section>
+<style>
+.cbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
+.cnav{display:flex;align-items:center;gap:6px}
+.cbar h2{margin:0;font-size:22px;min-width:9em}
+.cbar input[type=month]{width:auto;min-width:170px;min-height:42px;padding:6px 12px}
+.cbar .tm{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--soft);font-size:14px}
+.cbar .tm[aria-pressed=true]{background:linear-gradient(135deg,rgb(201 166 107/.28),rgb(201 166 107/.10));border-color:rgb(201 166 107/.5);font-weight:500}
+.wk,.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wk div{text-align:center;font-size:13px;color:var(--mute);padding:2px 0 8px}
+.wk div:first-child,.cd.sun .dn{color:var(--warn)}
+.cd{position:relative;min-height:92px;padding:8px;border-radius:14px;border:1px solid var(--line);background:var(--soft);text-align:start;display:flex;flex-direction:column;gap:4px;transition:all .2s;color:var(--ink)}
+.cd:hover{background:var(--solid);transform:translateY(-1px);box-shadow:0 10px 22px -16px var(--sh)}
+.cd.out{opacity:.35;pointer-events:none;background:none}
+.cd .dn{font-size:14px;font-weight:500;line-height:1}
+.cd.today .dn{display:inline-grid;place-items:center;width:26px;height:26px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--gold);color:#161614;box-shadow:0 0 12px rgb(201 166 107/.6)}
+.cd.has{background:linear-gradient(160deg,color-mix(in srgb,var(--c0) 14%,var(--soft)),var(--soft) 70%)}
+.cd.sel{border-color:var(--gold);box-shadow:0 0 0 3px rgb(201 166 107/.18)}
+.dots{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:auto}
+.dt{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.dt i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px color-mix(in srgb,var(--c) 70%,transparent)}
+.clg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.clg b{font-weight:500;margin-left:4px}
+#c-det{margin-top:16px}
+#c-det h3{margin:0 0 4px;font-size:18px;font-weight:500}
+.crow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.crow:first-of-type{border-top:0}
+.crow .nm{font-weight:500;line-height:1.3}
+.crow small{display:block;font-size:13px;color:var(--mute)}
+@media(max-width:600px){.wk,.cg{gap:3px}.cd{min-height:64px;padding:5px 4px;border-radius:10px}.cd .dn{font-size:13px}.dots{gap:2px 5px}.dt{font-size:12px;gap:2px}.dt i{width:7px;height:7px}.cbar h2{font-size:19px;min-width:0;flex:1}.cd.today .dn{width:22px;height:22px;margin:-3px 0 0 -2px}}
+</style>
+<section id="v-cal" hidden>
+  <div class="hd"><h1 data-i="cal">ปฏิทินวันลา</h1><p data-i="calsub">แตะวันที่เพื่อดูว่ามีใครลาอะไรบ้าง</p></div>
+  <div class="panel">
+    <div class="cbar">
+      <div class="cnav"><button class="ib" id="c-prev" type="button" aria-label="เดือนก่อน"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="ib" id="c-next" type="button" aria-label="เดือนถัดไป"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+      <h2 id="c-title"></h2>
+      <div style="display:flex;gap:8px;margin-left:auto;flex-wrap:wrap"><input type="month" id="c-month" aria-label="เลือกเดือน"><button class="tm" id="c-today" type="button" data-i="thismonth">เดือนนี้</button></div>
+    </div>
+    <div class="wk" id="c-wk"></div>
+    <div class="cg" id="c-grid"></div>
+    <div class="clg" id="c-leg"></div>
+  </div>
+  <div class="panel" id="c-det" hidden></div>
+</section>
+
 
 <style>
 .sform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr) auto auto;gap:10px;align-items:end}
@@ -409,7 +455,7 @@ const L10N={
  th:{app:'สถิติการลา',gsub:'เข้าสู่ระบบเพื่อดูข้อมูล',user:'ชื่อผู้ใช้',pass:'รหัสผ่าน',login:'เข้าสู่ระบบ',logging:'กำลังเข้าสู่ระบบ…',ghint:'ยังไม่มีบัญชี? ติดต่อเจ้าของเพื่อขอชื่อผู้ใช้และรหัสผ่าน',
   needup:'กรุณาใส่ชื่อผู้ใช้และรหัสผ่าน',badup:'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง',net:'เชื่อมต่อไม่ได้ ตรวจสอบอินเทอร์เน็ต',signedin:'เข้าสู่ระบบแล้ว',
   logout:'ลงชื่อออก',logoutq:'ลงชื่อออกจากระบบ?',settings:'ตั้งค่า',language:'ภาษา',theme:'โทนสี',dbstat:'สถานะฐานข้อมูล',whatsnew:'มีอะไรใหม่',updated:'อัปเดตล่าสุด',cancel:'ยกเลิก',signedout:'ออกจากระบบแล้ว',expired:'เซสชันหมดอายุ กรุณาเข้าสู่ระบบอีกครั้ง',
-  stats:'สถิติการลา',ssub:'เลือกพนักงานและช่วงวันที่ เพื่อดูวันลาและใบเตือน',ssubme:'เลือกช่วงวันที่ เพื่อดูวันลาและใบเตือนของคุณ',ssubL:'เลือกพนักงานและช่วงวันที่ เพื่อดูวันลา',ssubmeL:'เลือกช่วงวันที่ เพื่อดูวันลาของคุณ',ytd:'1 ม.ค. – วันนี้',q:'รหัสพนักงานหรือชื่อ',qph:'พิมพ์รหัสหรือชื่อ',from:'ตั้งแต่วันที่',to:'ถึงวันที่',
+  stats:'สถิติการลา',ssub:'เลือกพนักงานและช่วงวันที่ เพื่อดูวันลาและใบเตือน',ssubme:'เลือกช่วงวันที่ เพื่อดูวันลาและใบเตือนของคุณ',ssubL:'เลือกพนักงานและช่วงวันที่ เพื่อดูวันลา',ssubmeL:'เลือกช่วงวันที่ เพื่อดูวันลาของคุณ',ytd:'1 ม.ค. – วันนี้',cal:'ปฏิทินวันลา',calsub:'แตะวันที่เพื่อดูว่ามีใครลาอะไรบ้าง',thismonth:'เดือนนี้',ppl:'คน',noleave:'ไม่มีการลาในวันนี้',monthtot:'รวมทั้งเดือน',wd:['อา','จ','อ','พ','พฤ','ศ','ส'],mon:['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'],q:'รหัสพนักงานหรือชื่อ',qph:'พิมพ์รหัสหรือชื่อ',from:'ตั้งแต่วันที่',to:'ถึงวันที่',
   onlyme:'บัญชีนี้ดูได้เฉพาะข้อมูลของตัวเอง',leave:'วันลา',warn:'ใบเตือน',list:'รายการ',all:'ทั้งหมด',day:'วัน',time:'ครั้ง',half:'ครึ่งวัน',until:'ถึง',none:'ไม่มีรายการในช่วงนี้',
   alld:'ข้อมูลทั้งหมด',start:'เริ่มต้น',latest:'ล่าสุด',loading:'กำลังโหลดข้อมูล…',pick:'เลือกรหัสพนักงานหรือชื่อด้านบน',nomatch:'ไม่พบรหัสพนักงานที่ตรงกับบัญชีนี้',nomatch2:'ติดต่อเจ้าของให้ตั้งชื่อผู้ใช้เป็นรหัสพนักงานของคุณ',
   badrange:'วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม',loaderr:'ดึงข้อมูลจากฐานข้อมูลไม่ได้',notfound:'ไม่พบพนักงานนี้',many:n=>`พบ ${n} คน เลือกจากรายการหรือพิมพ์ให้เจาะจงขึ้น`,
@@ -418,7 +464,7 @@ const L10N={
  my:{app:'ခွင့်စာရင်းအင်း',gsub:'အချက်အလက်ကြည့်ရန် အကောင့်ဝင်ပါ',user:'အသုံးပြုသူအမည်',pass:'စကားဝှက်',login:'အကောင့်ဝင်မည်',logging:'ဝင်နေသည်…',ghint:'အကောင့်မရှိသေးပါက အသုံးပြုသူအမည်နှင့် စကားဝှက်အတွက် ပိုင်ရှင်ထံ ဆက်သွယ်ပါ',
   needup:'အသုံးပြုသူအမည်နှင့် စကားဝှက် ထည့်ပါ',badup:'အသုံးပြုသူအမည် သို့မဟုတ် စကားဝှက် မှားနေသည်',net:'ချိတ်ဆက်၍မရပါ။ အင်တာနက်ကို စစ်ဆေးပါ',signedin:'အကောင့်ဝင်ပြီးပါပြီ',
   logout:'အကောင့်မှထွက်မည်',settings:'ဆက်တင်များ',language:'ဘာသာစကား',theme:'အရောင်ပုံစံ',dbstat:'ဒေတာဘေ့စ် အခြေအနေ',whatsnew:'အသစ်များ',updated:'နောက်ဆုံးအပ်ဒိတ်',logoutq:'အကောင့်မှ ထွက်မည်လား?',cancel:'မလုပ်တော့ပါ',signedout:'အကောင့်မှ ထွက်ပြီးပါပြီ',expired:'အချိန်ကုန်သွားပါပြီ။ ပြန်လည်ဝင်ရောက်ပါ',
-  stats:'ခွင့်စာရင်းအင်း',ssub:'ခွင့်နှင့် သတိပေးစာများကို ကြည့်ရန် ဝန်ထမ်းနှင့် ရက်စွဲကို ရွေးပါ',ssubme:'သင်၏ ခွင့်နှင့် သတိပေးစာများကို ကြည့်ရန် ရက်စွဲကို ရွေးပါ',ssubL:'ခွင့်ရက်များကို ကြည့်ရန် ဝန်ထမ်းနှင့် ရက်စွဲကို ရွေးပါ',ssubmeL:'သင်၏ ခွင့်ရက်များကို ကြည့်ရန် ရက်စွဲကို ရွေးပါ',ytd:'ဇန်နဝါရီ ၁ – ယနေ့',q:'ဝန်ထမ်းကုဒ် သို့မဟုတ် အမည်',qph:'ကုဒ် သို့မဟုတ် အမည် ရိုက်ထည့်ပါ',from:'စတင်ရက်',to:'ပြီးဆုံးရက်',
+  stats:'ခွင့်စာရင်းအင်း',ssub:'ခွင့်နှင့် သတိပေးစာများကို ကြည့်ရန် ဝန်ထမ်းနှင့် ရက်စွဲကို ရွေးပါ',ssubme:'သင်၏ ခွင့်နှင့် သတိပေးစာများကို ကြည့်ရန် ရက်စွဲကို ရွေးပါ',ssubL:'ခွင့်ရက်များကို ကြည့်ရန် ဝန်ထမ်းနှင့် ရက်စွဲကို ရွေးပါ',ssubmeL:'သင်၏ ခွင့်ရက်များကို ကြည့်ရန် ရက်စွဲကို ရွေးပါ',ytd:'ဇန်နဝါရီ ၁ – ယနေ့',cal:'ခွင့်ပြက္ခဒိန်',calsub:'မည်သူ ဘာခွင့်ယူသည်ကို ကြည့်ရန် ရက်စွဲကို နှိပ်ပါ',thismonth:'ယခုလ',ppl:'ဦး',noleave:'ဤနေ့တွင် ခွင့်ယူသူ မရှိပါ',monthtot:'တစ်လလုံး စုစုပေါင်း',wd:['နွေ','လာ','ဂါ','ဟူး','တေး','ကြာ','နေ'],mon:['ဇန်နဝါရီ','ဖေဖော်ဝါရီ','မတ်','ဧပြီ','မေ','ဇွန်','ဇူလိုင်','ဩဂုတ်','စက်တင်ဘာ','အောက်တိုဘာ','နိုဝင်ဘာ','ဒီဇင်ဘာ'],q:'ဝန်ထမ်းကုဒ် သို့မဟုတ် အမည်',qph:'ကုဒ် သို့မဟုတ် အမည် ရိုက်ထည့်ပါ',from:'စတင်ရက်',to:'ပြီးဆုံးရက်',
   onlyme:'ဤအကောင့်သည် မိမိ၏ အချက်အလက်ကိုသာ ကြည့်နိုင်သည်',leave:'ခွင့်ရက်',warn:'သတိပေးစာ',list:'မှတ်တမ်းများ',all:'အားလုံး',day:'ရက်',time:'ကြိမ်',half:'နေ့တစ်ဝက်',until:'အထိ',none:'ဤကာလတွင် မှတ်တမ်းမရှိပါ',
   alld:'အချက်အလက်အားလုံး',start:'အစ',latest:'နောက်ဆုံး',loading:'ဖွင့်နေသည်…',pick:'အပေါ်တွင် ဝန်ထမ်းကုဒ် သို့မဟုတ် အမည်ကို ရွေးပါ',nomatch:'ဤအကောင့်နှင့် ကိုက်ညီသော ဝန်ထမ်းကုဒ် မတွေ့ပါ',nomatch2:'သင်၏ ဝန်ထမ်းကုဒ်ကို အသုံးပြုသူအမည်အဖြစ် သတ်မှတ်ရန် ပိုင်ရှင်ထံ ဆက်သွယ်ပါ',
   badrange:'ပြီးဆုံးရက်သည် စတင်ရက်ထက် စောလို့မရပါ',loaderr:'အချက်အလက် ဖွင့်၍မရပါ',notfound:'ဤဝန်ထမ်းကို မတွေ့ပါ',many:n=>`ဝန်ထမ်း ${n} ဦး တွေ့သည်။ စာရင်းမှ ရွေးပါ`,
@@ -441,8 +487,8 @@ function applyTheme(){const r=document.documentElement;
  const dk=THEME==='dark'||(THEME==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
  for(const m of document.querySelectorAll('meta[name=theme-color]'))m.content=dk?'#0c0c0b':'#f5f4f0'}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-th]');if(s){THEME=s.dataset.th;LS.set('lv-theme',THEME);applyTheme();return}const b=e.target.closest('.thm');if(!b)return;THEME=TH[(TH.indexOf(THEME)+1)%3];LS.set('lv-theme',THEME);applyTheme();toast(tr(THEME))});
-const APP={v:'1.6.0',date:'2026-12-12'};
-const CHANGES=[['1.6.0','ซ่อนข้อมูลใบเตือนจาก Admin และ User · ปุ่ม 1 ม.ค. – วันนี้ ในสถิติการลา'],['1.5.0','หน้าตั้งค่า รวมภาษา โทนสี และลงชื่อออก · เปลี่ยนชื่อเป็นสถิติการลา'],['1.4.0','ภาษาพม่า และโหมดสว่าง/มืด'],['1.3.0','สิทธิ์ Admin / User ผูกกับรหัสพนักงาน'],['1.2.0','บัญชีผู้ใช้ และฐานข้อมูลกลาง Supabase'],['1.1.0','ดีไซน์ใหม่ และ sidebar เลื่อนซ่อนได้'],['1.0.0','เวอร์ชันแรก บันทึกการลาและใบเตือน']];
+const APP={v:'1.7.0',date:'2026-12-12'};
+const CHANGES=[['1.7.0','ปฏิทินวันลา ดูการลารายวันของแต่ละเดือน (ทุกสิทธิ์ · ไทย/พม่า)'],['1.6.0','ซ่อนข้อมูลใบเตือนจาก Admin และ User · ปุ่ม 1 ม.ค. – วันนี้ ในสถิติการลา'],['1.5.0','หน้าตั้งค่า รวมภาษา โทนสี และลงชื่อออก · เปลี่ยนชื่อเป็นสถิติการลา'],['1.4.0','ภาษาพม่า และโหมดสว่าง/มืด'],['1.3.0','สิทธิ์ Admin / User ผูกกับรหัสพนักงาน'],['1.2.0','บัญชีผู้ใช้ และฐานข้อมูลกลาง Supabase'],['1.1.0','ดีไซน์ใหม่ และ sidebar เลื่อนซ่อนได้'],['1.0.0','เวอร์ชันแรก บันทึกการลาและใบเตือน']];
 function rVer(){const p=document.getElementById('ver-p');if(!p)return;p.textContent='v'+APP.v;$('#ver-d').textContent=tr('updated')+' '+th(APP.date);
  $('#cl').innerHTML=CHANGES.map(([v,t])=>`<li><b>v${v}</b>${esc(t)}</li>`).join('');$('#ver-cl').hidden=LANG!=='th'}
 applyLang();applyTheme();
@@ -654,6 +700,36 @@ addEventListener('touchstart',e=>{const t=e.touches[0];const o=app.classList.con
 addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=Math.abs(t.clientY-ty);tx=null;if(dy>60)return;
  if(dx>60&&!app.classList.contains('open'))setNav(true);else if(dx<-60&&app.classList.contains('open'))setNav(false)},{passive:true});
 
+/* CALENDAR (all roles) */
+const ym=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
+const CM=()=>/^\d{4}-\d{2}$/.test(UI.cm||'')?UI.cm:ym(now);
+const shiftM=(s,n)=>{const[y,m]=s.split('-').map(Number);return ym(new Date(y,m-1+n,1))};
+const longDay=s=>{const d=new Date(dn(s)*864e5);return LANG==='my'?d.getUTCDate()+' '+tr('mon')[d.getUTCMonth()]+' '+d.getUTCFullYear():d.getUTCDate()+' '+tr('mon')[d.getUTCMonth()]+' '+(d.getUTCFullYear()+543)};
+function onDay(s){const n=dn(s);return D.recs.filter(r=>vis(r)&&dn(r.start)<=n&&dn(r.end)>=n&&EMP(r.emp))}
+function rCal(){const m=CM(),[y,mo]=m.split('-').map(Number);
+ $('#c-title').textContent=tr('mon')[mo-1]+' '+(LANG==='my'?y:y+543);$('#c-month').value=m;$('#c-today').setAttribute('aria-pressed',String(m===ym(now)));
+ $('#c-wk').innerHTML=tr('wd').map(w=>`<div>${w}</div>`).join('');
+ if(!LOADED){$('#c-grid').innerHTML='';$('#c-leg').innerHTML=LOADING_();return}
+ const first=new Date(y,mo-1,1),start=new Date(y,mo-1,1-first.getDay()),tot={};let cells='';
+ for(let i=0;i<42;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),s=iso(d),inM=d.getMonth()===mo-1;
+  if(i>=35&&!inM&&d.getDay()===0)break;
+  const R=inM?onDay(s):[],by={};for(const r of R){(by[r.type]=by[r.type]||new Set()).add(r.emp)}
+  const ks=T.map(t=>t.k).filter(k=>by[k]);if(inM)for(const k of ks)tot[k]=(tot[k]||0)+by[k].size;
+  cells+=`<button type="button" class="cd${inM?'':' out'}${d.getDay()===0?' sun':''}${s===TODAY?' today':''}${ks.length?' has':''}${UI.cd===s?' sel':''}" data-d="${s}" style="--c0:${ks.length?TY[ks[0]].c:'transparent'}" aria-label="${longDay(s)}${R.length?' · '+R.length+' '+tr('ppl'):''}"><span class="dn">${d.getDate()}</span>${ks.length?`<span class="dots">${ks.map(k=>`<span class="dt" style="--c:${TY[k].c}"><i></i>${by[k].size}</span>`).join('')}</span>`:''}</button>`}
+ $('#c-grid').innerHTML=cells;
+ const tk=T.map(t=>t.k).filter(k=>vis({type:k}));
+ $('#c-leg').innerHTML=`<span class="mute">${tr('monthtot')}</span>`+tk.map(k=>`<span class="tp" style="--c:${TY[k].c}"><i></i>${TY[k].g==='w'?tr('wpre'):''}${tn(k)}<b>${tot[k]||0}</b></span>`).join('');
+ rCalDet()}
+function rCalDet(){const s=UI.cd,box=$('#c-det');if(!s||s.slice(0,7)!==CM()){box.hidden=true;return}
+ const R=onDay(s).sort((a,b)=>T.findIndex(t=>t.k===a.type)-T.findIndex(t=>t.k===b.type));
+ box.hidden=false;
+ box.innerHTML=`<h3>${longDay(s)}</h3><p class="mute" style="margin:0 0 8px;font-size:14px">${R.length?new Set(R.map(r=>r.emp)).size+' '+tr('ppl'):tr('noleave')}</p>`+R.map((r,i)=>{const e=EMP(r.emp),p=PAL[D.emps.indexOf(e)%PAL.length];return `<div class="crow"><div class="av sm" style="--a:${p[0]};--b:${p[1]}">${esc(ini(e))}</div><div><div class="nm">${esc(nm(e))}</div><small>${esc(e.code)}${r.start!==r.end?' · '+rng(r.start,r.end):''}${r.note?' · '+esc(r.note):''}</small></div><div style="text-align:end">${chip(r.type)}<small>${unit(r)}</small></div></div>`}).join('')}
+$('#c-grid').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;UI.cd=UI.cd===b.dataset.d?null:b.dataset.d;keepUI();rCal();if(UI.cd&&matchMedia('(max-width:860px)').matches)$('#c-det').scrollIntoView({behavior:'smooth',block:'nearest'})});
+$('#c-prev').onclick=()=>{UI.cm=shiftM(CM(),-1);keepUI();rCal()};
+$('#c-next').onclick=()=>{UI.cm=shiftM(CM(),1);keepUI();rCal()};
+$('#c-today').onclick=()=>{UI.cm=ym(now);UI.cd=TODAY;keepUI();rCal()};
+$('#c-month').addEventListener('change',e=>{if(e.target.value){UI.cm=e.target.value;keepUI();rCal()}});
+
 /* USERS (owner) */
 let U=null,uEdit=null;
 const uu={u:$('#u-user'),n:$('#u-name'),p:$('#u-pass'),a:$('#u-active'),r:$('#u-role')};
@@ -680,14 +756,14 @@ $('#u-list').addEventListener('click',e=>{const ed=e.target.closest('[data-ued]'
  if(rm){const x=U.find(y=>y.id===rm.dataset.urm);ask(`ลบผู้ใช้ ${x.username}? ผู้ใช้นี้จะเข้าระบบไม่ได้อีก`,'ลบผู้ใช้',async()=>{try{await rpc('admin_delete_user',{p_id:x.id});if(uEdit===x.id)uReset();await uLoad();toast('ลบผู้ใช้แล้ว')}catch(er){toast('ลบไม่สำเร็จ: '+er.message)}})}});
 
 /* ROUTER */
-const V=['entry','stats','staff','users'];
-const cur=()=>{const h=location.hash.slice(1),r=ROLE();if(r==='owner')return V.includes(h)?h:'entry';if(r==='admin')return h==='stats'?'stats':'entry';return 'stats'};
+const V=['entry','stats','cal','staff','users'];
+const cur=()=>{const h=location.hash.slice(1),r=ROLE();if(r==='owner')return V.includes(h)?h:'entry';if(r==='admin')return h==='stats'||h==='cal'?h:'entry';return h==='cal'?'cal':'stats'};
 function render(){const v=cur();
  for(const x of V)$('#v-'+x).hidden=x!==v;
  for(const a of document.querySelectorAll('.side nav a'))a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  $('#crumb').textContent=RN[ROLE()]||'';
  if(mq.matches)setNav(false);
- if(v==='entry')rEntry();else if(v==='stats')rStats();else if(v==='users')rUsers();else rStaff();
+ if(v==='entry')rEntry();else if(v==='stats')rStats();else if(v==='users')rUsers();else if(v==='cal')rCal();else rStaff();
  status()}
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#modal').hidden)$('#m-no').click();else if(!$('#set').hidden)closeSet();else if(mq.matches&&app.classList.contains('open'))setNav(false)});
