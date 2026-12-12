@@ -68,12 +68,14 @@ begin
   if u.role = 'admin' then
     return json_build_object('role', u.role,
       'employees', (select coalesce(json_agg(e order by e.sort, e.code), '[]'::json) from public.employees e),
-      'records', (select coalesce(json_agg(r order by r.start_date desc), '[]'::json) from public.leave_records r));
+      'records', (select coalesce(json_agg(r order by r.start_date desc), '[]'::json) from public.leave_records r
+                   where r.type in ('l1','l2','l3','l4')));
   end if;
   return json_build_object('role', u.role,
     'employees', (select coalesce(json_agg(e), '[]'::json) from public.employees e where lower(e.code) = lower(u.username)),
     'records', (select coalesce(json_agg(r order by r.start_date desc), '[]'::json) from public.leave_records r
-                 join public.employees e on e.id = r.emp_id where lower(e.code) = lower(u.username)));
+                 join public.employees e on e.id = r.emp_id
+                 where lower(e.code) = lower(u.username) and r.type in ('l1','l2','l3','l4')));
 end $$;
 
 create or replace function public.staff_add_record(p_token text, p_id text, p_emp_id text, p_type text,
@@ -81,7 +83,7 @@ create or replace function public.staff_add_record(p_token text, p_id text, p_em
 returns void language plpgsql security definer set search_path = public as $$
 declare u public.app_users := public.session_user_row(p_token);
 begin
-  if u.role <> 'admin' then raise exception 'not_allowed'; end if;
+  if u.role <> 'admin' or p_type not in ('l1','l2','l3','l4') then raise exception 'not_allowed'; end if;
   insert into public.leave_records(id, emp_id, type, start_date, end_date, half, note)
     values (p_id, p_emp_id, p_type, p_start, p_end, coalesce(p_half, false), coalesce(p_note, ''));
 end $$;
@@ -91,7 +93,7 @@ returns void language plpgsql security definer set search_path = public as $$
 declare u public.app_users := public.session_user_row(p_token);
 begin
   if u.role <> 'admin' then raise exception 'not_allowed'; end if;
-  delete from public.leave_records where id = p_id;
+  delete from public.leave_records where id = p_id and type in ('l1','l2','l3','l4');
 end $$;
 
 drop function if exists public.admin_list_users();

@@ -148,8 +148,8 @@ main{margin-left:0;padding-inline:16px}
           <label class="opt" style="--c:#ffc000"><input type="radio" name="type" value="l3"><span>ลากิจ</span></label>
           <label class="opt" style="--c:#e8221b"><input type="radio" name="type" value="l4"><span>ขาดงาน</span></label>
         </div>
-        <p class="gl" style="margin-top:16px">ใบเตือน</p>
-        <div class="opts">
+        <p class="gl wgrp" style="margin-top:16px">ใบเตือน</p>
+        <div class="opts wgrp">
           <label class="opt" style="--c:#ffe600"><input type="radio" name="type" value="w1"><span>วาจา</span></label>
           <label class="opt" style="--c:#ffc000"><input type="radio" name="type" value="w2"><span>ลายลักษณ์อักษร</span></label>
           <label class="opt" style="--c:#e8221b"><input type="radio" name="type" value="w3"><span>พักงาน</span></label>
@@ -203,6 +203,12 @@ main{margin-left:0;padding-inline:16px}
 .tl .d{font-weight:500;font-size:15px;line-height:1.4}
 .tl .d small{display:block;font-weight:300;color:var(--mute)}
 .tl p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.pre{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.pre button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:14px;transition:all .2s}
+.pre button svg{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round}
+.pre button:hover{background:var(--solid)}
+.pre button[aria-pressed=true]{background:linear-gradient(135deg,rgb(201 166 107/.28),rgb(201 166 107/.10));border-color:rgb(201 166 107/.5);font-weight:500;box-shadow:0 0 0 3px rgb(201 166 107/.12)}
+.bars.one{grid-template-columns:1fr}
 .lh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
 </style>
 <section id="v-stats" hidden>
@@ -211,6 +217,7 @@ main{margin-left:0;padding-inline:16px}
     <div><label for="s-q" data-i="q">รหัสพนักงานหรือชื่อ</label><input type="search" id="s-q" list="s-dl" placeholder="พิมพ์รหัสหรือชื่อ" data-ip="qph" autocomplete="off"><datalist id="s-dl"></datalist><p class="err" id="s-err" style="margin:6px 0 0;min-height:0"></p><p class="uh" id="s-hint" style="min-height:0"></p></div>
     <div><label for="s-from" data-i="from">ตั้งแต่วันที่</label><input type="date" id="s-from"></div>
     <div><label for="s-to" data-i="to">ถึงวันที่</label><input type="date" id="s-to"></div>
+    <div class="pre" id="s-pre"><button type="button" data-p="ytd"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span data-i="ytd">1 ม.ค. – วันนี้</span></button></div>
   </div>
   <div class="panel" id="s-out"></div>
 </section>
@@ -402,7 +409,7 @@ const L10N={
  th:{app:'สถิติการลา',gsub:'เข้าสู่ระบบเพื่อดูข้อมูล',user:'ชื่อผู้ใช้',pass:'รหัสผ่าน',login:'เข้าสู่ระบบ',logging:'กำลังเข้าสู่ระบบ…',ghint:'ยังไม่มีบัญชี? ติดต่อเจ้าของเพื่อขอชื่อผู้ใช้และรหัสผ่าน',
   needup:'กรุณาใส่ชื่อผู้ใช้และรหัสผ่าน',badup:'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง',net:'เชื่อมต่อไม่ได้ ตรวจสอบอินเทอร์เน็ต',signedin:'เข้าสู่ระบบแล้ว',
   logout:'ลงชื่อออก',logoutq:'ลงชื่อออกจากระบบ?',settings:'ตั้งค่า',language:'ภาษา',theme:'โทนสี',dbstat:'สถานะฐานข้อมูล',whatsnew:'มีอะไรใหม่',updated:'อัปเดตล่าสุด',cancel:'ยกเลิก',signedout:'ออกจากระบบแล้ว',expired:'เซสชันหมดอายุ กรุณาเข้าสู่ระบบอีกครั้ง',
-  stats:'สถิติการลา',ssub:'เลือกพนักงานและช่วงวันที่ เพื่อดูวันลาและใบเตือน',ssubme:'เลือกช่วงวันที่ เพื่อดูวันลาและใบเตือนของคุณ',q:'รหัสพนักงานหรือชื่อ',qph:'พิมพ์รหัสหรือชื่อ',from:'ตั้งแต่วันที่',to:'ถึงวันที่',
+  stats:'สถิติการลา',ssub:'เลือกพนักงานและช่วงวันที่ เพื่อดูวันลาและใบเตือน',ssubme:'เลือกช่วงวันที่ เพื่อดูวันลาและใบเตือนของคุณ',ssubL:'เลือกพนักงานและช่วงวันที่ เพื่อดูวันลา',ssubmeL:'เลือกช่วงวันที่ เพื่อดูวันลาของคุณ',ytd:'1 ม.ค. – วันนี้',q:'รหัสพนักงานหรือชื่อ',qph:'พิมพ์รหัสหรือชื่อ',from:'ตั้งแต่วันที่',to:'ถึงวันที่',
   onlyme:'บัญชีนี้ดูได้เฉพาะข้อมูลของตัวเอง',leave:'วันลา',warn:'ใบเตือน',list:'รายการ',all:'ทั้งหมด',day:'วัน',time:'ครั้ง',half:'ครึ่งวัน',until:'ถึง',none:'ไม่มีรายการในช่วงนี้',
   alld:'ข้อมูลทั้งหมด',start:'เริ่มต้น',latest:'ล่าสุด',loading:'กำลังโหลดข้อมูล…',pick:'เลือกรหัสพนักงานหรือชื่อด้านบน',nomatch:'ไม่พบรหัสพนักงานที่ตรงกับบัญชีนี้',nomatch2:'ติดต่อเจ้าของให้ตั้งชื่อผู้ใช้เป็นรหัสพนักงานของคุณ',
   badrange:'วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม',loaderr:'ดึงข้อมูลจากฐานข้อมูลไม่ได้',notfound:'ไม่พบพนักงานนี้',many:n=>`พบ ${n} คน เลือกจากรายการหรือพิมพ์ให้เจาะจงขึ้น`,
@@ -411,7 +418,7 @@ const L10N={
  my:{app:'ခွင့်စာရင်းအင်း',gsub:'အချက်အလက်ကြည့်ရန် အကောင့်ဝင်ပါ',user:'အသုံးပြုသူအမည်',pass:'စကားဝှက်',login:'အကောင့်ဝင်မည်',logging:'ဝင်နေသည်…',ghint:'အကောင့်မရှိသေးပါက အသုံးပြုသူအမည်နှင့် စကားဝှက်အတွက် ပိုင်ရှင်ထံ ဆက်သွယ်ပါ',
   needup:'အသုံးပြုသူအမည်နှင့် စကားဝှက် ထည့်ပါ',badup:'အသုံးပြုသူအမည် သို့မဟုတ် စကားဝှက် မှားနေသည်',net:'ချိတ်ဆက်၍မရပါ။ အင်တာနက်ကို စစ်ဆေးပါ',signedin:'အကောင့်ဝင်ပြီးပါပြီ',
   logout:'အကောင့်မှထွက်မည်',settings:'ဆက်တင်များ',language:'ဘာသာစကား',theme:'အရောင်ပုံစံ',dbstat:'ဒေတာဘေ့စ် အခြေအနေ',whatsnew:'အသစ်များ',updated:'နောက်ဆုံးအပ်ဒိတ်',logoutq:'အကောင့်မှ ထွက်မည်လား?',cancel:'မလုပ်တော့ပါ',signedout:'အကောင့်မှ ထွက်ပြီးပါပြီ',expired:'အချိန်ကုန်သွားပါပြီ။ ပြန်လည်ဝင်ရောက်ပါ',
-  stats:'ခွင့်စာရင်းအင်း',ssub:'ခွင့်နှင့် သတိပေးစာများကို ကြည့်ရန် ဝန်ထမ်းနှင့် ရက်စွဲကို ရွေးပါ',ssubme:'သင်၏ ခွင့်နှင့် သတိပေးစာများကို ကြည့်ရန် ရက်စွဲကို ရွေးပါ',q:'ဝန်ထမ်းကုဒ် သို့မဟုတ် အမည်',qph:'ကုဒ် သို့မဟုတ် အမည် ရိုက်ထည့်ပါ',from:'စတင်ရက်',to:'ပြီးဆုံးရက်',
+  stats:'ခွင့်စာရင်းအင်း',ssub:'ခွင့်နှင့် သတိပေးစာများကို ကြည့်ရန် ဝန်ထမ်းနှင့် ရက်စွဲကို ရွေးပါ',ssubme:'သင်၏ ခွင့်နှင့် သတိပေးစာများကို ကြည့်ရန် ရက်စွဲကို ရွေးပါ',ssubL:'ခွင့်ရက်များကို ကြည့်ရန် ဝန်ထမ်းနှင့် ရက်စွဲကို ရွေးပါ',ssubmeL:'သင်၏ ခွင့်ရက်များကို ကြည့်ရန် ရက်စွဲကို ရွေးပါ',ytd:'ဇန်နဝါရီ ၁ – ယနေ့',q:'ဝန်ထမ်းကုဒ် သို့မဟုတ် အမည်',qph:'ကုဒ် သို့မဟုတ် အမည် ရိုက်ထည့်ပါ',from:'စတင်ရက်',to:'ပြီးဆုံးရက်',
   onlyme:'ဤအကောင့်သည် မိမိ၏ အချက်အလက်ကိုသာ ကြည့်နိုင်သည်',leave:'ခွင့်ရက်',warn:'သတိပေးစာ',list:'မှတ်တမ်းများ',all:'အားလုံး',day:'ရက်',time:'ကြိမ်',half:'နေ့တစ်ဝက်',until:'အထိ',none:'ဤကာလတွင် မှတ်တမ်းမရှိပါ',
   alld:'အချက်အလက်အားလုံး',start:'အစ',latest:'နောက်ဆုံး',loading:'ဖွင့်နေသည်…',pick:'အပေါ်တွင် ဝန်ထမ်းကုဒ် သို့မဟုတ် အမည်ကို ရွေးပါ',nomatch:'ဤအကောင့်နှင့် ကိုက်ညီသော ဝန်ထမ်းကုဒ် မတွေ့ပါ',nomatch2:'သင်၏ ဝန်ထမ်းကုဒ်ကို အသုံးပြုသူအမည်အဖြစ် သတ်မှတ်ရန် ပိုင်ရှင်ထံ ဆက်သွယ်ပါ',
   badrange:'ပြီးဆုံးရက်သည် စတင်ရက်ထက် စောလို့မရပါ',loaderr:'အချက်အလက် ဖွင့်၍မရပါ',notfound:'ဤဝန်ထမ်းကို မတွေ့ပါ',many:n=>`ဝန်ထမ်း ${n} ဦး တွေ့သည်။ စာရင်းမှ ရွေးပါ`,
@@ -434,8 +441,8 @@ function applyTheme(){const r=document.documentElement;
  const dk=THEME==='dark'||(THEME==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
  for(const m of document.querySelectorAll('meta[name=theme-color]'))m.content=dk?'#0c0c0b':'#f5f4f0'}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-th]');if(s){THEME=s.dataset.th;LS.set('lv-theme',THEME);applyTheme();return}const b=e.target.closest('.thm');if(!b)return;THEME=TH[(TH.indexOf(THEME)+1)%3];LS.set('lv-theme',THEME);applyTheme();toast(tr(THEME))});
-const APP={v:'1.5.0',date:'2026-12-12'};
-const CHANGES=[['1.5.0','หน้าตั้งค่า รวมภาษา โทนสี และลงชื่อออก · เปลี่ยนชื่อเป็นสถิติการลา'],['1.4.0','ภาษาพม่า และโหมดสว่าง/มืด'],['1.3.0','สิทธิ์ Admin / User ผูกกับรหัสพนักงาน'],['1.2.0','บัญชีผู้ใช้ และฐานข้อมูลกลาง Supabase'],['1.1.0','ดีไซน์ใหม่ และ sidebar เลื่อนซ่อนได้'],['1.0.0','เวอร์ชันแรก บันทึกการลาและใบเตือน']];
+const APP={v:'1.6.0',date:'2026-12-12'};
+const CHANGES=[['1.6.0','ซ่อนข้อมูลใบเตือนจาก Admin และ User · ปุ่ม 1 ม.ค. – วันนี้ ในสถิติการลา'],['1.5.0','หน้าตั้งค่า รวมภาษา โทนสี และลงชื่อออก · เปลี่ยนชื่อเป็นสถิติการลา'],['1.4.0','ภาษาพม่า และโหมดสว่าง/มืด'],['1.3.0','สิทธิ์ Admin / User ผูกกับรหัสพนักงาน'],['1.2.0','บัญชีผู้ใช้ และฐานข้อมูลกลาง Supabase'],['1.1.0','ดีไซน์ใหม่ และ sidebar เลื่อนซ่อนได้'],['1.0.0','เวอร์ชันแรก บันทึกการลาและใบเตือน']];
 function rVer(){const p=document.getElementById('ver-p');if(!p)return;p.textContent='v'+APP.v;$('#ver-d').textContent=tr('updated')+' '+th(APP.date);
  $('#cl').innerHTML=CHANGES.map(([v,t])=>`<li><b>v${v}</b>${esc(t)}</li>`).join('');$('#ver-cl').hidden=LANG!=='th'}
 applyLang();applyTheme();
@@ -494,6 +501,8 @@ let OWNER=!!sess,vs=null;try{vs=JSON.parse(LS.get('lv-vt')||'null')}catch(e){}
 const AUTH=()=>OWNER||!!vs;
 const ROLE=()=>OWNER?'owner':vs?(vs.role==='admin'?'admin':'user'):'';
 const CANREC=()=>ROLE()==='owner'||ROLE()==='admin';
+const SHOWW=()=>ROLE()==='owner';
+const vis=r=>SHOWW()||TY[r.type].g==='l';
 const RN={get owner(){return tr('owner')},get admin(){return tr('admin')},get user(){return tr('userR')}};
 function rRole(){
  for(const a of document.querySelectorAll('[data-own]'))a.hidden=a.dataset.v==='entry'?!CANREC():!OWNER;
@@ -543,9 +552,11 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();
  fe.note.value='';fe.half.checked=false;
  run(()=>D.recs.push(r),()=>recAdd(r),()=>{D.recs=D.recs.filter(x=>x!==r)},`บันทึก${TY[t].g==='w'?'ใบเตือน':''}${TY[t].n} · ${nm(em)}`)});
 function rEntry(){const v=fe.emp.value;
+ for(const x of document.querySelectorAll('.wgrp'))x.hidden=!SHOWW();
+ if(!SHOWW()){const c=$('#f input[name=type]:checked');if(c&&TY[c.value].g==='w')c.checked=false}
  fe.emp.innerHTML='<option value="">เลือกพนักงาน</option>'+D.emps.map(e=>`<option value="${esc(e.id)}">${esc(e.code)} · ${esc(nm(e))}</option>`).join('');
  fe.emp.value=EMP(v)?v:'';
- const L=[...D.recs].sort((a,b)=>b.ts-a.ts).slice(0,10);
+ const L=D.recs.filter(vis).sort((a,b)=>b.ts-a.ts).slice(0,10);
  $('#recent').innerHTML=L.length?L.map(r=>{const e=EMP(r.emp);return `<li><div><div class="who">${esc(e?nm(e):'(ลบแล้ว)')}${r.sample?'<span class="tag">ตัวอย่าง</span>':''}</div><div class="when">${chip(r.type)} · ${rng(r.start,r.end)} · ${unit(r)}</div></div><button class="x" data-del="${esc(r.id)}" aria-label="ลบรายการ">×</button></li>`}).join(''):'<li class="mute">ยังไม่มีการบันทึก</li>';
  const im=localImport();
  $('#e-sample').innerHTML=im.recs.length||im.emps.length?`<div class="note"><span>พบข้อมูลที่เคยบันทึกไว้ในเครื่องนี้ ${im.recs.length} รายการ${im.emps.length?` และพนักงานใหม่ ${im.emps.length} คน`:''}</span><button type="button" id="s-imp">ย้ายขึ้นฐานข้อมูล</button></div>`:'';
@@ -571,13 +582,14 @@ if(UI.sel&&EMP(UI.sel))sq.value=opt(EMP(UI.sel));
 function pick(){const q=sq.value.trim().toLowerCase();if(!q)return null;
  const m=D.emps.find(e=>opt(e).toLowerCase()===q||e.code.toLowerCase()===q);if(m)return m;
  const L=D.emps.filter(e=>e.code.toLowerCase().includes(q)||nm(e).toLowerCase().includes(q));return L.length===1?L[0]:L.length?L:null}
-const counts=(id,a,b)=>{const c=Object.fromEntries(T.map(t=>[t.k,0]));for(const r of D.recs)if(r.emp===id)c[r.type]+=amt(r,a,b);return c};
+const counts=(id,a,b)=>{const c=Object.fromEntries(T.map(t=>[t.k,0]));for(const r of D.recs)if(r.emp===id&&vis(r))c[r.type]+=amt(r,a,b);return c};
 const rlabel=(a,b)=>!a&&!b?tr('alld'):(a?th(a):tr('start'))+' – '+(b?th(b):tr('latest'));
 const LOADING='<div class="empty">กำลังโหลดข้อมูล…</div>';
 const LOADING_=()=>`<div class="empty">${tr('loading')}</div>`;
 function rStats(){const a=sf.value,b=st.value,me=ROLE()==='user';
  sq.disabled=me;if(me){const own=D.emps[0];sq.value=own?opt(own):(vs?vs.username:'')}
- $('#s-hint').textContent=me?tr('onlyme'):'';$('#s-sub').textContent=tr(me?'ssubme':'ssub');
+ $('#s-hint').textContent=me?tr('onlyme'):'';const W=SHOWW();$('#s-sub').textContent=tr(W?(me?'ssubme':'ssub'):(me?'ssubmeL':'ssubL'));
+ for(const x of document.querySelectorAll('#s-pre button'))x.setAttribute('aria-pressed',String(x.dataset.p==='ytd'&&sf.value===iso(new Date(now.getFullYear(),0,1))&&st.value===TODAY));
  $('#s-dl').innerHTML=D.emps.map(e=>`<option value="${esc(opt(e))}"></option>`).join('');
  const p=pick(),e=p&&!Array.isArray(p)?p:null;
  UI.from=a;UI.to=b;UI.sel=e?e.id:null;keepUI();
@@ -589,16 +601,17 @@ function rStats(){const a=sf.value,b=st.value,me=ROLE()==='user';
  if(!D.emps.length){out.innerHTML='<div class="empty">ยังไม่มีรายชื่อพนักงานในฐานข้อมูล</div>';return}
  if(!e){out.innerHTML=`<div class="empty"><div class="orb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>${tr('pick')}</div>`;return}
  if(a&&b&&b<a){out.innerHTML=`<div class="empty">${tr('badrange')}</div>`;return}
- const c=counts(e.id,a,b),f=UI.df||'all';
+ const c=counts(e.id,a,b),f=W?(UI.df||'all'):'l';
  const ld=['l1','l2','l3','l4'].reduce((s,k)=>s+c[k],0),wd=['w1','w2','w3'].reduce((s,k)=>s+c[k],0);
  const mx=Math.max(1,...T.map(t=>c[t.k]));
  const bar=t=>`<div class="bar${c[t.k]?'':' z'}"><span>${tn(t.k)}</span><div class="tr"><i style="--c:${t.c};width:${c[t.k]/mx*100}%"></i></div><b>${c[t.k]?num(c[t.k])+' '+(t.g==='w'?tr('time'):tr('day')):'–'}</b></div>`;
  const L=D.recs.filter(r=>r.emp===e.id&&ov(r,a,b)&&(f==='all'||TY[r.type].g===f)).sort((x,y)=>y.start.localeCompare(x.start));
- out.innerHTML=`<div class="who2"><div><div class="mute" style="font-size:14px">${esc(e.code)} · ${rlabel(a,b)}</div><h2>${esc(nm(e))}</h2></div><div class="big"><div><b>${num(ld)}</b>${tr('leave')}</div><div class="${wd?'w':''}"><b>${wd}</b>${tr('warn')}</div></div></div>
- <div class="bars"><div><h3>${tr('leave')}</h3>${T.filter(t=>t.g==='l').map(bar).join('')}</div><div><h3>${tr('warn')}</h3>${T.filter(t=>t.g==='w').map(bar).join('')}</div></div>
- <div class="lh"><h2 style="margin:0">${tr('list')}</h2><div class="seg" id="d-seg">${[['all',tr('all')],['l',tr('leave')],['w',tr('warn')]].map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${k===f}">${n}</button>`).join('')}</div></div>
+ out.innerHTML=`<div class="who2"><div><div class="mute" style="font-size:14px">${esc(e.code)} · ${rlabel(a,b)}</div><h2>${esc(nm(e))}</h2></div><div class="big"><div><b>${num(ld)}</b>${tr('leave')}</div>${W?`<div class="${wd?'w':''}"><b>${wd}</b>${tr('warn')}</div>`:''}</div></div>
+ <div class="bars${W?'':' one'}"><div><h3>${tr('leave')}</h3>${T.filter(t=>t.g==='l').map(bar).join('')}</div>${W?`<div><h3>${tr('warn')}</h3>${T.filter(t=>t.g==='w').map(bar).join('')}</div>`:''}</div>
+ <div class="lh"><h2 style="margin:0">${tr('list')}</h2>${W?`<div class="seg" id="d-seg">${[['all',tr('all')],['l',tr('leave')],['w',tr('warn')]].map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${k===f}">${n}</button>`).join('')}</div>`:''}</div>
  <ul class="tl">${L.length?L.map(r=>`<li><div class="d">${th(r.start)}${r.end!==r.start?`<small>${LANG==='my'?th(r.end)+' '+tr('until'):tr('until')+' '+th(r.end)}</small>`:''}</div><div>${chip(r.type)} <span class="mute" style="font-size:14px">· ${unit(r)}</span>${r.note?`<p>${esc(r.note)}</p>`:''}</div></li>`).join(''):`<li class="mute" style="display:block">${tr('none')}</li>`}</ul>`}
 for(const el of [sf,st,sq])el.addEventListener('input',rStats);
+$('#s-pre').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if(b.dataset.p==='ytd'){sf.value=iso(new Date(now.getFullYear(),0,1));st.value=TODAY}rStats()});
 $('#s-out').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;UI.df=b.dataset.f;keepUI();rStats()});
 
 /* STAFF */
