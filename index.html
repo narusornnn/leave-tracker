@@ -4,7 +4,7 @@
 <meta charset="utf-8" data-k>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" data-k>
 <title data-k>บันทึกการลางาน</title>
-<meta name="claude:search" content="เว็บแอปบันทึกวันลาและใบเตือนของพนักงาน ดีไซน์มินิมอลแบบกระจกมีแสงเงา เปลี่ยนโทนสว่างหรือมืดตามธีมของเครื่อง แถบเมนูด้านข้างเลื่อนซ่อนได้ เจ้าของเข้าสู่ระบบเพื่อบันทึกข้อมูลและจัดการพนักงาน ผู้ชมทั่วไปดูได้เฉพาะสถิติการลารายคนตามช่วงวันที่" data-k>
+<meta name="claude:search" content="เว็บแอปบันทึกวันลาและใบเตือนของพนักงาน ดีไซน์มินิมอลแบบกระจกมีแสงเงา เปลี่ยนโทนสว่างหรือมืดตามธีมของเครื่อง แถบเมนูด้านข้างเลื่อนซ่อนได้ เจ้าของเข้าสู่ระบบเพื่อบันทึกข้อมูลและจัดการพนักงาน ผู้ชมทั่วไปดูได้เฉพาะสถิติการลารายคนตามช่วงวันที่ ข้อมูลเก็บในฐานข้อมูลกลางจึงเห็นตรงกันทุกเครื่อง" data-k>
 <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)" data-k>
 <meta name="theme-color" content="#0c0c0b" media="(prefers-color-scheme: dark)" data-k>
 <link rel="icon" href="icon.svg" type="image/svg+xml" data-k>
@@ -38,7 +38,7 @@ button{cursor:pointer}
 .tp{display:inline-flex;align-items:center;gap:7px;font-weight:400;white-space:nowrap}
 .tp i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent),0 0 10px color-mix(in srgb,var(--c) 60%,transparent)}
 label,.fl{display:block;font-size:14px;font-weight:400;color:var(--mute);margin:0 0 6px}
-select,input[type=date],input[type=text],input[type=search],input[type=password],textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);font-weight:400;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none}
+select,input[type=date],input[type=text],input[type=search],input[type=password],input[type=email],textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);font-weight:400;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none}
 select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:38px}
 select:focus,input:focus,textarea:focus{outline:none;border-color:color-mix(in srgb,var(--gold) 70%,transparent);background:var(--solid);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 18%,transparent)}
 .tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 7px;color:var(--mute);margin-left:6px;vertical-align:2px;font-weight:400}
@@ -65,6 +65,7 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:color-mix(in s
 .sfoot{margin-top:auto;display:flex;flex-direction:column;gap:4px;padding-top:14px;border-top:1px solid var(--line)}
 .role{padding:4px 14px 8px;font-size:13px;color:var(--mute);line-height:1.5}
 .role b{display:block;color:var(--ink);font-size:14px}
+.role .em{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #sync::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--d,#7aa35a);box-shadow:0 0 8px var(--d,#7aa35a);margin-right:6px;vertical-align:2px}
 #scrim{position:fixed;inset:0;z-index:15;background:rgb(0 0 0/.28);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s}
 main{margin-left:calc(var(--sw) + 24px);padding:calc(20px + env(safe-area-inset-top)) clamp(18px,4vw,52px) calc(64px + env(safe-area-inset-bottom));max-width:calc(1100px + var(--sw));transition:margin .35s cubic-bezier(.2,.8,.2,1)}
@@ -250,21 +251,16 @@ main{margin-left:0;padding-inline:16px}
 <div id="modal" class="ov" hidden><div class="panel" role="alertdialog" aria-modal="true"><p id="m-txt" style="margin:0;font-weight:400"></p><div class="acts"><button class="btn" id="m-no" type="button">ยกเลิก</button><button class="btn pri" id="m-ok" type="button">ยืนยัน</button></div></div></div>
 <div id="login" class="ov" hidden><form class="panel" id="l-f" novalidate role="dialog" aria-modal="true" aria-labelledby="l-h">
   <h2 id="l-h">เข้าสู่ระบบเจ้าของ</h2>
-  <p class="mute" id="l-p" style="margin:0 0 18px;font-size:15px">ใส่รหัสผ่านเพื่อบันทึกข้อมูลและจัดการพนักงาน</p>
+  <p class="mute" style="margin:0 0 18px;font-size:15px">ใช้อีเมลและรหัสผ่านบัญชีเจ้าของ เข้าได้จากทุกเครื่อง</p>
+  <div class="field" style="margin-bottom:12px"><label for="l-em">อีเมล</label><input type="email" id="l-em" autocomplete="username" inputmode="email"></div>
   <div class="field" style="margin-bottom:12px"><label for="l-pw">รหัสผ่าน</label><input type="password" id="l-pw" autocomplete="current-password"></div>
-  <div class="field" id="l-cw" style="margin-bottom:12px" hidden><label for="l-pw2">ยืนยันรหัสผ่าน</label><input type="password" id="l-pw2" autocomplete="new-password"></div>
   <p class="err" id="l-err" role="alert"></p>
   <div class="acts" style="margin-top:4px"><button class="btn" type="button" id="l-no">ยกเลิก</button><button class="btn pri" type="submit" id="l-go">เข้าสู่ระบบ</button></div>
 </form></div>
 <div id="toast" role="status"></div>
 </div>
-<script type="application/json" id="db" data-k>{"v":1,"emps":[{"id":"e1","code":"T5915330","first":"วิสิทธิ์","last":"สุขยานุดิษฐ"},{"id":"e2","code":"T6110919","first":"ปวีณา","last":"ทาธรรมมา"},{"id":"e3","code":"T6116716","first":"สมเดช","last":"แปลงดี"},{"id":"e4","code":"T6311316","first":"ทรงศักดิ์","last":"จันทร์เผือก"},{"id":"e5","code":"T6312203","first":"ประจิตร์","last":"สียางนอก"},{"id":"e6","code":"T6312206","first":"สมชาย","last":"สังเกิด"},{"id":"e7","code":"T6313263","first":"อรทัย","last":"กาพย์พิมาย"},{"id":"e8","code":"T6419122","first":"พรชัย","last":"จันทรา"},{"id":"e9","code":"T6616480","first":"ลลิตา","last":"เจือจ้อย"},{"id":"e10","code":"T6618888","first":"ลัดดา","last":"ลาลินทา"},{"id":"e11","code":"T6642268","first":"ภัทรกร","last":"เสมา"},{"id":"e12","code":"T6718274","first":"ชาญชัย","last":"ฆ้องศรี"},{"id":"e13","code":"T6740824","first":"วิเชษฐ์","last":"จันแก้วขาว"},{"id":"e14","code":"T6018238","first":"นรินทร์","last":"มั่นเจริญ"},{"id":"e15","code":"T6844649","first":"สุชาดา","last":"ปัชชา"},{"id":"e16","code":"T6846486","first":"สุดใจ","last":"สินสุพรรณ์"},{"id":"e17","code":"T6916033","first":"ธีรยุทธ","last":"มั่นคง"},{"id":"e18","code":"T6916036","first":"พงศกร","last":"นามเย็น"},{"id":"e19","code":"T6919532","first":"ยุทธนา","last":"แสงจำรูญ"},{"id":"e20","code":"T6941339","first":"ศักรินทร์","last":"แก้วกำแพง"},{"id":"e21","code":"T6845900","first":"YE LIN TUN","last":""},{"id":"e22","code":"T6846473","first":"SAN L WIN","last":""},{"id":"e23","code":"T6846941","first":"SOE MYAT MIN","last":""},{"id":"e24","code":"T6916092","first":"KYAW MIN OO","last":""},{"id":"e25","code":"T6916110","first":"ZIN MIN HTET SAN","last":""},{"id":"e26","code":"T6916112","first":"AYE AYE MAW","last":""},{"id":"e27","code":"T6941768","first":"NAING LIN OO","last":""},{"id":"e28","code":"T6942461","first":"AUNG AUNG","last":""},{"id":"e29","code":"T692460","first":"MAUNG SHAN","last":""},{"id":"e30","code":"T6946510","first":"SOE LIN HTIKE","last":""}],"recs":[{"id":"s1","emp":"e2","type":"l2","start":"2026-12-01","end":"2026-12-02","half":false,"note":"ไข้หวัด มีใบรับรองแพทย์","ts":1,"sample":true},{"id":"s2","emp":"e5","type":"l3","start":"2026-12-04","end":"2026-12-04","half":true,"note":"ไปทำธุระที่อำเภอช่วงเช้า","ts":2,"sample":true},{"id":"s3","emp":"e9","type":"l1","start":"2026-11-24","end":"2026-11-26","half":false,"note":"","ts":3,"sample":true},{"id":"s4","emp":"e21","type":"l4","start":"2026-12-08","end":"2026-12-08","half":false,"note":"ไม่แจ้งล่วงหน้า","ts":4,"sample":true},{"id":"s5","emp":"e21","type":"w1","start":"2026-12-09","end":"2026-12-09","half":false,"note":"ตักเตือนเรื่องขาดงานวันที่ 8","ts":5,"sample":true},{"id":"s6","emp":"e14","type":"l2","start":"2026-11-17","end":"2026-11-17","half":false,"note":"","ts":6,"sample":true},{"id":"s7","emp":"e17","type":"w2","start":"2026-11-20","end":"2026-11-20","half":false,"note":"มาสายเกิน 3 ครั้งในเดือน","ts":7,"sample":true},{"id":"s8","emp":"e8","type":"l1","start":"2026-12-10","end":"2026-12-11","half":false,"note":"","ts":8,"sample":true}]}</script>
 <script data-k>
 {
-const SNAP=document.documentElement.cloneNode(true);
-SNAP.removeAttribute('data-theme');SNAP.removeAttribute('style');SNAP.removeAttribute('class');
-for(const p of [SNAP.querySelector('head'),SNAP.querySelector('body')]){p.removeAttribute('style');p.removeAttribute('class');for(const el of [...p.children])if(!el.hasAttribute('data-k'))el.remove()}
-
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T=[
@@ -274,8 +270,8 @@ const TY=Object.fromEntries(T.map(t=>[t.k,t]));
 const chip=k=>{const t=TY[k];return `<span class="tp" style="--c:${t.c}"><i></i>${t.g==='w'?'ใบเตือน':''}${t.n}</span>`};
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
-let D=JSON.parse($('#db').textContent);
-try{const L=JSON.parse(LS.get('lv-db')||'null');if(L&&L.emps&&(L.v||0)>(D.v||0))D=L}catch(e){}
+let D={emps:[],recs:[]},LOADED=false;
+try{const C=JSON.parse(LS.get('lv-cache')||'null');if(C&&C.emps){D=C;LOADED=true}}catch(e){}
 let UI={};try{UI=JSON.parse(sessionStorage.getItem('lv-ui')||'{}')||{}}catch(e){}
 const keepUI=()=>{try{sessionStorage.setItem('lv-ui',JSON.stringify(UI))}catch(e){}};
 
@@ -301,51 +297,60 @@ const ask=(txt,ok,fn)=>{$('#m-txt').textContent=txt;$('#m-ok').textContent=ok;mf
 $('#m-no').onclick=()=>{$('#modal').hidden=true;mfn=null};
 $('#m-ok').onclick=()=>{$('#modal').hidden=true;const f=mfn;mfn=null;f&&f()};
 
-/* owner auth (kept in this browser) */
-async function hash(s){s='lv:'+s;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return 'f'+h.toString(16)}}
-let OWNER=!!LS.get('lv-pw')&&LS.get('lv-auth')===LS.get('lv-pw');
+/* SUPABASE */
+const SB='https://arisgysslrrtmcyubmen.supabase.co',KEY='sb_publishable_35PSKfpnn4PBeS4JBUgFBA_TyWoenHv';
+let sess=null;try{sess=JSON.parse(LS.get('lv-sess')||'null')}catch(e){}
+const keepSess=s=>{sess=s;s?LS.set('lv-sess',JSON.stringify(s)):LS.del('lv-sess')};
+const mkSess=j=>({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),email:j.user&&j.user.email||sess&&sess.email||''});
+async function authReq(q,body,tok){const h={apikey:KEY,'Content-Type':'application/json'};if(tok)h.Authorization='Bearer '+tok;
+ const r=await fetch(SB+'/auth/v1/'+q,{method:'POST',headers:h,body:JSON.stringify(body||{})});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error_description||j.msg||j.message||('HTTP '+r.status)),{code:j.error_code||j.error||r.status});return j}
+let refreshing=null;
+async function token(){if(!sess)return null;
+ if(Date.now()/1000<sess.expires_at-60)return sess.access_token;
+ refreshing=refreshing||authReq('token?grant_type=refresh_token',{refresh_token:sess.refresh_token}).then(j=>{keepSess(mkSess(j))},()=>{keepSess(null);OWNER=false;rRole();render();toast('หมดเวลาเข้าสู่ระบบ กรุณาเข้าสู่ระบบอีกครั้ง')}).finally(()=>{refreshing=null});
+ await refreshing;return sess&&sess.access_token}
+async function api(path,{method='GET',body,prefer,range}={}){const t=await token();const h={apikey:KEY};
+ if(t)h.Authorization='Bearer '+t;if(body)h['Content-Type']='application/json';if(prefer)h.Prefer=prefer;if(range)h.Range=range;
+ const r=await fetch(SB+'/rest/v1/'+path,{method,headers:h,body:body?JSON.stringify(body):undefined});
+ if(!r.ok){const j=await r.json().catch(()=>({}));throw Object.assign(new Error(j.message||('HTTP '+r.status)),{code:j.code,status:r.status})}
+ if(r.status===204)return null;const tx=await r.text();return tx?JSON.parse(tx):null}
+const toEmp=x=>({id:x.id,code:x.code,first:x.first_name,last:x.last_name||'',sort:x.sort||0});
+const toRec=x=>({id:x.id,emp:x.emp_id,type:x.type,start:x.start_date,end:x.end_date,half:!!x.half,note:x.note||'',ts:Date.parse(x.created_at)||0});
+const recRow=r=>({id:r.id,emp_id:r.emp,type:r.type,start_date:r.start,end_date:r.end,half:r.half,note:r.note});
+const empRow=e=>({id:e.id,code:e.code,first_name:e.first,last_name:e.last,sort:e.sort||0});
+let state='';
+function status(s){if(s!==undefined)state=s;const el=$('#sync');if(!el)return;
+ const M={load:['กำลังโหลด…','#b08d57'],sync:['กำลังบันทึก…','#b08d57'],err:['บันทึกไม่สำเร็จ','#c2410c'],off:['เชื่อมต่อฐานข้อมูลไม่ได้','#c2410c'],'':['เชื่อมต่อฐานข้อมูลแล้ว','#7aa35a']};
+ const [t,c]=M[state]||M[''];el.textContent=t;el.style.setProperty('--d',c)}
+async function load(){status('load');
+ try{const e=await api('employees?select=id,code,first_name,last_name,sort&order=sort.asc,code.asc');
+  let recs=[],off=0;for(;;){const p=await api('leave_records?select=id,emp_id,type,start_date,end_date,half,note,created_at&order=start_date.desc,id.asc',{range:off+'-'+(off+999)});recs=recs.concat(p||[]);if(!p||p.length<1000)break;off+=1000}
+  D={emps:(e||[]).map(toEmp),recs:recs.map(toRec)};LOADED=true;LS.set('lv-cache',JSON.stringify(D));status('');render()}
+ catch(err){status('off');if(!LOADED){LOADED=true;render()}toast(/does not exist|relation|PGRST20/i.test(err.message)?'ยังไม่พบตารางในฐานข้อมูล กรุณารันโค้ด SQL ใน Supabase':'โหลดข้อมูลไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่')}}
+const errMsg=e=>e.status===401||/JWT|row-level|permission/i.test(e.message)?'ไม่มีสิทธิ์บันทึก กรุณาเข้าสู่ระบบเจ้าของอีกครั้ง':e.code==='23505'?'ข้อมูลซ้ำ เช่น รหัสพนักงานนี้มีอยู่แล้ว':'บันทึกไม่สำเร็จ ลองอีกครั้ง';
+async function run(apply,call,undo,msg){if(!OWNER)return;apply();render();status('sync');
+ try{await call();LS.set('lv-cache',JSON.stringify(D));status('');if(msg)toast(msg)}
+ catch(e){undo();render();status('err');toast(errMsg(e))}}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
+
+/* owner auth */
+let OWNER=!!sess;
 function rRole(){
  for(const a of document.querySelectorAll('[data-own]'))a.hidden=!OWNER;
  $('#brand-sub').textContent=OWNER?'เจ้าของ':'โหมดผู้ชม';
- $('#role').innerHTML=OWNER?'<b>เจ้าของ</b><span id="sync"></span>':'<b>โหมดผู้ชม</b>ดูได้เฉพาะสถิติการลา';
+ $('#role').innerHTML=OWNER?`<b>เจ้าของ</b><span class="em">${esc(sess&&sess.email||'')}</span><span id="sync"></span>`:'<b>โหมดผู้ชม</b>ดูได้เฉพาะสถิติการลา';
  $('#auth-t').textContent=OWNER?'ออกจากระบบ':'เข้าสู่ระบบเจ้าของ';
- $('#auth').setAttribute('aria-label',OWNER?'ออกจากระบบ':'เข้าสู่ระบบเจ้าของ')}
-function openLogin(){const setup=!LS.get('lv-pw');$('#l-h').textContent=setup?'ตั้งรหัสผ่านเจ้าของ':'เข้าสู่ระบบเจ้าของ';
- $('#l-p').textContent=setup?'ตั้งรหัสผ่านสำหรับเครื่องนี้ ผู้ที่ไม่มีรหัสจะดูได้เฉพาะสถิติการลา':'ใส่รหัสผ่านเพื่อบันทึกข้อมูลและจัดการพนักงาน';
- $('#l-cw').hidden=!setup;$('#l-go').textContent=setup?'ตั้งรหัสผ่าน':'เข้าสู่ระบบ';
- $('#l-pw').value=$('#l-pw2').value='';$('#l-err').textContent='';$('#login').hidden=false;$('#l-pw').focus()}
-$('#auth').onclick=()=>{if(OWNER){OWNER=false;LS.del('lv-auth');rRole();location.hash='#stats';render();toast('ออกจากระบบแล้ว')}else openLogin()};
+ $('#auth').setAttribute('aria-label',OWNER?'ออกจากระบบ':'เข้าสู่ระบบเจ้าของ');status()}
+function openLogin(){$('#l-pw').value='';$('#l-err').textContent='';$('#login').hidden=false;($('#l-em').value?$('#l-pw'):$('#l-em')).focus()}
+$('#auth').onclick=async()=>{if(OWNER){const t=sess&&sess.access_token;keepSess(null);OWNER=false;rRole();location.hash='#stats';render();toast('ออกจากระบบแล้ว');if(t)authReq('logout',{},t).catch(()=>{})}else openLogin()};
 $('#l-no').onclick=()=>{$('#login').hidden=true};
-$('#l-f').addEventListener('submit',async e=>{e.preventDefault();const pw=$('#l-pw').value,setup=!LS.get('lv-pw');
- if(setup){if(pw.length<4){$('#l-err').textContent='รหัสผ่านอย่างน้อย 4 ตัวอักษร';return}
-  if(pw!==$('#l-pw2').value){$('#l-err').textContent='รหัสผ่านทั้งสองช่องไม่ตรงกัน';return}
-  const h=await hash(pw);LS.set('lv-pw',h);LS.set('lv-auth',h)}
- else{const h=await hash(pw);if(h!==LS.get('lv-pw')){$('#l-err').textContent='รหัสผ่านไม่ถูกต้อง';return}LS.set('lv-auth',h)}
- OWNER=true;$('#login').hidden=true;rRole();location.hash='#entry';render();toast('เข้าสู่ระบบเจ้าของแล้ว')});
-
-/* saving */
-let art,dirty=false,RO=false,state='';
-function status(s){if(s!==undefined)state=s;const el=$('#sync');if(!el)return;let t,c;
- if(RO){t='ดูได้อย่างเดียว';c='#c2410c'}
- else if(state==='err'){t='บันทึกไม่สำเร็จ';c='#c2410c'}
- else if(dirty||state==='sync'){t='กำลังบันทึก…';c='#b08d57'}
- else if(art===undefined){t='กำลังเชื่อมต่อ…';c='#8b877f'}
- else if(art===null){t='เก็บในเบราว์เซอร์นี้';c='#7aa35a'}
- else{t='บันทึกแล้ว';c='#7aa35a'}
- el.textContent=t;el.style.setProperty('--d',c)}
-function docHTML(){const c=SNAP.cloneNode(true);c.querySelector('#db').textContent=JSON.stringify(D).replace(/</g,'\\u003c');return '<!DOCTYPE html>\n'+c.outerHTML}
-async function push(){
- if(!dirty||art===undefined)return;
- if(!art){dirty=false;status();return}
- dirty=false;status('sync');
- try{await art.publish(docHTML())}
- catch(e){const c=String((e&&(e.code||e.name))||'')+' '+String(e&&e.message||'');
-  if(/not_granted|not_writer/.test(c))RO=true;else if(!/conflict/.test(c)){dirty=true;status('err');return}}
- status('')}
-function save(msg){if(!OWNER)return;D.v=Date.now();LS.set('lv-db',JSON.stringify(D));
- dirty=true;render();if(msg)toast(msg);clearTimeout(save.t);save.t=setTimeout(push,700);status()}
-const use=window.claude&&typeof claude.use==='function'?claude.use('artifact'):Promise.resolve(null);
-Promise.resolve(use).then(a=>{art=a||null},()=>{art=null}).then(()=>{status();push()});
+$('#l-f').addEventListener('submit',async e=>{e.preventDefault();const em=$('#l-em').value.trim(),pw=$('#l-pw').value;
+ if(!em||!pw){$('#l-err').textContent='กรุณาใส่อีเมลและรหัสผ่าน';return}
+ const b=$('#l-go');b.disabled=true;b.textContent='กำลังเข้าสู่ระบบ…';
+ try{const j=await authReq('token?grant_type=password',{email:em,password:pw});keepSess(mkSess(j));
+  OWNER=true;$('#login').hidden=true;rRole();location.hash='#entry';render();toast('เข้าสู่ระบบเจ้าของแล้ว');load()}
+ catch(err){$('#l-err').textContent=/invalid/i.test(err.message+err.code)?'อีเมลหรือรหัสผ่านไม่ถูกต้อง':/fetch|network/i.test(err.message)?'เชื่อมต่อไม่ได้ ตรวจสอบอินเทอร์เน็ต':'เข้าสู่ระบบไม่สำเร็จ: '+err.message}
+ finally{b.disabled=false;b.textContent='เข้าสู่ระบบ'}});
 
 /* ENTRY */
 const fe={emp:$('#f-emp'),s:$('#f-s'),e:$('#f-e'),half:$('#f-half'),note:$('#f-note')};
@@ -362,20 +367,29 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();
  const t=ftype(),s=fe.s.value,en=fe.e.value||s,em=EMP(fe.emp.value);
  const err=!em?'กรุณาเลือกพนักงาน':!t?'กรุณาเลือกประเภทการลาหรือใบเตือน':!s?'กรุณาใส่วันที่':en<s?'วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม':'';
  if(err){$('#f-err').textContent=err;return}
- D.recs.push({id:uid(),emp:em.id,type:t,start:s,end:en,half:fe.half.checked&&s===en&&TY[t].g==='l',note:fe.note.value.trim(),ts:Date.now()});
+ const r={id:uid(),emp:em.id,type:t,start:s,end:en,half:fe.half.checked&&s===en&&TY[t].g==='l',note:fe.note.value.trim(),ts:Date.now()};
  fe.note.value='';fe.half.checked=false;
- save(`บันทึก${TY[t].g==='w'?'ใบเตือน':''}${TY[t].n} · ${nm(em)}`)});
+ run(()=>D.recs.push(r),()=>api('leave_records',{method:'POST',body:recRow(r),prefer:'return=minimal'}),()=>{D.recs=D.recs.filter(x=>x!==r)},`บันทึก${TY[t].g==='w'?'ใบเตือน':''}${TY[t].n} · ${nm(em)}`)});
 function rEntry(){const v=fe.emp.value;
  fe.emp.innerHTML='<option value="">เลือกพนักงาน</option>'+D.emps.map(e=>`<option value="${esc(e.id)}">${esc(e.code)} · ${esc(nm(e))}</option>`).join('');
  fe.emp.value=EMP(v)?v:'';
  const L=[...D.recs].sort((a,b)=>b.ts-a.ts).slice(0,10);
  $('#recent').innerHTML=L.length?L.map(r=>{const e=EMP(r.emp);return `<li><div><div class="who">${esc(e?nm(e):'(ลบแล้ว)')}${r.sample?'<span class="tag">ตัวอย่าง</span>':''}</div><div class="when">${chip(r.type)} · ${rng(r.start,r.end)} · ${unit(r)}</div></div><button class="x" data-del="${esc(r.id)}" aria-label="ลบรายการ">×</button></li>`}).join(''):'<li class="mute">ยังไม่มีการบันทึก</li>';
- const smp=D.recs.filter(r=>r.sample).length;
- $('#e-sample').innerHTML=smp?`<div class="note"><span>มีข้อมูลตัวอย่าง ${smp} รายการ</span><button type="button" id="s-clr">ล้างข้อมูลตัวอย่าง</button></div>`:'';
+ const im=localImport();
+ $('#e-sample').innerHTML=im.recs.length||im.emps.length?`<div class="note"><span>พบข้อมูลที่เคยบันทึกไว้ในเครื่องนี้ ${im.recs.length} รายการ${im.emps.length?` และพนักงานใหม่ ${im.emps.length} คน`:''}</span><button type="button" id="s-imp">ย้ายขึ้นฐานข้อมูล</button></div>`:'';
  fSum()}
-$('#e-sample').addEventListener('click',e=>{if(e.target.id==='s-clr')ask('ล้างข้อมูลตัวอย่างทั้งหมด? ข้อมูลที่บันทึกเองจะยังอยู่','ล้างข้อมูล',()=>{D.recs=D.recs.filter(r=>!r.sample);save('ล้างข้อมูลตัวอย่างแล้ว')})});
+function localImport(){let L=null;try{L=JSON.parse(LS.get('lv-db')||'null')}catch(e){}
+ if(!OWNER||!L||!L.emps||LS.get('lv-imported')||!LOADED||state==='off')return {emps:[],recs:[]};
+ const ids=new Set(D.emps.map(e=>e.id)),codes=new Set(D.emps.map(e=>e.code.toUpperCase()));
+ const emps=L.emps.filter(e=>!ids.has(e.id)&&!codes.has(String(e.code).toUpperCase()));
+ const ok=new Set([...ids,...emps.map(e=>e.id)]),rids=new Set(D.recs.map(r=>r.id));
+ return {emps,recs:(L.recs||[]).filter(r=>!r.sample&&!rids.has(r.id)&&ok.has(r.emp))}}
+$('#e-sample').addEventListener('click',e=>{if(e.target.id!=='s-imp')return;const im=localImport();let mx=Math.max(0,...D.emps.map(x=>x.sort||0));
+ const emps=im.emps.map(x=>({...x,sort:++mx}));
+ run(()=>{D.emps.push(...emps);D.recs.push(...im.recs)},async()=>{if(emps.length)await api('employees',{method:'POST',body:emps.map(empRow),prefer:'return=minimal'});if(im.recs.length)await api('leave_records',{method:'POST',body:im.recs.map(recRow),prefer:'return=minimal'});LS.set('lv-imported','1')},
+  ()=>{D.emps=D.emps.filter(x=>!emps.includes(x));D.recs=D.recs.filter(x=>!im.recs.includes(x))},'ย้ายข้อมูลขึ้นฐานข้อมูลแล้ว')});
 $('#recent').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const r=D.recs.find(x=>x.id===b.dataset.del);if(!r)return;const em=EMP(r.emp);
- ask(`ลบรายการ ${TY[r.type].n} ของ ${em?nm(em):''} วันที่ ${rng(r.start,r.end)}?`,'ลบ',()=>{D.recs=D.recs.filter(x=>x!==r);save('ลบรายการแล้ว')})});
+ ask(`ลบรายการ ${TY[r.type].n} ของ ${em?nm(em):''} วันที่ ${rng(r.start,r.end)}?`,'ลบ',()=>run(()=>{D.recs=D.recs.filter(x=>x!==r)},()=>api('leave_records?id=eq.'+encodeURIComponent(r.id),{method:'DELETE'}),()=>D.recs.push(r),'ลบรายการแล้ว'))});
 
 /* STATS */
 const sf=$('#s-from'),st=$('#s-to'),sq=$('#s-q');
@@ -387,6 +401,7 @@ function pick(){const q=sq.value.trim().toLowerCase();if(!q)return null;
  const L=D.emps.filter(e=>e.code.toLowerCase().includes(q)||nm(e).toLowerCase().includes(q));return L.length===1?L[0]:L.length?L:null}
 const counts=(id,a,b)=>{const c=Object.fromEntries(T.map(t=>[t.k,0]));for(const r of D.recs)if(r.emp===id)c[r.type]+=amt(r,a,b);return c};
 const rlabel=(a,b)=>!a&&!b?'ข้อมูลทั้งหมด':(a?th(a):'เริ่มต้น')+' – '+(b?th(b):'ล่าสุด');
+const LOADING='<div class="empty">กำลังโหลดข้อมูล…</div>';
 const EMPTY='<div class="empty"><div class="orb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>เลือกรหัสพนักงานหรือชื่อด้านบน</div>';
 function rStats(){const a=sf.value,b=st.value;
  $('#s-dl').innerHTML=D.emps.map(e=>`<option value="${esc(opt(e))}"></option>`).join('');
@@ -394,6 +409,7 @@ function rStats(){const a=sf.value,b=st.value;
  UI.from=a;UI.to=b;UI.sel=e?e.id:null;keepUI();
  $('#s-err').textContent=sq.value.trim()&&!e?(Array.isArray(p)?`พบ ${p.length} คน เลือกจากรายการหรือพิมพ์ให้เจาะจงขึ้น`:'ไม่พบพนักงานนี้'):'';
  const out=$('#s-out');
+ if(!LOADED){out.innerHTML=LOADING;return}
  if(!e){out.innerHTML=EMPTY;return}
  if(a&&b&&b<a){out.innerHTML='<div class="empty">วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม</div>';return}
  const c=counts(e.id,a,b),f=UI.df||'all';
@@ -416,13 +432,15 @@ $('#st-f').addEventListener('submit',e=>{e.preventDefault();
  const code=sc.value.trim().toUpperCase(),f=s1.value.trim(),l=s2.value.trim();
  const err=!code?'กรุณาใส่รหัสพนักงาน':!f?'กรุณาใส่ชื่อ':D.emps.some(x=>x.code.toUpperCase()===code&&x.id!==editing)?'รหัสนี้มีอยู่แล้ว':'';
  if(err){$('#st-err').textContent=err;return}
- if(editing){Object.assign(EMP(editing),{code,first:f,last:l});stReset();save('แก้ไขข้อมูลพนักงานแล้ว')}
- else{D.emps.push({id:'e'+uid(),code,first:f,last:l});stReset();save(`เพิ่ม ${f} แล้ว`);sc.focus()}});
+ if(editing){const x=EMP(editing),old={code:x.code,first:x.first,last:x.last};stReset();
+  run(()=>Object.assign(x,{code,first:f,last:l}),()=>api('employees?id=eq.'+encodeURIComponent(x.id),{method:'PATCH',body:{code,first_name:f,last_name:l},prefer:'return=minimal'}),()=>Object.assign(x,old),'แก้ไขข้อมูลพนักงานแล้ว')}
+ else{const x={id:'e'+uid(),code,first:f,last:l,sort:Math.max(0,...D.emps.map(y=>y.sort||0))+1};stReset();sc.focus();
+  run(()=>D.emps.push(x),()=>api('employees',{method:'POST',body:empRow(x),prefer:'return=minimal'}),()=>{D.emps=D.emps.filter(y=>y!==x)},`เพิ่ม ${f} แล้ว`)}});
 const PAL=[['#c9a66b','#8a6a3a'],['#00b0f0','#0a6fa8'],['#92d050','#4f8f2a'],['#e8711b','#b2401b'],['#8b7cf6','#5b4bc4'],['#ec5f8f','#b23a68']];
 const ini=e=>{const p=nm(e).trim().split(/\s+/);return /[A-Za-z]/.test(p[0])?(p[0][0]+(p[1]?p[1][0]:'')).toUpperCase():[...p[0]].find(c=>/[ก-ฮ]/.test(c))||p[0][0]};
 const IC={ed:'<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>',rm:'<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>'};
 $('#st-q').addEventListener('input',()=>rStaff());
-function rStaff(){$('#st-count').textContent=`ทั้งหมด ${D.emps.length} คน`;
+function rStaff(){if(!LOADED){$('#st-list').innerHTML=LOADING;return}$('#st-count').textContent=`ทั้งหมด ${D.emps.length} คน`;
  const n={};for(const r of D.recs)n[r.emp]=(n[r.emp]||0)+1;
  const q=$('#st-q').value.trim().toLowerCase();
  const L=D.emps.map((e,i)=>({e,i})).filter(({e})=>!q||e.code.toLowerCase().includes(q)||nm(e).toLowerCase().includes(q));
@@ -430,7 +448,8 @@ function rStaff(){$('#st-count').textContent=`ทั้งหมด ${D.emps.len
 $('#st-list').addEventListener('click',e=>{const ed=e.target.closest('[data-ed]'),rm=e.target.closest('[data-rm]');
  if(ed){const x=EMP(ed.dataset.ed);editing=x.id;sc.value=x.code;s1.value=x.first;s2.value=x.last;$('#st-title').textContent='แก้ไข '+nm(x);$('#st-go').textContent='บันทึก';$('#st-cancel').hidden=false;rStaff();$('#st-f').scrollIntoView({behavior:'smooth',block:'start'});s1.focus({preventScroll:true})}
  if(rm){const x=EMP(rm.dataset.rm),k=D.recs.filter(r=>r.emp===x.id).length;
-  ask(`ลบ ${x.code} ${nm(x)} ออกจากรายชื่อ?`+(k?` ประวัติ ${k} รายการของคนนี้จะถูกลบด้วย`:''),'ลบพนักงาน',()=>{D.emps=D.emps.filter(y=>y!==x);D.recs=D.recs.filter(r=>r.emp!==x.id);if(editing===x.id)stReset();if(UI.sel===x.id){UI.sel=null;sq.value=''}save(`ลบ ${nm(x)} แล้ว`)})}});
+  ask(`ลบ ${x.code} ${nm(x)} ออกจากรายชื่อ?`+(k?` ประวัติ ${k} รายการของคนนี้จะถูกลบด้วย`:''),'ลบพนักงาน',()=>{const E=D.emps.slice(),R=D.recs.slice();if(editing===x.id)stReset();if(UI.sel===x.id){UI.sel=null;sq.value=''}
+  run(()=>{D.emps=D.emps.filter(y=>y!==x);D.recs=D.recs.filter(r=>r.emp!==x.id)},()=>api('employees?id=eq.'+encodeURIComponent(x.id),{method:'DELETE'}),()=>{D.emps=E;D.recs=R},`ลบ ${nm(x)} แล้ว`)})}});
 
 /* SIDEBAR */
 const app=$('#app'),mq=matchMedia('(max-width:860px)');
@@ -457,7 +476,7 @@ function render(){const v=cur();
  status()}
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#modal').hidden)$('#m-no').click();else if(!$('#login').hidden)$('#l-no').click();else if(mq.matches&&app.classList.contains('open'))setNav(false)});
-rRole();render();
+rRole();render();load();
 }
 </script>
 </body>
