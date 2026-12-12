@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="th">
+<head data-k>
+<meta charset="utf-8" data-k>
+<meta name="viewport" content="width=device-width, initial-scale=1" data-k>
+<title data-k>บันทึกการลางาน</title>
+<meta name="claude:search" content="เว็บแอปสำหรับเจ้าของกิจการใช้บันทึกวันลาและใบเตือนของพนักงาน มีแถบเมนูด้านข้างสำหรับบันทึกข้อมูล ดูสถิติการลารายคนโดยเลือกรหัสหรือชื่อพนักงานและช่วงวันที่ และเพิ่มหรือลบรายชื่อพนักงาน แสดงจำนวนวันลาแต่ละประเภทเป็นแถบสีและรายการวันที่ลา รวมถึงใบเตือน" data-k>
+<link rel="preconnect" href="https://fonts.googleapis.com" data-k>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" data-k>
+<style data-k>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151311,#ece8e2);--panel:light-dark(#fff,#221f1c);--line:light-dark(#d5d0c8,#38332e);--mute:light-dark(#6a635b,#a59d93);--acc:#c8371e;--side:#141210;--sideink:#ece8e2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 4px;font-weight:700}
+h2{font-size:19px;margin:0 0 12px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.chip{display:inline-block;background:var(--c);color:var(--f);font-size:14px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.btn{min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script data-k>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="app" data-k>
+<style>
+#app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);color:var(--sideink);padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{font-weight:700;font-size:20px;line-height:1.2;padding:0 10px 18px}
+.brand small{display:block;font-weight:400;font-size:13px;color:#a59d93}
+.side nav{display:flex;flex-direction:column;gap:4px}
+.side nav a{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border-radius:8px;color:inherit;text-decoration:none;font-weight:500}
+.side nav a span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid #4a443e;font-size:14px}
+.side nav a:hover{background:#26221f}
+.side nav a[aria-current]{background:var(--acc)}
+.side nav a[aria-current] span{border-color:#fff;background:#fff;color:var(--acc)}
+.sfoot{margin-top:auto;font-size:13px;color:#a59d93;padding:0 10px}
+.sfoot b{color:var(--sideink);font-weight:600}
+#sync::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--d,#92d050);margin-right:6px}
+main{padding:32px clamp(16px,3vw,40px) 64px;max-width:1280px;width:100%}
+.lead{margin:0 0 24px}
+@media(max-width:760px){#app{grid-template-columns:1fr}.side{position:sticky;height:auto;flex-direction:row;align-items:center;padding:8px 10px;z-index:5;gap:8px}.brand{padding:0 6px;font-size:16px}.brand small,.sfoot{display:none}.side nav{flex-direction:row;flex:1;justify-content:flex-end}.side nav a{min-height:44px;padding:6px 10px;font-size:14px;gap:6px}.side nav a span{display:none}main{padding-top:20px}}
+</style>
+<aside class="side">
+  <div class="brand">บันทึกการลา<small>สำหรับเจ้าของ</small></div>
+  <nav>
+    <a href="#entry" data-v="entry"><span>1</span>บันทึกข้อมูล</a>
+    <a href="#stats" data-v="stats"><span>2</span>สถิติการลา</a>
+    <a href="#staff" data-v="staff"><span>3</span>รายชื่อพนักงาน</a>
+  </nav>
+  <div class="sfoot"><div>พนักงาน <b id="n-emp">0</b> คน · บันทึก <b id="n-rec">0</b> รายการ</div><div id="sync">กำลังเชื่อมต่อ…</div></div>
+</aside>
+<main>
+
+<style>
+.egrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:1000px){.egrid{grid-template-columns:1fr}}
+form label,.fl{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+.field{margin-bottom:18px}
+select,input[type=date],input[type=text],input[type=search],textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+textarea{min-height:72px;resize:vertical}
+.tg{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:start;margin-bottom:18px}
+.tg .fl{margin:10px 0 0;font-weight:500;color:var(--mute);font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt b{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;font-weight:500;cursor:pointer;background:var(--panel)}
+.opt b::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--c)}
+.opt input:checked+b{background:var(--c);color:var(--f);border-color:var(--c);font-weight:700}
+.opt input:checked+b::before{background:var(--f)}
+.opt input:focus-visible+b{outline:3px solid var(--acc);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+#f-sum{background:var(--bg);border-radius:8px;padding:12px 14px;margin:4px 0 16px;font-size:15px}
+#f-err{color:var(--acc);font-weight:600;min-height:1.5em;margin:0 0 8px}
+.rec{list-style:none;margin:0;padding:0}
+.rec li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.rec li:first-child{border-top:0}
+.rec .who{font-weight:600;line-height:1.3}
+.rec .when{font-size:14px;color:var(--mute)}
+.x{width:44px;height:44px;border:0;background:none;border-radius:8px;color:var(--mute);font-size:20px}
+.x:hover{background:var(--bg);color:var(--acc)}
+.note{background:light-dark(#fff4d6,#3a2f12);border-radius:8px;padding:10px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:15px}
+.note button{min-height:36px;border:1px solid currentColor;background:none;border-radius:6px;padding:2px 12px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--mute);margin-left:4px}
+</style>
+<section id="v-entry" hidden>
+  <h1>บันทึกการลาและใบเตือน</h1>
+  <p class="lead mute">เลือกพนักงาน เลือกประเภท แล้วใส่วันที่ ระบบนับจำนวนวันให้อัตโนมัติ</p>
+  <div class="egrid">
+    <form id="f" class="panel" novalidate>
+      <div class="field"><label for="f-emp">พนักงาน</label><select id="f-emp"></select></div>
+      <div class="tg">
+        <span class="fl">วันลา</span>
+        <div class="opts">
+          <label class="opt" style="--c:#92d050;--f:#152006"><input type="radio" name="type" value="l1"><b>ลาพักร้อน</b></label>
+          <label class="opt" style="--c:#00b0f0;--f:#04202c"><input type="radio" name="type" value="l2"><b>ลาป่วย</b></label>
+          <label class="opt" style="--c:#ffc000;--f:#2a1f00"><input type="radio" name="type" value="l3"><b>ลากิจ</b></label>
+          <label class="opt" style="--c:#e8221b;--f:#fff"><input type="radio" name="type" value="l4"><b>ขาดงาน</b></label>
+        </div>
+        <span class="fl">ใบเตือน</span>
+        <div class="opts">
+          <label class="opt" style="--c:#ffe600;--f:#2a2600"><input type="radio" name="type" value="w1"><b>วาจา</b></label>
+          <label class="opt" style="--c:#ffc000;--f:#2a1f00"><input type="radio" name="type" value="w2"><b>ลายลักษณ์อักษร</b></label>
+          <label class="opt" style="--c:#e8221b;--f:#fff"><input type="radio" name="type" value="w3"><b>พักงาน</b></label>
+        </div>
+      </div>
+      <div class="two field">
+        <div><label for="f-s">วันที่</label><input type="date" id="f-s"></div>
+        <div><label for="f-e">ถึงวันที่</label><input type="date" id="f-e"></div>
+      </div>
+      <label class="chk" id="f-halfw"><input type="checkbox" id="f-half"> ลาครึ่งวัน</label>
+      <div class="field"><label for="f-note">หมายเหตุ / เหตุผล</label><textarea id="f-note" placeholder="เช่น ไข้หวัด มีใบรับรองแพทย์"></textarea></div>
+      <div id="f-sum"></div>
+      <p id="f-err" role="alert"></p>
+      <button class="btn pri" type="submit" style="width:100%">บันทึก</button>
+    </form>
+    <div class="panel">
+      <h2>บันทึกล่าสุด</h2>
+      <div id="e-sample"></div>
+      <ul class="rec" id="recent"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.sbar{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end;margin-bottom:24px}
+@media(max-width:760px){.sbar{grid-template-columns:1fr 1fr}.sbar>div:first-child{grid-column:1/-1}}
+.empty{padding:40px 20px;text-align:center;color:var(--mute)}
+.who2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+.who2 h2{font-size:26px;margin:0;line-height:1.2}
+.bars{display:grid;gap:8px;margin-bottom:20px}
+.bar{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;border-radius:4px;background:var(--c);min-width:3px}
+.bar .tr{background:var(--bg);border-radius:4px}
+.bar b{text-align:end;font-variant-numeric:tabular-nums}
+.bar.z{color:var(--mute)}.bar.z i{opacity:0}
+.grp{font-size:14px;font-weight:600;color:var(--mute);margin:6px 0 2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:8px 0 12px;max-width:420px}
+.seg button{flex:1;min-height:40px;border:0;background:none}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.tl .d{font-weight:600;font-size:15px;line-height:1.35}
+.tl .d small{display:block;font-weight:400;color:var(--mute)}
+.tl p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+#s-err{color:var(--acc);font-weight:600;font-size:14px;margin:4px 0 0;min-height:1.4em}
+</style>
+<section id="v-stats" hidden>
+  <h1>สถิติการลา</h1>
+  <p class="lead mute">เลือกพนักงานและช่วงวันที่ เพื่อดูว่าลาวันไหน ลาอะไร และมีใบเตือนหรือไม่</p>
+  <div class="sbar">
+    <div><label class="fl" for="s-q">รหัสพนักงานหรือชื่อ</label><input type="search" id="s-q" list="s-dl" placeholder="พิมพ์ เช่น T6845900 หรือ สมชาย" autocomplete="off"><datalist id="s-dl"></datalist><p id="s-err"></p></div>
+    <div><label class="fl" for="s-from">ตั้งแต่วันที่</label><input type="date" id="s-from"><p></p></div>
+    <div><label class="fl" for="s-to">ถึงวันที่</label><input type="date" id="s-to"><p></p></div>
+  </div>
+  <div class="panel" id="s-out"></div>
+</section>
+
+<style>
+.sform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr) auto auto;gap:10px;align-items:end;margin-bottom:8px}
+@media(max-width:800px){.sform{grid-template-columns:1fr 1fr}.sform>div:first-child{grid-column:1/-1}}
+#st-err{color:var(--acc);font-weight:600;min-height:1.5em;margin:0 0 12px}
+table.list{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--line)}
+.list th,.list td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:start}
+.list th{font-size:14px;color:var(--mute);font-weight:600;background:var(--bg)}
+.list td.act{text-align:end;white-space:nowrap}
+.list td.act button{min-height:40px;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:none;margin-left:4px}
+.list td.act button.del:hover{border-color:var(--acc);color:var(--acc)}
+.list tr.ed td{background:color-mix(in srgb,var(--acc) 10%,var(--panel))}
+</style>
+<section id="v-staff" hidden>
+  <h1>รายชื่อพนักงาน</h1>
+  <p class="lead mute" id="st-count"></p>
+  <form id="st-f" class="panel" novalidate style="margin-bottom:20px">
+    <h2 id="st-title">เพิ่มพนักงานใหม่</h2>
+    <div class="sform">
+      <div><label for="st-code">รหัสพนักงาน</label><input type="text" id="st-code" placeholder="T6912345" autocomplete="off"></div>
+      <div><label for="st-first">ชื่อ</label><input type="text" id="st-first" autocomplete="off"></div>
+      <div><label for="st-last">นามสกุล</label><input type="text" id="st-last" placeholder="เว้นว่างได้" autocomplete="off"></div>
+      <button class="btn pri" type="submit" id="st-go">เพิ่ม</button>
+      <button class="btn" type="button" id="st-cancel" hidden>ยกเลิก</button>
+    </div>
+    <p id="st-err" role="alert"></p>
+  </form>
+  <table class="list stack" id="st-tab">
+    <thead><tr><th>ลำดับ</th><th>รหัสพนักงาน</th><th>ชื่อ</th><th>นามสกุล</th><th>บันทึก</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+</main>
+
+<style>
+#modal[hidden]{display:none!important}
+#modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgb(0 0 0/.45);padding:16px}
+#modal .panel{max-width:420px;width:100%}
+#modal .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:8px;opacity:0;transition:.25s;z-index:40;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div id="modal" hidden><div class="panel" role="alertdialog" aria-modal="true"><p id="m-txt" style="margin:0"></p><div class="acts"><button class="btn" id="m-no" type="button">ยกเลิก</button><button class="btn pri" id="m-ok" type="button">ยืนยัน</button></div></div></div>
+<div id="toast" role="status"></div>
+</div>
+<script type="application/json" id="db" data-k>{"v":1,"emps":[{"id":"e1","code":"T5915330","first":"วิสิทธิ์","last":"สุขยานุดิษฐ"},{"id":"e2","code":"T6110919","first":"ปวีณา","last":"ทาธรรมมา"},{"id":"e3","code":"T6116716","first":"สมเดช","last":"แปลงดี"},{"id":"e4","code":"T6311316","first":"ทรงศักดิ์","last":"จันทร์เผือก"},{"id":"e5","code":"T6312203","first":"ประจิตร์","last":"สียางนอก"},{"id":"e6","code":"T6312206","first":"สมชาย","last":"สังเกิด"},{"id":"e7","code":"T6313263","first":"อรทัย","last":"กาพย์พิมาย"},{"id":"e8","code":"T6419122","first":"พรชัย","last":"จันทรา"},{"id":"e9","code":"T6616480","first":"ลลิตา","last":"เจือจ้อย"},{"id":"e10","code":"T6618888","first":"ลัดดา","last":"ลาลินทา"},{"id":"e11","code":"T6642268","first":"ภัทรกร","last":"เสมา"},{"id":"e12","code":"T6718274","first":"ชาญชัย","last":"ฆ้องศรี"},{"id":"e13","code":"T6740824","first":"วิเชษฐ์","last":"จันแก้วขาว"},{"id":"e14","code":"T6018238","first":"นรินทร์","last":"มั่นเจริญ"},{"id":"e15","code":"T6844649","first":"สุชาดา","last":"ปัชชา"},{"id":"e16","code":"T6846486","first":"สุดใจ","last":"สินสุพรรณ์"},{"id":"e17","code":"T6916033","first":"ธีรยุทธ","last":"มั่นคง"},{"id":"e18","code":"T6916036","first":"พงศกร","last":"นามเย็น"},{"id":"e19","code":"T6919532","first":"ยุทธนา","last":"แสงจำรูญ"},{"id":"e20","code":"T6941339","first":"ศักรินทร์","last":"แก้วกำแพง"},{"id":"e21","code":"T6845900","first":"YE LIN TUN","last":""},{"id":"e22","code":"T6846473","first":"SAN L WIN","last":""},{"id":"e23","code":"T6846941","first":"SOE MYAT MIN","last":""},{"id":"e24","code":"T6916092","first":"KYAW MIN OO","last":""},{"id":"e25","code":"T6916110","first":"ZIN MIN HTET SAN","last":""},{"id":"e26","code":"T6916112","first":"AYE AYE MAW","last":""},{"id":"e27","code":"T6941768","first":"NAING LIN OO","last":""},{"id":"e28","code":"T6942461","first":"AUNG AUNG","last":""},{"id":"e29","code":"T692460","first":"MAUNG SHAN","last":""},{"id":"e30","code":"T6946510","first":"SOE LIN HTIKE","last":""}],"recs":[{"id":"s1","emp":"e2","type":"l2","start":"2026-12-01","end":"2026-12-02","half":false,"note":"ไข้หวัด มีใบรับรองแพทย์","ts":1,"sample":true},{"id":"s2","emp":"e5","type":"l3","start":"2026-12-04","end":"2026-12-04","half":true,"note":"ไปทำธุระที่อำเภอช่วงเช้า","ts":2,"sample":true},{"id":"s3","emp":"e9","type":"l1","start":"2026-11-24","end":"2026-11-26","half":false,"note":"","ts":3,"sample":true},{"id":"s4","emp":"e21","type":"l4","start":"2026-12-08","end":"2026-12-08","half":false,"note":"ไม่แจ้งล่วงหน้า","ts":4,"sample":true},{"id":"s5","emp":"e21","type":"w1","start":"2026-12-09","end":"2026-12-09","half":false,"note":"ตักเตือนเรื่องขาดงานวันที่ 8","ts":5,"sample":true},{"id":"s6","emp":"e14","type":"l2","start":"2026-11-17","end":"2026-11-17","half":false,"note":"","ts":6,"sample":true},{"id":"s7","emp":"e17","type":"w2","start":"2026-11-20","end":"2026-11-20","half":false,"note":"มาสายเกิน 3 ครั้งในเดือน","ts":7,"sample":true},{"id":"s8","emp":"e8","type":"l1","start":"2026-12-10","end":"2026-12-11","half":false,"note":"","ts":8,"sample":true}]}</script>
+<script data-k>
+{
+const SNAP=document.documentElement.cloneNode(true);
+SNAP.removeAttribute('data-theme');SNAP.removeAttribute('style');SNAP.removeAttribute('class');
+for(const p of [SNAP.querySelector('head'),SNAP.querySelector('body')]){p.removeAttribute('style');p.removeAttribute('class');for(const el of [...p.children])if(!el.hasAttribute('data-k'))el.remove()}
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=[
+ {k:'w1',g:'w',n:'วาจา',c:'#ffe600',f:'#2a2600'},
+ {k:'w2',g:'w',n:'ลายลักษณ์อักษร',c:'#ffc000',f:'#2a1f00'},
+ {k:'w3',g:'w',n:'พักงาน',c:'#e8221b',f:'#fff'},
+ {k:'l1',g:'l',n:'ลาพักร้อน',c:'#92d050',f:'#152006'},
+ {k:'l2',g:'l',n:'ลาป่วย',c:'#00b0f0',f:'#04202c'},
+ {k:'l3',g:'l',n:'ลากิจ',c:'#ffc000',f:'#2a1f00'},
+ {k:'l4',g:'l',n:'ขาดงาน',c:'#e8221b',f:'#fff'}];
+const TY=Object.fromEntries(T.map(t=>[t.k,t]));
+const chip=k=>{const t=TY[k];return `<span class="chip" style="--c:${t.c};--f:${t.f}">${t.g==='w'?'ใบเตือน · ':''}${t.n}</span>`};
+
+let D=JSON.parse($('#db').textContent);
+try{const L=JSON.parse(localStorage.getItem('lv-db')||'null');if(L&&L.emps&&(L.v||0)>(D.v||0))D=L}catch(e){}
+let UI={};try{UI=JSON.parse(sessionStorage.getItem('lv-ui')||'{}')||{}}catch(e){}
+const keepUI=()=>{try{sessionStorage.setItem('lv-ui',JSON.stringify(UI))}catch(e){}};
+
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const now=new Date();const TODAY=iso(now);
+const dn=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const th=s=>new Date(dn(s)*864e5).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit',timeZone:'UTC'});
+const rng=(s,e)=>s===e?th(s):th(s)+' – '+th(e);
+const num=n=>Number.isInteger(n)?String(n):n.toFixed(1);
+const ov=(r,a,b)=>{const s=Math.max(dn(r.start),a?dn(a):-1e9),e=Math.min(dn(r.end),b?dn(b):1e9);return e<s?0:(r.half?0.5:e-s+1)};
+const amt=(r,a,b)=>{const o=ov(r,a,b);return !o?0:TY[r.type].g==='w'?1:o};
+const span=r=>r.half?0.5:dn(r.end)-dn(r.start)+1;
+const unit=r=>TY[r.type].g==='w'?(r.type==='w3'?num(span(r))+' วัน':'1 ครั้ง'):(r.half?'ครึ่งวัน':num(span(r))+' วัน');
+const nm=e=>e.first+(e.last?' '+e.last:'');
+const EMP=id=>D.emps.find(e=>e.id===id);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* toast + modal */
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2800)};
+let mfn=null;
+const ask=(txt,ok,fn)=>{$('#m-txt').textContent=txt;$('#m-ok').textContent=ok;mfn=fn;$('#modal').hidden=false;$('#m-no').focus()};
+$('#m-no').onclick=()=>{$('#modal').hidden=true;mfn=null};
+$('#m-ok').onclick=()=>{$('#modal').hidden=true;const f=mfn;mfn=null;f&&f()};
+
+/* saving */
+let art,dirty=false,RO=false,state='';
+function status(s){if(s!==undefined)state=s;const el=$('#sync');let t,c;
+ if(RO){t='ดูได้อย่างเดียว แก้ไขไม่ถูกบันทึก';c='#e8221b'}
+ else if(state==='err'){t='บันทึกไม่สำเร็จ ลองอีกครั้ง';c='#e8221b'}
+ else if(dirty||state==='sync'){t='กำลังบันทึก…';c='#ffc000'}
+ else if(art===undefined){t='กำลังเชื่อมต่อ…';c='#a59d93'}
+ else if(art===null){t='เก็บไว้ในเบราว์เซอร์นี้';c='#ffc000'}
+ else{t='บันทึกข้อมูลแล้ว';c='#92d050'}
+ el.textContent=t;el.style.setProperty('--d',c);
+ $('#n-emp').textContent=D.emps.length;$('#n-rec').textContent=D.recs.length}
+function docHTML(){const c=SNAP.cloneNode(true);c.querySelector('#db').textContent=JSON.stringify(D).replace(/</g,'\\u003c');return '<!DOCTYPE html>\n'+c.outerHTML}
+async function push(){
+ if(!dirty||art===undefined)return;
+ if(!art){dirty=false;status();return}
+ dirty=false;status('sync');
+ try{await art.publish(docHTML())}
+ catch(e){const c=String((e&&(e.code||e.name))||'')+' '+String(e&&e.message||'');
+  if(/not_granted|not_writer/.test(c))RO=true;else if(!/conflict/.test(c)){dirty=true;status('err');return}}
+ status('')}
+function save(msg){D.v=Date.now();try{localStorage.setItem('lv-db',JSON.stringify(D))}catch(e){}
+ dirty=true;render();if(msg)toast(msg);clearTimeout(save.t);save.t=setTimeout(push,700);status()}
+const use=window.claude&&typeof claude.use==='function'?claude.use('artifact'):Promise.resolve(null);
+Promise.resolve(use).then(a=>{art=a||null},()=>{art=null}).then(()=>{status();push()});
+
+/* ENTRY */
+const fe={emp:$('#f-emp'),s:$('#f-s'),e:$('#f-e'),half:$('#f-half'),note:$('#f-note')};
+fe.s.value=fe.e.value=TODAY;
+const ftype=()=>$('#f input[name=type]:checked')?.value||'';
+function fSum(){const t=ftype(),s=fe.s.value,e=fe.e.value||s,one=s&&s===e,lv=!t||TY[t].g==='l';
+ fe.half.disabled=!(one&&lv);if(fe.half.disabled)fe.half.checked=false;$('#f-halfw').style.opacity=fe.half.disabled?.45:1;
+ const em=EMP(fe.emp.value);
+ if(!em||!t||!s){$('#f-sum').innerHTML='<span class="mute">เลือกพนักงาน ประเภท และวันที่</span>';return}
+ if(e<s){$('#f-sum').innerHTML='<span class="mute">วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม</span>';return}
+ const r={type:t,start:s,end:e,half:fe.half.checked};
+ $('#f-sum').innerHTML=`${chip(t)} <b>${esc(nm(em))}</b> · ${rng(s,e)} · ${unit(r)}`}
+$('#f').addEventListener('input',e=>{if(e.target===fe.s&&(!fe.e.value||fe.e.value<fe.s.value))fe.e.value=fe.s.value;$('#f-err').textContent='';fSum()});
+$('#f').addEventListener('submit',e=>{e.preventDefault();
+ const t=ftype(),s=fe.s.value,en=fe.e.value||s,em=EMP(fe.emp.value);
+ const err=!em?'กรุณาเลือกพนักงาน':!t?'กรุณาเลือกประเภทการลาหรือใบเตือน':!s?'กรุณาใส่วันที่':en<s?'วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม':'';
+ if(err){$('#f-err').textContent=err;return}
+ D.recs.push({id:uid(),emp:em.id,type:t,start:s,end:en,half:fe.half.checked&&s===en&&TY[t].g==='l',note:fe.note.value.trim(),ts:Date.now()});
+ fe.note.value='';fe.half.checked=false;
+ save(`บันทึก${TY[t].g==='w'?'ใบเตือน':''}${TY[t].n} ของ ${nm(em)} แล้ว`)});
+function rEntry(){const v=fe.emp.value;
+ fe.emp.innerHTML='<option value="">— เลือกพนักงาน —</option>'+D.emps.map(e=>`<option value="${esc(e.id)}">${esc(e.code)} · ${esc(nm(e))}</option>`).join('');
+ fe.emp.value=EMP(v)?v:'';
+ const L=[...D.recs].sort((a,b)=>b.ts-a.ts).slice(0,12);
+ $('#recent').innerHTML=L.length?L.map(r=>{const e=EMP(r.emp);return `<li><span>${chip(r.type)}</span><div><div class="who">${esc(e?nm(e):'(ลบแล้ว)')}${r.sample?'<span class="tag">ตัวอย่าง</span>':''}</div><div class="when">${rng(r.start,r.end)} · ${unit(r)}${r.note?' · '+esc(r.note):''}</div></div><button class="x" data-del="${esc(r.id)}" aria-label="ลบรายการ">×</button></li>`}).join(''):'<li class="mute">ยังไม่มีการบันทึก</li>';
+ const smp=D.recs.filter(r=>r.sample).length;
+ $('#e-sample').innerHTML=smp?`<div class="note"><span>มีข้อมูลตัวอย่าง ${smp} รายการ</span><button type="button" id="s-clr">ล้างข้อมูลตัวอย่าง</button></div>`:'';
+ fSum()}
+$('#e-sample').addEventListener('click',e=>{if(e.target.id==='s-clr')ask('ล้างข้อมูลตัวอย่างทั้งหมดออก? ข้อมูลที่บันทึกเองจะยังอยู่','ล้างข้อมูล',()=>{D.recs=D.recs.filter(r=>!r.sample);save('ล้างข้อมูลตัวอย่างแล้ว')})});
+$('#recent').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const r=D.recs.find(x=>x.id===b.dataset.del);if(!r)return;const em=EMP(r.emp);
+ ask(`ลบรายการ "${TY[r.type].n}" ของ ${em?nm(em):''} วันที่ ${rng(r.start,r.end)} ?`,'ลบรายการ',()=>{D.recs=D.recs.filter(x=>x!==r);save('ลบรายการแล้ว')})});
+
+/* STATS */
+const sf=$('#s-from'),st=$('#s-to'),sq=$('#s-q');
+const opt=e=>e.code+' · '+nm(e);
+if(UI.from!==undefined){sf.value=UI.from||'';st.value=UI.to||''}else{sf.value=iso(new Date(now.getFullYear(),now.getMonth(),1));st.value=iso(new Date(now.getFullYear(),now.getMonth()+1,0))}
+if(UI.sel&&EMP(UI.sel))sq.value=opt(EMP(UI.sel));
+function pick(){const q=sq.value.trim().toLowerCase();if(!q)return null;
+ let m=D.emps.find(e=>opt(e).toLowerCase()===q||e.code.toLowerCase()===q);if(m)return m;
+ const L=D.emps.filter(e=>e.code.toLowerCase().includes(q)||nm(e).toLowerCase().includes(q));return L.length===1?L[0]:L.length?L:null}
+const counts=(id,a,b)=>{const c=Object.fromEntries(T.map(t=>[t.k,0]));for(const r of D.recs)if(r.emp===id)c[r.type]+=amt(r,a,b);return c};
+const rlabel=(a,b)=>!a&&!b?'ข้อมูลทั้งหมด':(a?th(a):'เริ่มต้น')+' – '+(b?th(b):'ล่าสุด');
+function rStats(){const a=sf.value,b=st.value;
+ $('#s-dl').innerHTML=D.emps.map(e=>`<option value="${esc(opt(e))}"></option>`).join('');
+ const p=pick(),e=p&&!Array.isArray(p)?p:null;
+ UI.from=a;UI.to=b;UI.sel=e?e.id:null;keepUI();
+ $('#s-err').textContent=sq.value.trim()&&!e?(Array.isArray(p)?`พบ ${p.length} คน พิมพ์ให้เจาะจงขึ้นหรือเลือกจากรายการ`:'ไม่พบพนักงานนี้'):'';
+ const out=$('#s-out');
+ if(!e){out.innerHTML='<div class="empty">เลือกรหัสพนักงานหรือชื่อด้านบน เพื่อดูสถิติการลา</div>';return}
+ if(a&&b&&b<a){out.innerHTML='<div class="empty">วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม</div>';return}
+ const c=counts(e.id,a,b),f=UI.df||'all';
+ const ld=['l1','l2','l3','l4'].reduce((s,k)=>s+c[k],0),wd=['w1','w2','w3'].reduce((s,k)=>s+c[k],0);
+ const mx=Math.max(1,...T.map(t=>c[t.k]));
+ const bar=t=>`<div class="bar${c[t.k]?'':' z'}"><span>${t.n}</span><div class="tr"><i style="--c:${t.c};width:${c[t.k]/mx*100}%"></i></div><b>${c[t.k]?num(c[t.k])+(t.g==='w'?' ครั้ง':' วัน'):'–'}</b></div>`;
+ const L=D.recs.filter(r=>r.emp===e.id&&ov(r,a,b)&&(f==='all'||TY[r.type].g===f)).sort((x,y)=>y.start.localeCompare(x.start));
+ out.innerHTML=`<div class="who2"><div><div class="mute">${esc(e.code)}</div><h2>${esc(nm(e))}</h2></div><div class="mute" style="font-size:15px">ช่วง ${rlabel(a,b)} · ลา <b style="color:var(--ink)">${num(ld)} วัน</b> · ใบเตือน <b style="color:${wd?'var(--acc)':'var(--ink)'}">${wd} ครั้ง</b></div></div>
+ <div class="bars"><div class="grp">วันลา</div>${T.filter(t=>t.g==='l').map(bar).join('')}<div class="grp">ใบเตือน</div>${T.filter(t=>t.g==='w').map(bar).join('')}</div>
+ <h2>รายการวันที่</h2>
+ <div class="seg" id="d-seg">${[['all','ทั้งหมด'],['l','วันลา'],['w','ใบเตือน']].map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${k===f}">${n}</button>`).join('')}</div>
+ <ul class="tl">${L.length?L.map(r=>`<li><div class="d">${th(r.start)}${r.end!==r.start?`<small>ถึง ${th(r.end)}</small>`:''}</div><div>${chip(r.type)} <span class="mute" style="font-size:14px">${unit(r)}</span>${r.sample?'<span class="tag">ตัวอย่าง</span>':''}${r.note?`<p>${esc(r.note)}</p>`:''}</div></li>`).join(''):'<li class="mute" style="display:block">ไม่มีรายการในช่วงนี้</li>'}</ul>`}
+for(const el of [sf,st,sq])el.addEventListener('input',rStats);
+$('#s-out').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;UI.df=b.dataset.f;keepUI();rStats()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)$('#m-no').click()});
+
+/* STAFF */
+const sc=$('#st-code'),s1=$('#st-first'),s2=$('#st-last');let editing=null;
+function stReset(){editing=null;sc.value=s1.value=s2.value='';$('#st-title').textContent='เพิ่มพนักงานใหม่';$('#st-go').textContent='เพิ่ม';$('#st-cancel').hidden=true;$('#st-err').textContent=''}
+$('#st-cancel').onclick=()=>{stReset();rStaff()};
+$('#st-f').addEventListener('submit',e=>{e.preventDefault();
+ const code=sc.value.trim().toUpperCase(),f=s1.value.trim(),l=s2.value.trim();
+ const err=!code?'กรุณาใส่รหัสพนักงาน':!f?'กรุณาใส่ชื่อ':D.emps.some(x=>x.code.toUpperCase()===code&&x.id!==editing)?'รหัสนี้มีอยู่แล้ว':'';
+ if(err){$('#st-err').textContent=err;return}
+ if(editing){const x=EMP(editing);Object.assign(x,{code,first:f,last:l});stReset();save('แก้ไขข้อมูลพนักงานแล้ว')}
+ else{D.emps.push({id:'e'+uid(),code,first:f,last:l});stReset();save(`เพิ่ม ${f} แล้ว`);sc.focus()}});
+function rStaff(){$('#st-count').textContent=`ทั้งหมด ${D.emps.length} คน · เพิ่ม แก้ไข หรือลบรายชื่อได้ที่นี่`;
+ const n={};for(const r of D.recs)n[r.emp]=(n[r.emp]||0)+1;
+ $('#st-tab tbody').innerHTML=D.emps.map((e,i)=>`<tr${editing===e.id?' class="ed"':''}><td>${i+1}</td><td>${esc(e.code)}</td><td>${esc(e.first)}</td><td>${esc(e.last)}</td><td>${n[e.id]?n[e.id]+' รายการ':''}</td><td class="act"><button type="button" data-ed="${esc(e.id)}">แก้ไข</button><button type="button" class="del" data-rm="${esc(e.id)}">ลบ</button></td></tr>`).join('')}
+$('#st-tab').addEventListener('click',e=>{const ed=e.target.closest('[data-ed]'),rm=e.target.closest('[data-rm]');
+ if(ed){const x=EMP(ed.dataset.ed);editing=x.id;sc.value=x.code;s1.value=x.first;s2.value=x.last;$('#st-title').textContent='แก้ไข '+nm(x);$('#st-go').textContent='บันทึกการแก้ไข';$('#st-cancel').hidden=false;rStaff();s1.focus()}
+ if(rm){const x=EMP(rm.dataset.rm),k=D.recs.filter(r=>r.emp===x.id).length;
+  ask(`ลบ ${x.code} ${nm(x)} ออกจากรายชื่อ?`+(k?` ประวัติการลาและใบเตือน ${k} รายการของคนนี้จะถูกลบด้วย`:''),'ลบพนักงาน',()=>{D.emps=D.emps.filter(y=>y!==x);D.recs=D.recs.filter(r=>r.emp!==x.id);if(editing===x.id)stReset();if(UI.sel===x.id){UI.sel=null;sq.value=''}save(`ลบ ${nm(x)} แล้ว`)})}});
+
+/* ROUTER */
+const V=['entry','stats','staff'];
+const cur=()=>V.includes(location.hash.slice(1))?location.hash.slice(1):'entry';
+function render(){const v=cur();
+ for(const x of V)$('#v-'+x).hidden=x!==v;
+ for(const a of document.querySelectorAll('.side nav a'))a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ if(v==='entry')rEntry();else if(v==='stats')rStats();else rStaff();
+ status()}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();
+}
+</script>
+</body>
+</html>
