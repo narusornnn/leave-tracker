@@ -40,6 +40,7 @@ button{cursor:pointer}
 label,.fl{display:block;font-size:14px;font-weight:400;color:var(--mute);margin:0 0 6px}
 select,input[type=date],input[type=text],input[type=search],input[type=password],input[type=email],textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);font-weight:400;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none}
 select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:38px}
+input:disabled{opacity:.75}
 select:focus,input:focus,textarea:focus{outline:none;border-color:color-mix(in srgb,var(--gold) 70%,transparent);background:var(--solid);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 18%,transparent)}
 .tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 7px;color:var(--mute);margin-left:6px;vertical-align:2px;font-weight:400}
 .err{color:var(--warn);font-size:14px;min-height:1.6em;margin:4px 0 10px;font-weight:400}
@@ -196,7 +197,7 @@ main{margin-left:0;padding-inline:16px}
 <section id="v-stats" hidden>
   <div class="hd"><h1>สถิติการลา</h1><p>เลือกพนักงานและช่วงวันที่ เพื่อดูวันลาและใบเตือน</p></div>
   <div class="panel sbar" style="padding:16px">
-    <div><label for="s-q">รหัสพนักงานหรือชื่อ</label><input type="search" id="s-q" list="s-dl" placeholder="พิมพ์รหัสหรือชื่อ" autocomplete="off"><datalist id="s-dl"></datalist><p class="err" id="s-err" style="margin:6px 0 0;min-height:0"></p></div>
+    <div><label for="s-q">รหัสพนักงานหรือชื่อ</label><input type="search" id="s-q" list="s-dl" placeholder="พิมพ์รหัสหรือชื่อ" autocomplete="off"><datalist id="s-dl"></datalist><p class="err" id="s-err" style="margin:6px 0 0;min-height:0"></p><p class="uh" id="s-hint" style="min-height:0"></p></div>
     <div><label for="s-from">ตั้งแต่วันที่</label><input type="date" id="s-from"></div>
     <div><label for="s-to">ถึงวันที่</label><input type="date" id="s-to"></div>
   </div>
@@ -236,11 +237,12 @@ main{margin-left:0;padding-inline:16px}
   <div class="elist" id="st-list"></div>
 </section>
 <section id="v-users" hidden>
-  <div class="hd"><h1>ผู้ใช้งาน</h1><p id="u-count">สร้างบัญชีให้คนที่ต้องการดูสถิติการลา</p></div>
+  <div class="hd"><h1>ผู้ใช้งาน</h1><p id="u-count">สร้างบัญชีและกำหนดสิทธิ์</p></div>
   <form id="u-f" class="panel" novalidate style="margin-bottom:18px">
     <h2 id="u-title">สร้างผู้ใช้ใหม่</h2>
     <div class="uform">
-      <div><label for="u-user">ชื่อผู้ใช้ (ใช้ล็อกอิน)</label><input type="text" id="u-user" placeholder="เช่น somchai" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+      <div><label for="u-role">สิทธิ์</label><select id="u-role"><option value="user">User — ดูสถิติของตัวเอง</option><option value="admin">Admin — บันทึก/ลบการลา ดูได้ทุกคน</option></select></div>
+      <div><label for="u-user">ชื่อผู้ใช้ (ใช้ล็อกอิน)</label><input type="text" id="u-user" list="u-dl" placeholder="รหัสพนักงาน เช่น T6845900" autocomplete="off" autocapitalize="none" spellcheck="false"><datalist id="u-dl"></datalist><p class="uh" id="u-hint"></p></div>
       <div><label for="u-name">ชื่อที่แสดง</label><input type="text" id="u-name" placeholder="เว้นว่างได้" autocomplete="off"></div>
       <div><label for="u-pass">รหัสผ่าน</label><input type="text" id="u-pass" placeholder="อย่างน้อย 4 ตัวอักษร" autocomplete="new-password" autocapitalize="none" spellcheck="false"></div>
     </div>
@@ -253,7 +255,11 @@ main{margin-left:0;padding-inline:16px}
   <div class="elist" id="u-list"></div>
 </section>
 <style>
-.uform{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.uform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.uh{font-size:13px;color:var(--mute);margin:6px 0 0;min-height:1.4em}
+.role-a,.role-u{font-size:12px;font-weight:500;border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:2px}
+.role-a{background:linear-gradient(135deg,rgb(201 166 107/.35),rgb(201 166 107/.12));color:light-dark(#7a5a25,#e3c48e);box-shadow:0 0 12px rgb(201 166 107/.25)}
+.role-u{background:var(--soft);color:var(--mute);border:1px solid var(--line)}
 @media(max-width:900px){.uform{grid-template-columns:1fr}}
 .ubar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
 .erow.off{opacity:.6}
@@ -361,28 +367,33 @@ function status(s){if(s!==undefined)state=s;const el=$('#sync');if(!el)return;
  const M={load:['กำลังโหลด…','#b08d57'],sync:['กำลังบันทึก…','#b08d57'],err:['บันทึกไม่สำเร็จ','#c2410c'],off:['เชื่อมต่อฐานข้อมูลไม่ได้','#c2410c'],'':['เชื่อมต่อฐานข้อมูลแล้ว','#7aa35a']};
  const [t,c]=M[state]||M[''];el.textContent=t;el.style.setProperty('--d',c)}
 const rpc=(fn,args)=>api('rpc/'+fn,{method:'POST',body:args||{}});
+const recAdd=r=>OWNER?api('leave_records',{method:'POST',body:recRow(r),prefer:'return=minimal'}):rpc('staff_add_record',{p_token:vs.token,p_id:r.id,p_emp_id:r.emp,p_type:r.type,p_start:r.start,p_end:r.end,p_half:r.half,p_note:r.note});
+const recDel=r=>OWNER?api('leave_records?id=eq.'+encodeURIComponent(r.id),{method:'DELETE'}):rpc('staff_delete_record',{p_token:vs.token,p_id:r.id});
 async function load(){if(!AUTH())return;status('load');
  try{let emps,recs=[];
   if(OWNER){emps=await api('employees?select=id,code,first_name,last_name,sort&order=sort.asc,code.asc');
    let off=0;for(;;){const p=await api('leave_records?select=id,emp_id,type,start_date,end_date,half,note,created_at&order=start_date.desc,id.asc',{range:off+'-'+(off+999)});recs=recs.concat(p||[]);if(!p||p.length<1000)break;off+=1000}}
-  else{const j=await rpc('viewer_data',{p_token:vs.token});emps=j.employees;recs=j.records}
+  else{const j=await rpc('viewer_data',{p_token:vs.token});emps=j.employees;recs=j.records;if(j.role&&j.role!==vs.role){vs.role=j.role;LS.set('lv-vt',JSON.stringify(vs));rRole()}}
   D={emps:(emps||[]).map(toEmp),recs:(recs||[]).map(toRec)};LOADED=true;LOADERR='';LS.set('lv-cache',JSON.stringify(D));status('');render()}
  catch(err){if(/invalid_session/.test(err.message))return signOut('เซสชันหมดอายุ กรุณาเข้าสู่ระบบอีกครั้ง');
   status('off');LOADERR=(err.code?err.code+': ':'')+err.message;LOADED=true;render();toast(/does not exist|relation|PGRST20/i.test(err.message)?'ยังไม่พบตารางหรือฟังก์ชันในฐานข้อมูล กรุณารันโค้ด SQL ใน Supabase':'โหลดข้อมูลไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่')}}
 const errMsg=e=>e.status===401||/JWT|row-level|permission/i.test(e.message)?'ไม่มีสิทธิ์บันทึก กรุณาเข้าสู่ระบบเจ้าของอีกครั้ง':e.code==='23505'?'ข้อมูลซ้ำ เช่น รหัสพนักงานนี้มีอยู่แล้ว':'บันทึกไม่สำเร็จ ลองอีกครั้ง';
-async function run(apply,call,undo,msg){if(!OWNER)return;apply();render();status('sync');
+async function run(apply,call,undo,msg){if(!CANREC())return;apply();render();status('sync');
  try{await call();LS.set('lv-cache',JSON.stringify(D));status('');if(msg)toast(msg)}
- catch(e){undo();render();status('err');toast(errMsg(e))}}
+ catch(e){undo();render();if(/invalid_session/.test(e.message))return signOut('เซสชันหมดอายุ กรุณาเข้าสู่ระบบอีกครั้ง');status('err');toast(/not_allowed/.test(e.message)?'บัญชีนี้ไม่มีสิทธิ์ทำรายการนี้':errMsg(e))}}
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&AUTH())load()});
 
 /* auth: owner (Supabase Auth, email) or viewer (username created by owner) */
 let OWNER=!!sess,vs=null;try{vs=JSON.parse(LS.get('lv-vt')||'null')}catch(e){}
 const AUTH=()=>OWNER||!!vs;
+const ROLE=()=>OWNER?'owner':vs?(vs.role==='admin'?'admin':'user'):'';
+const CANREC=()=>ROLE()==='owner'||ROLE()==='admin';
+const RN={owner:'เจ้าของ',admin:'Admin',user:'User'};
 function rRole(){
- for(const a of document.querySelectorAll('[data-own]'))a.hidden=!OWNER;
+ for(const a of document.querySelectorAll('[data-own]'))a.hidden=a.dataset.v==='entry'?!CANREC():!OWNER;
  const who=OWNER?(sess&&sess.email||''):vs?(vs.display_name||vs.username):'';
- $('#brand-sub').textContent=OWNER?'เจ้าของ':'ผู้ชม';
- $('#role').innerHTML=`<b>${OWNER?'เจ้าของ':'ผู้ชม'}</b><span class="em">${esc(who)}</span>${OWNER?'<span id="sync"></span>':''}`;
+ $('#brand-sub').textContent=RN[ROLE()]||'';
+ $('#role').innerHTML=`<b>${RN[ROLE()]||''}</b><span class="em">${esc(who)}</span>${CANREC()?'<span id="sync"></span>':''}`;
  $('#auth-t').textContent='ออกจากระบบ';$('#auth').setAttribute('aria-label','ออกจากระบบ');
  $('#gate').hidden=AUTH();document.documentElement.classList.toggle('locked',!AUTH());status()}
 function signOut(msg){const t=sess&&sess.access_token,v=vs&&vs.token;
@@ -395,7 +406,7 @@ $('#g-f').addEventListener('submit',async e=>{e.preventDefault();const u=$('#g-u
  const b=$('#g-go');b.disabled=true;b.textContent='กำลังเข้าสู่ระบบ…';$('#g-err').textContent='';
  try{if(u.includes('@')){const j=await authReq('token?grant_type=password',{email:u,password:pw});keepSess(mkSess(j));OWNER=true;location.hash='#entry'}
   else{const j=await rpc('viewer_login',{p_username:u,p_password:pw});if(!j){$('#g-err').textContent='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';return}
-   vs=j;LS.set('lv-vt',JSON.stringify(j));location.hash='#stats'}
+   vs=j;LS.set('lv-vt',JSON.stringify(j));location.hash=j.role==='admin'?'#entry':'#stats'}
   $('#g-p').value='';rRole();render();load();toast('เข้าสู่ระบบแล้ว')}
  catch(err){$('#g-err').textContent=/invalid/i.test(err.message+err.code)?'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง':/fetch|network/i.test(err.message)?'เชื่อมต่อไม่ได้ ตรวจสอบอินเทอร์เน็ต':/function|PGRST20/i.test(err.message)?'ยังไม่ได้ติดตั้งระบบผู้ใช้ในฐานข้อมูล (รันไฟล์ users.sql)':'เข้าสู่ระบบไม่สำเร็จ: '+err.message}
  finally{b.disabled=false;b.textContent='เข้าสู่ระบบ'}});
@@ -417,7 +428,7 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();
  if(err){$('#f-err').textContent=err;return}
  const r={id:uid(),emp:em.id,type:t,start:s,end:en,half:fe.half.checked&&s===en&&TY[t].g==='l',note:fe.note.value.trim(),ts:Date.now()};
  fe.note.value='';fe.half.checked=false;
- run(()=>D.recs.push(r),()=>api('leave_records',{method:'POST',body:recRow(r),prefer:'return=minimal'}),()=>{D.recs=D.recs.filter(x=>x!==r)},`บันทึก${TY[t].g==='w'?'ใบเตือน':''}${TY[t].n} · ${nm(em)}`)});
+ run(()=>D.recs.push(r),()=>recAdd(r),()=>{D.recs=D.recs.filter(x=>x!==r)},`บันทึก${TY[t].g==='w'?'ใบเตือน':''}${TY[t].n} · ${nm(em)}`)});
 function rEntry(){const v=fe.emp.value;
  fe.emp.innerHTML='<option value="">เลือกพนักงาน</option>'+D.emps.map(e=>`<option value="${esc(e.id)}">${esc(e.code)} · ${esc(nm(e))}</option>`).join('');
  fe.emp.value=EMP(v)?v:'';
@@ -437,7 +448,7 @@ $('#e-sample').addEventListener('click',e=>{if(e.target.id!=='s-imp')return;cons
  run(()=>{D.emps.push(...emps);D.recs.push(...im.recs)},async()=>{if(emps.length)await api('employees',{method:'POST',body:emps.map(empRow),prefer:'return=minimal'});if(im.recs.length)await api('leave_records',{method:'POST',body:im.recs.map(recRow),prefer:'return=minimal'});LS.set('lv-imported','1')},
   ()=>{D.emps=D.emps.filter(x=>!emps.includes(x));D.recs=D.recs.filter(x=>!im.recs.includes(x))},'ย้ายข้อมูลขึ้นฐานข้อมูลแล้ว')});
 $('#recent').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const r=D.recs.find(x=>x.id===b.dataset.del);if(!r)return;const em=EMP(r.emp);
- ask(`ลบรายการ ${TY[r.type].n} ของ ${em?nm(em):''} วันที่ ${rng(r.start,r.end)}?`,'ลบ',()=>run(()=>{D.recs=D.recs.filter(x=>x!==r)},()=>api('leave_records?id=eq.'+encodeURIComponent(r.id),{method:'DELETE'}),()=>D.recs.push(r),'ลบรายการแล้ว'))});
+ ask(`ลบรายการ ${TY[r.type].n} ของ ${em?nm(em):''} วันที่ ${rng(r.start,r.end)}?`,'ลบ',()=>run(()=>{D.recs=D.recs.filter(x=>x!==r)},()=>recDel(r),()=>D.recs.push(r),'ลบรายการแล้ว'))});
 
 /* STATS */
 const sf=$('#s-from'),st=$('#s-to'),sq=$('#s-q');
@@ -451,7 +462,9 @@ const counts=(id,a,b)=>{const c=Object.fromEntries(T.map(t=>[t.k,0]));for(const 
 const rlabel=(a,b)=>!a&&!b?'ข้อมูลทั้งหมด':(a?th(a):'เริ่มต้น')+' – '+(b?th(b):'ล่าสุด');
 const LOADING='<div class="empty">กำลังโหลดข้อมูล…</div>';
 const EMPTY='<div class="empty"><div class="orb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>เลือกรหัสพนักงานหรือชื่อด้านบน</div>';
-function rStats(){const a=sf.value,b=st.value;
+function rStats(){const a=sf.value,b=st.value,me=ROLE()==='user';
+ sq.disabled=me;if(me){const own=D.emps[0];sq.value=own?opt(own):(vs?vs.username:'')}
+ $('#s-hint').textContent=me?'บัญชีนี้ดูได้เฉพาะข้อมูลของตัวเอง':'';
  $('#s-dl').innerHTML=D.emps.map(e=>`<option value="${esc(opt(e))}"></option>`).join('');
  const p=pick(),e=p&&!Array.isArray(p)?p:null;
  UI.from=a;UI.to=b;UI.sel=e?e.id:null;keepUI();
@@ -460,7 +473,7 @@ function rStats(){const a=sf.value,b=st.value;
  if(LOADERR&&!D.emps.length){out.innerHTML=`<div class="empty"><b style="color:var(--warn)">ดึงข้อมูลจากฐานข้อมูลไม่ได้</b><br><span style="font-size:14px">${esc(LOADERR)}</span></div>`;return}
  if(!LOADED){out.innerHTML=LOADING;return}
  if(!D.emps.length){out.innerHTML='<div class="empty">ยังไม่มีรายชื่อพนักงานในฐานข้อมูล</div>';return}
- if(!e){out.innerHTML=EMPTY;return}
+ if(!e){out.innerHTML=me&&!D.emps.length?'<div class="empty">ไม่พบรหัสพนักงานที่ตรงกับบัญชีนี้<br><span style="font-size:14px">ติดต่อเจ้าของให้ตั้งชื่อผู้ใช้เป็นรหัสพนักงานของคุณ</span></div>':EMPTY;return}
  if(a&&b&&b<a){out.innerHTML='<div class="empty">วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม</div>';return}
  const c=counts(e.id,a,b),f=UI.df||'all';
  const ld=['l1','l2','l3','l4'].reduce((s,k)=>s+c[k],0),wd=['w1','w2','w3'].reduce((s,k)=>s+c[k],0);
@@ -516,28 +529,32 @@ addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0],
 
 /* USERS (owner) */
 let U=null,uEdit=null;
-const uu={u:$('#u-user'),n:$('#u-name'),p:$('#u-pass'),a:$('#u-active')};
+const uu={u:$('#u-user'),n:$('#u-name'),p:$('#u-pass'),a:$('#u-active'),r:$('#u-role')};
+const empByCode=c=>D.emps.find(e=>e.code.toLowerCase()===String(c).trim().toLowerCase());
+function uHint(){const e=empByCode(uu.u.value),isU=uu.r.value==='user';$('#u-hint').innerHTML=e?`ตรงกับพนักงาน <b>${esc(nm(e))}</b>`:uu.u.value.trim()&&isU?'<span style="color:var(--warn)">ไม่ตรงกับรหัสพนักงานคนไหน</span>':isU?'User ต้องใช้รหัสพนักงานเป็นชื่อผู้ใช้':'Admin ใช้ชื่อผู้ใช้อะไรก็ได้';if(e&&!uu.n.value.trim())uu.n.placeholder=nm(e);else uu.n.placeholder='เว้นว่างได้'}
+uu.u.addEventListener('input',uHint);uu.r.addEventListener('change',uHint);
 const ago=t=>{if(!t)return 'ยังไม่เคยเข้าใช้';const d=new Date(t);return 'เข้าล่าสุด '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})+' '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})};
-function uReset(){uEdit=null;uu.u.value=uu.n.value=uu.p.value='';uu.a.checked=true;$('#u-title').textContent='สร้างผู้ใช้ใหม่';$('#u-go').textContent='สร้างผู้ใช้';$('#u-cancel').hidden=true;$('#u-err').textContent='';uu.p.placeholder='อย่างน้อย 4 ตัวอักษร'}
+function uReset(){uEdit=null;uu.u.value=uu.n.value=uu.p.value='';uu.a.checked=true;uu.r.value='user';$('#u-title').textContent='สร้างผู้ใช้ใหม่';$('#u-go').textContent='สร้างผู้ใช้';$('#u-cancel').hidden=true;$('#u-err').textContent='';uu.p.placeholder='อย่างน้อย 4 ตัวอักษร';uHint()}
 async function uLoad(){try{U=await rpc('admin_list_users');rUsers()}catch(e){U=[];$('#u-list').innerHTML=`<div class="empty"><b style="color:var(--warn)">โหลดรายชื่อผู้ใช้ไม่ได้</b><br><span style="font-size:14px">${esc(/function|PGRST20/i.test(e.message)?'ยังไม่ได้ติดตั้งระบบผู้ใช้ในฐานข้อมูล กรุณารันไฟล์ users.sql':e.message)}</span></div>`}}
-function rUsers(){if(!U){$('#u-list').innerHTML=LOADING;uLoad();return}
- $('#u-count').textContent=`ทั้งหมด ${U.length} บัญชี · ผู้ใช้ดูได้เฉพาะสถิติการลา`;
- $('#u-list').innerHTML=U.length?U.map((x,i)=>{const p=PAL[(i+2)%PAL.length],nm2=x.display_name||x.username;return `<div class="erow${uEdit===x.id?' ed':''}${x.active?'':' off'}"><div class="av" style="--a:${p[0]};--b:${p[1]}">${esc(ini({first:nm2,last:''}))}</div><div><div class="nm">${esc(nm2)}${x.active?'':'<span class="tag">ปิดใช้งาน</span>'}</div><small>@${esc(x.username)} · ${ago(x.last_login)}</small></div><div class="act"><button type="button" data-ued="${esc(x.id)}" aria-label="แก้ไข ${esc(nm2)}">${IC.ed}</button><button type="button" class="del" data-urm="${esc(x.id)}" aria-label="ลบ ${esc(nm2)}">${IC.rm}</button></div></div>`}).join(''):'<div class="empty">ยังไม่มีผู้ใช้ สร้างบัญชีแรกได้จากฟอร์มด้านบน</div>'}
+function rUsers(){$('#u-dl').innerHTML=D.emps.map(e=>`<option value="${esc(e.code)}">${esc(nm(e))}</option>`).join('');uHint();if(!U){$('#u-list').innerHTML=LOADING;uLoad();return}
+ $('#u-count').textContent=`ทั้งหมด ${U.length} บัญชี · Admin ${U.filter(x=>x.role==='admin').length} · User ${U.filter(x=>x.role!=='admin').length}`;
+ $('#u-list').innerHTML=U.length?U.map((x,i)=>{const p=PAL[(i+2)%PAL.length],nm2=x.display_name||x.username;return `<div class="erow${uEdit===x.id?' ed':''}${x.active?'':' off'}"><div class="av" style="--a:${p[0]};--b:${p[1]}">${esc(ini({first:nm2,last:''}))}</div><div><div class="nm">${esc(nm2)}<span class="role-${x.role==='admin'?'a':'u'}">${x.role==='admin'?'Admin':'User'}</span>${x.active?'':'<span class="tag">ปิดใช้งาน</span>'}</div><small>@${esc(x.username)}${x.role!=='admin'?(empByCode(x.username)?'':' · <span style="color:var(--warn)">ไม่ตรงรหัสพนักงาน</span>'):''} · ${ago(x.last_login)}</small></div><div class="act"><button type="button" data-ued="${esc(x.id)}" aria-label="แก้ไข ${esc(nm2)}">${IC.ed}</button><button type="button" class="del" data-urm="${esc(x.id)}" aria-label="ลบ ${esc(nm2)}">${IC.rm}</button></div></div>`}).join(''):'<div class="empty">ยังไม่มีผู้ใช้ สร้างบัญชีแรกได้จากฟอร์มด้านบน</div>'}
 $('#u-cancel').onclick=()=>{uReset();rUsers()};
 $('#u-f').addEventListener('submit',async e=>{e.preventDefault();const u=uu.u.value.trim(),n=uu.n.value.trim(),p=uu.p.value;
- const err=!u?'กรุณาใส่ชื่อผู้ใช้':/[\s@]/.test(u)?'ชื่อผู้ใช้ห้ามมีช่องว่างหรือ @':!uEdit&&!p?'กรุณาตั้งรหัสผ่าน':p&&p.length<4?'รหัสผ่านอย่างน้อย 4 ตัวอักษร':'';
+ const role=uu.r.value,em=empByCode(u);
+ const err=!u?'กรุณาใส่ชื่อผู้ใช้':/[\s@]/.test(u)?'ชื่อผู้ใช้ห้ามมีช่องว่างหรือ @':role==='user'&&!em?'สิทธิ์ User ต้องใช้รหัสพนักงานที่มีในระบบเป็นชื่อผู้ใช้':!uEdit&&!p?'กรุณาตั้งรหัสผ่าน':p&&p.length<4?'รหัสผ่านอย่างน้อย 4 ตัวอักษร':'';
  if(err){$('#u-err').textContent=err;return}
  const b=$('#u-go');b.disabled=true;status('sync');
- try{await rpc('admin_save_user',{p_id:uEdit,p_username:u,p_display_name:n,p_password:p||null,p_active:uu.a.checked});const was=uEdit;uReset();await uLoad();status('');toast(was?'แก้ไขผู้ใช้แล้ว':`สร้างผู้ใช้ ${u} แล้ว`)}
+ try{await rpc('admin_save_user',{p_id:uEdit,p_username:role==='user'?em.code:u,p_display_name:n||(em?nm(em):''),p_password:p||null,p_active:uu.a.checked,p_role:role});const was=uEdit;uReset();await uLoad();status('');toast(was?'แก้ไขผู้ใช้แล้ว':`สร้างผู้ใช้ ${u} แล้ว`)}
  catch(x){status('err');$('#u-err').textContent=x.code==='23505'?'ชื่อผู้ใช้นี้มีอยู่แล้ว':/not_allowed|JWT/.test(x.message)?'ไม่มีสิทธิ์ กรุณาเข้าสู่ระบบเจ้าของอีกครั้ง':'บันทึกไม่สำเร็จ: '+x.message}
  finally{b.disabled=false}});
 $('#u-list').addEventListener('click',e=>{const ed=e.target.closest('[data-ued]'),rm=e.target.closest('[data-urm]');
- if(ed){const x=U.find(y=>y.id===ed.dataset.ued);uEdit=x.id;uu.u.value=x.username;uu.n.value=x.display_name||'';uu.p.value='';uu.p.placeholder='เว้นว่างถ้าไม่เปลี่ยนรหัส';uu.a.checked=x.active;$('#u-title').textContent='แก้ไข '+(x.display_name||x.username);$('#u-go').textContent='บันทึก';$('#u-cancel').hidden=false;rUsers();$('#u-f').scrollIntoView({behavior:'smooth',block:'start'})}
+ if(ed){const x=U.find(y=>y.id===ed.dataset.ued);uEdit=x.id;uu.u.value=x.username;uu.n.value=x.display_name||'';uu.p.value='';uu.p.placeholder='เว้นว่างถ้าไม่เปลี่ยนรหัส';uu.a.checked=x.active;uu.r.value=x.role==='admin'?'admin':'user';uHint();$('#u-title').textContent='แก้ไข '+(x.display_name||x.username);$('#u-go').textContent='บันทึก';$('#u-cancel').hidden=false;rUsers();$('#u-f').scrollIntoView({behavior:'smooth',block:'start'})}
  if(rm){const x=U.find(y=>y.id===rm.dataset.urm);ask(`ลบผู้ใช้ ${x.username}? ผู้ใช้นี้จะเข้าระบบไม่ได้อีก`,'ลบผู้ใช้',async()=>{try{await rpc('admin_delete_user',{p_id:x.id});if(uEdit===x.id)uReset();await uLoad();toast('ลบผู้ใช้แล้ว')}catch(er){toast('ลบไม่สำเร็จ: '+er.message)}})}});
 
 /* ROUTER */
 const V=['entry','stats','staff','users'];
-const cur=()=>{const h=location.hash.slice(1);if(!OWNER)return 'stats';return V.includes(h)?h:'entry'};
+const cur=()=>{const h=location.hash.slice(1),r=ROLE();if(r==='owner')return V.includes(h)?h:'entry';if(r==='admin')return h==='stats'?'stats':'entry';return 'stats'};
 function render(){const v=cur();
  for(const x of V)$('#v-'+x).hidden=x!==v;
  for(const a of document.querySelectorAll('.side nav a'))a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
