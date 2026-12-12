@@ -270,7 +270,7 @@ const TY=Object.fromEntries(T.map(t=>[t.k,t]));
 const chip=k=>{const t=TY[k];return `<span class="tp" style="--c:${t.c}"><i></i>${t.g==='w'?'ใบเตือน':''}${t.n}</span>`};
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
-let D={emps:[],recs:[]},LOADED=false;
+let D={emps:[],recs:[]},LOADED=false,LOADERR='';
 try{const C=JSON.parse(LS.get('lv-cache')||'null');if(C&&C.emps){D=C;LOADED=true}}catch(e){}
 let UI={};try{UI=JSON.parse(sessionStorage.getItem('lv-ui')||'{}')||{}}catch(e){}
 const keepUI=()=>{try{sessionStorage.setItem('lv-ui',JSON.stringify(UI))}catch(e){}};
@@ -325,8 +325,8 @@ function status(s){if(s!==undefined)state=s;const el=$('#sync');if(!el)return;
 async function load(){status('load');
  try{const e=await api('employees?select=id,code,first_name,last_name,sort&order=sort.asc,code.asc');
   let recs=[],off=0;for(;;){const p=await api('leave_records?select=id,emp_id,type,start_date,end_date,half,note,created_at&order=start_date.desc,id.asc',{range:off+'-'+(off+999)});recs=recs.concat(p||[]);if(!p||p.length<1000)break;off+=1000}
-  D={emps:(e||[]).map(toEmp),recs:recs.map(toRec)};LOADED=true;LS.set('lv-cache',JSON.stringify(D));status('');render()}
- catch(err){status('off');if(!LOADED){LOADED=true;render()}toast(/does not exist|relation|PGRST20/i.test(err.message)?'ยังไม่พบตารางในฐานข้อมูล กรุณารันโค้ด SQL ใน Supabase':'โหลดข้อมูลไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่')}}
+  D={emps:(e||[]).map(toEmp),recs:recs.map(toRec)};LOADED=true;LOADERR='';LS.set('lv-cache',JSON.stringify(D));status('');render()}
+ catch(err){status('off');LOADERR=(err.code?err.code+': ':'')+err.message;render();if(!LOADED){LOADED=true;render()}toast(/does not exist|relation|PGRST20/i.test(err.message)?'ยังไม่พบตารางในฐานข้อมูล กรุณารันโค้ด SQL ใน Supabase':'โหลดข้อมูลไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่')}}
 const errMsg=e=>e.status===401||/JWT|row-level|permission/i.test(e.message)?'ไม่มีสิทธิ์บันทึก กรุณาเข้าสู่ระบบเจ้าของอีกครั้ง':e.code==='23505'?'ข้อมูลซ้ำ เช่น รหัสพนักงานนี้มีอยู่แล้ว':'บันทึกไม่สำเร็จ ลองอีกครั้ง';
 async function run(apply,call,undo,msg){if(!OWNER)return;apply();render();status('sync');
  try{await call();LS.set('lv-cache',JSON.stringify(D));status('');if(msg)toast(msg)}
@@ -409,7 +409,9 @@ function rStats(){const a=sf.value,b=st.value;
  UI.from=a;UI.to=b;UI.sel=e?e.id:null;keepUI();
  $('#s-err').textContent=sq.value.trim()&&!e?(Array.isArray(p)?`พบ ${p.length} คน เลือกจากรายการหรือพิมพ์ให้เจาะจงขึ้น`:'ไม่พบพนักงานนี้'):'';
  const out=$('#s-out');
+ if(LOADERR&&!D.emps.length){out.innerHTML=`<div class="empty"><b style="color:var(--warn)">ดึงข้อมูลจากฐานข้อมูลไม่ได้</b><br><span style="font-size:14px">${esc(LOADERR)}</span></div>`;return}
  if(!LOADED){out.innerHTML=LOADING;return}
+ if(!D.emps.length){out.innerHTML='<div class="empty">ยังไม่มีรายชื่อพนักงานในฐานข้อมูล</div>';return}
  if(!e){out.innerHTML=EMPTY;return}
  if(a&&b&&b<a){out.innerHTML='<div class="empty">วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม</div>';return}
  const c=counts(e.id,a,b),f=UI.df||'all';
