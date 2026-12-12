@@ -4,7 +4,7 @@
 <meta charset="utf-8" data-k>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" data-k>
 <title data-k>บันทึกการลางาน</title>
-<meta name="claude:search" content="เว็บแอปบันทึกวันลาและใบเตือนของพนักงาน ดีไซน์มินิมอลแบบกระจกมีแสงเงา เปลี่ยนโทนสว่างหรือมืดตามธีมของเครื่อง แถบเมนูด้านข้างเลื่อนซ่อนได้ เจ้าของเข้าสู่ระบบเพื่อบันทึกข้อมูลและจัดการพนักงาน ผู้ชมทั่วไปดูได้เฉพาะสถิติการลารายคนตามช่วงวันที่ ข้อมูลเก็บในฐานข้อมูลกลางจึงเห็นตรงกันทุกเครื่อง" data-k>
+<meta name="claude:search" content="เว็บแอปบันทึกวันลาและใบเตือนของพนักงาน ดีไซน์มินิมอลแบบกระจกมีแสงเงา เปลี่ยนโทนสว่างหรือมืดตามธีมของเครื่อง แถบเมนูด้านข้างเลื่อนซ่อนได้ เจ้าของเข้าสู่ระบบเพื่อบันทึกข้อมูลและจัดการพนักงาน ผู้ใช้ที่เจ้าของสร้างบัญชีให้เข้าสู่ระบบเพื่อดูสถิติการลารายคนตามช่วงวันที่ ข้อมูลเก็บในฐานข้อมูลกลางจึงเห็นตรงกันทุกเครื่อง" data-k>
 <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)" data-k>
 <meta name="theme-color" content="#0c0c0b" media="(prefers-color-scheme: dark)" data-k>
 <link rel="icon" href="icon.svg" type="image/svg+xml" data-k>
@@ -86,6 +86,7 @@ main{margin-left:0;padding-inline:16px}
     <a class="nv" href="#entry" data-v="entry" data-own hidden><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>บันทึกข้อมูล</a>
     <a class="nv" href="#stats" data-v="stats"><svg viewBox="0 0 24 24"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg>สถิติการลา</a>
     <a class="nv" href="#staff" data-v="staff" data-own hidden><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/></svg>รายชื่อพนักงาน</a>
+    <a class="nv" href="#users" data-v="users" data-own hidden><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>ผู้ใช้งาน</a>
   </nav>
   <div class="sfoot">
     <div class="role" id="role"></div>
@@ -234,6 +235,29 @@ main{margin-left:0;padding-inline:16px}
   <div style="margin-bottom:12px"><input type="search" id="st-q" placeholder="ค้นหาพนักงาน" aria-label="ค้นหาพนักงาน" autocomplete="off"></div>
   <div class="elist" id="st-list"></div>
 </section>
+<section id="v-users" hidden>
+  <div class="hd"><h1>ผู้ใช้งาน</h1><p id="u-count">สร้างบัญชีให้คนที่ต้องการดูสถิติการลา</p></div>
+  <form id="u-f" class="panel" novalidate style="margin-bottom:18px">
+    <h2 id="u-title">สร้างผู้ใช้ใหม่</h2>
+    <div class="uform">
+      <div><label for="u-user">ชื่อผู้ใช้ (ใช้ล็อกอิน)</label><input type="text" id="u-user" placeholder="เช่น somchai" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+      <div><label for="u-name">ชื่อที่แสดง</label><input type="text" id="u-name" placeholder="เว้นว่างได้" autocomplete="off"></div>
+      <div><label for="u-pass">รหัสผ่าน</label><input type="text" id="u-pass" placeholder="อย่างน้อย 4 ตัวอักษร" autocomplete="new-password" autocapitalize="none" spellcheck="false"></div>
+    </div>
+    <div class="ubar">
+      <label class="chk" style="margin:0"><input type="checkbox" id="u-active" checked> เปิดใช้งาน</label>
+      <div style="display:flex;gap:8px;margin-left:auto"><button class="btn" type="button" id="u-cancel" hidden>ยกเลิก</button><button class="btn pri" type="submit" id="u-go">สร้างผู้ใช้</button></div>
+    </div>
+    <p class="err" id="u-err" role="alert" style="margin-bottom:0"></p>
+  </form>
+  <div class="elist" id="u-list"></div>
+</section>
+<style>
+.uform{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.uform{grid-template-columns:1fr}}
+.ubar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.erow.off{opacity:.6}
+</style>
 <style>
 @media(max-width:600px){main .panel{padding:18px 16px}.bar{grid-template-columns:86px minmax(0,1fr) 54px;gap:10px}.tl li{grid-template-columns:82px minmax(0,1fr);gap:12px}.big{width:100%}.big div{flex:1}h1{font-size:30px}}
 </style>
@@ -249,14 +273,28 @@ main{margin-left:0;padding-inline:16px}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <div id="modal" class="ov" hidden><div class="panel" role="alertdialog" aria-modal="true"><p id="m-txt" style="margin:0;font-weight:400"></p><div class="acts"><button class="btn" id="m-no" type="button">ยกเลิก</button><button class="btn pri" id="m-ok" type="button">ยืนยัน</button></div></div></div>
-<div id="login" class="ov" hidden><form class="panel" id="l-f" novalidate role="dialog" aria-modal="true" aria-labelledby="l-h">
-  <h2 id="l-h">เข้าสู่ระบบเจ้าของ</h2>
-  <p class="mute" style="margin:0 0 18px;font-size:15px">ใช้อีเมลและรหัสผ่านบัญชีเจ้าของ เข้าได้จากทุกเครื่อง</p>
-  <div class="field" style="margin-bottom:12px"><label for="l-em">อีเมล</label><input type="email" id="l-em" autocomplete="username" inputmode="email"></div>
-  <div class="field" style="margin-bottom:12px"><label for="l-pw">รหัสผ่าน</label><input type="password" id="l-pw" autocomplete="current-password"></div>
-  <p class="err" id="l-err" role="alert"></p>
-  <div class="acts" style="margin-top:4px"><button class="btn" type="button" id="l-no">ยกเลิก</button><button class="btn pri" type="submit" id="l-go">เข้าสู่ระบบ</button></div>
-</form></div>
+<style>
+#gate{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));background:var(--bg);overflow-y:auto}
+#gate::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(45% 40% at 80% 10%,rgb(201 166 107/.28),transparent 70%),radial-gradient(40% 35% at 10% 90%,rgb(0 176 240/.12),transparent 70%)}
+.locked body{overflow:hidden}
+#gate .panel{width:min(400px,100%);padding:32px 28px;text-align:center;animation:pop .4s cubic-bezier(.2,.8,.2,1)}
+#gate .logo{width:64px;height:64px;margin:0 auto 18px;border-radius:18px;box-shadow:0 14px 30px -10px rgb(201 166 107/.7)}
+#gate h1{font-size:26px}
+#gate form{text-align:start;margin-top:24px}
+#gate .hint{font-size:13px;color:var(--mute);margin:16px 0 0;text-align:center}
+</style>
+<div id="gate" hidden><div class="panel">
+  <svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#161614"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="118" y="134" width="64" height="64" rx="16" fill="#f4f1ea"/><path d="M134 166l14 14 22-26" stroke="#161614" stroke-width="12"/><path d="M224 166h170" stroke="#f4f1ea" stroke-width="22"/><rect x="118" y="224" width="64" height="64" rx="16" fill="#c9a66b"/><path d="M134 256l14 14 22-26" stroke="#161614" stroke-width="12"/><path d="M224 256h140" stroke="#f4f1ea" stroke-width="22"/><rect x="124" y="320" width="52" height="52" rx="13" stroke="#f4f1ea" stroke-opacity=".55" stroke-width="10"/><path d="M224 346h110" stroke="#f4f1ea" stroke-opacity=".55" stroke-width="22"/></g></svg>
+  <h1>บันทึกการลา</h1>
+  <p class="mute" style="margin:6px 0 0">เข้าสู่ระบบเพื่อดูข้อมูล</p>
+  <form id="g-f" novalidate>
+    <div class="field" style="margin-bottom:14px"><label for="g-u">ชื่อผู้ใช้</label><input type="text" id="g-u" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
+    <div class="field" style="margin-bottom:8px"><label for="g-p">รหัสผ่าน</label><input type="password" id="g-p" autocomplete="current-password"></div>
+    <p class="err" id="g-err" role="alert"></p>
+    <button class="btn pri" type="submit" id="g-go" style="width:100%">เข้าสู่ระบบ</button>
+  </form>
+  <p class="hint">ยังไม่มีบัญชี? ติดต่อเจ้าของเพื่อขอชื่อผู้ใช้และรหัสผ่าน</p>
+</div></div>
 <div id="toast" role="status"></div>
 </div>
 <script data-k>
@@ -307,7 +345,7 @@ async function authReq(q,body,tok){const h={apikey:KEY,'Content-Type':'applicati
 let refreshing=null;
 async function token(){if(!sess)return null;
  if(Date.now()/1000<sess.expires_at-60)return sess.access_token;
- refreshing=refreshing||authReq('token?grant_type=refresh_token',{refresh_token:sess.refresh_token}).then(j=>{keepSess(mkSess(j))},()=>{keepSess(null);OWNER=false;rRole();render();toast('หมดเวลาเข้าสู่ระบบ กรุณาเข้าสู่ระบบอีกครั้ง')}).finally(()=>{refreshing=null});
+ refreshing=refreshing||authReq('token?grant_type=refresh_token',{refresh_token:sess.refresh_token}).then(j=>{keepSess(mkSess(j))},()=>{signOut('หมดเวลาเข้าสู่ระบบ กรุณาเข้าสู่ระบบอีกครั้ง')}).finally(()=>{refreshing=null});
  await refreshing;return sess&&sess.access_token}
 async function api(path,{method='GET',body,prefer,range}={}){const t=await token();const h={apikey:KEY};
  if(t)h.Authorization='Bearer '+t;if(body)h['Content-Type']='application/json';if(prefer)h.Prefer=prefer;if(range)h.Range=range;
@@ -322,34 +360,44 @@ let state='';
 function status(s){if(s!==undefined)state=s;const el=$('#sync');if(!el)return;
  const M={load:['กำลังโหลด…','#b08d57'],sync:['กำลังบันทึก…','#b08d57'],err:['บันทึกไม่สำเร็จ','#c2410c'],off:['เชื่อมต่อฐานข้อมูลไม่ได้','#c2410c'],'':['เชื่อมต่อฐานข้อมูลแล้ว','#7aa35a']};
  const [t,c]=M[state]||M[''];el.textContent=t;el.style.setProperty('--d',c)}
-async function load(){status('load');
- try{const e=await api('employees?select=id,code,first_name,last_name,sort&order=sort.asc,code.asc');
-  let recs=[],off=0;for(;;){const p=await api('leave_records?select=id,emp_id,type,start_date,end_date,half,note,created_at&order=start_date.desc,id.asc',{range:off+'-'+(off+999)});recs=recs.concat(p||[]);if(!p||p.length<1000)break;off+=1000}
-  D={emps:(e||[]).map(toEmp),recs:recs.map(toRec)};LOADED=true;LOADERR='';LS.set('lv-cache',JSON.stringify(D));status('');render()}
- catch(err){status('off');LOADERR=(err.code?err.code+': ':'')+err.message;render();if(!LOADED){LOADED=true;render()}toast(/does not exist|relation|PGRST20/i.test(err.message)?'ยังไม่พบตารางในฐานข้อมูล กรุณารันโค้ด SQL ใน Supabase':'โหลดข้อมูลไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่')}}
+const rpc=(fn,args)=>api('rpc/'+fn,{method:'POST',body:args||{}});
+async function load(){if(!AUTH())return;status('load');
+ try{let emps,recs=[];
+  if(OWNER){emps=await api('employees?select=id,code,first_name,last_name,sort&order=sort.asc,code.asc');
+   let off=0;for(;;){const p=await api('leave_records?select=id,emp_id,type,start_date,end_date,half,note,created_at&order=start_date.desc,id.asc',{range:off+'-'+(off+999)});recs=recs.concat(p||[]);if(!p||p.length<1000)break;off+=1000}}
+  else{const j=await rpc('viewer_data',{p_token:vs.token});emps=j.employees;recs=j.records}
+  D={emps:(emps||[]).map(toEmp),recs:(recs||[]).map(toRec)};LOADED=true;LOADERR='';LS.set('lv-cache',JSON.stringify(D));status('');render()}
+ catch(err){if(/invalid_session/.test(err.message))return signOut('เซสชันหมดอายุ กรุณาเข้าสู่ระบบอีกครั้ง');
+  status('off');LOADERR=(err.code?err.code+': ':'')+err.message;LOADED=true;render();toast(/does not exist|relation|PGRST20/i.test(err.message)?'ยังไม่พบตารางหรือฟังก์ชันในฐานข้อมูล กรุณารันโค้ด SQL ใน Supabase':'โหลดข้อมูลไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่')}}
 const errMsg=e=>e.status===401||/JWT|row-level|permission/i.test(e.message)?'ไม่มีสิทธิ์บันทึก กรุณาเข้าสู่ระบบเจ้าของอีกครั้ง':e.code==='23505'?'ข้อมูลซ้ำ เช่น รหัสพนักงานนี้มีอยู่แล้ว':'บันทึกไม่สำเร็จ ลองอีกครั้ง';
 async function run(apply,call,undo,msg){if(!OWNER)return;apply();render();status('sync');
  try{await call();LS.set('lv-cache',JSON.stringify(D));status('');if(msg)toast(msg)}
  catch(e){undo();render();status('err');toast(errMsg(e))}}
-addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&AUTH())load()});
 
-/* owner auth */
-let OWNER=!!sess;
+/* auth: owner (Supabase Auth, email) or viewer (username created by owner) */
+let OWNER=!!sess,vs=null;try{vs=JSON.parse(LS.get('lv-vt')||'null')}catch(e){}
+const AUTH=()=>OWNER||!!vs;
 function rRole(){
  for(const a of document.querySelectorAll('[data-own]'))a.hidden=!OWNER;
- $('#brand-sub').textContent=OWNER?'เจ้าของ':'โหมดผู้ชม';
- $('#role').innerHTML=OWNER?`<b>เจ้าของ</b><span class="em">${esc(sess&&sess.email||'')}</span><span id="sync"></span>`:'<b>โหมดผู้ชม</b>ดูได้เฉพาะสถิติการลา';
- $('#auth-t').textContent=OWNER?'ออกจากระบบ':'เข้าสู่ระบบเจ้าของ';
- $('#auth').setAttribute('aria-label',OWNER?'ออกจากระบบ':'เข้าสู่ระบบเจ้าของ');status()}
-function openLogin(){$('#l-pw').value='';$('#l-err').textContent='';$('#login').hidden=false;($('#l-em').value?$('#l-pw'):$('#l-em')).focus()}
-$('#auth').onclick=async()=>{if(OWNER){const t=sess&&sess.access_token;keepSess(null);OWNER=false;rRole();location.hash='#stats';render();toast('ออกจากระบบแล้ว');if(t)authReq('logout',{},t).catch(()=>{})}else openLogin()};
-$('#l-no').onclick=()=>{$('#login').hidden=true};
-$('#l-f').addEventListener('submit',async e=>{e.preventDefault();const em=$('#l-em').value.trim(),pw=$('#l-pw').value;
- if(!em||!pw){$('#l-err').textContent='กรุณาใส่อีเมลและรหัสผ่าน';return}
- const b=$('#l-go');b.disabled=true;b.textContent='กำลังเข้าสู่ระบบ…';
- try{const j=await authReq('token?grant_type=password',{email:em,password:pw});keepSess(mkSess(j));
-  OWNER=true;$('#login').hidden=true;rRole();location.hash='#entry';render();toast('เข้าสู่ระบบเจ้าของแล้ว');load()}
- catch(err){$('#l-err').textContent=/invalid/i.test(err.message+err.code)?'อีเมลหรือรหัสผ่านไม่ถูกต้อง':/fetch|network/i.test(err.message)?'เชื่อมต่อไม่ได้ ตรวจสอบอินเทอร์เน็ต':'เข้าสู่ระบบไม่สำเร็จ: '+err.message}
+ const who=OWNER?(sess&&sess.email||''):vs?(vs.display_name||vs.username):'';
+ $('#brand-sub').textContent=OWNER?'เจ้าของ':'ผู้ชม';
+ $('#role').innerHTML=`<b>${OWNER?'เจ้าของ':'ผู้ชม'}</b><span class="em">${esc(who)}</span>${OWNER?'<span id="sync"></span>':''}`;
+ $('#auth-t').textContent='ออกจากระบบ';$('#auth').setAttribute('aria-label','ออกจากระบบ');
+ $('#gate').hidden=AUTH();document.documentElement.classList.toggle('locked',!AUTH());status()}
+function signOut(msg){const t=sess&&sess.access_token,v=vs&&vs.token;
+ keepSess(null);OWNER=false;vs=null;LS.del('lv-vt');LS.del('lv-cache');D={emps:[],recs:[]};LOADED=false;U=null;UI={};keepUI();sq.value='';
+ location.hash='';rRole();render();$('#g-p').value='';if(msg)toast(msg);
+ if(t)authReq('logout',{},t).catch(()=>{});if(v)rpc('viewer_logout',{p_token:v}).catch(()=>{})}
+$('#auth').onclick=()=>ask('ออกจากระบบ?','ออกจากระบบ',()=>signOut('ออกจากระบบแล้ว'));
+$('#g-f').addEventListener('submit',async e=>{e.preventDefault();const u=$('#g-u').value.trim(),pw=$('#g-p').value;
+ if(!u||!pw){$('#g-err').textContent='กรุณาใส่ชื่อผู้ใช้และรหัสผ่าน';return}
+ const b=$('#g-go');b.disabled=true;b.textContent='กำลังเข้าสู่ระบบ…';$('#g-err').textContent='';
+ try{if(u.includes('@')){const j=await authReq('token?grant_type=password',{email:u,password:pw});keepSess(mkSess(j));OWNER=true;location.hash='#entry'}
+  else{const j=await rpc('viewer_login',{p_username:u,p_password:pw});if(!j){$('#g-err').textContent='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';return}
+   vs=j;LS.set('lv-vt',JSON.stringify(j));location.hash='#stats'}
+  $('#g-p').value='';rRole();render();load();toast('เข้าสู่ระบบแล้ว')}
+ catch(err){$('#g-err').textContent=/invalid/i.test(err.message+err.code)?'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง':/fetch|network/i.test(err.message)?'เชื่อมต่อไม่ได้ ตรวจสอบอินเทอร์เน็ต':/function|PGRST20/i.test(err.message)?'ยังไม่ได้ติดตั้งระบบผู้ใช้ในฐานข้อมูล (รันไฟล์ users.sql)':'เข้าสู่ระบบไม่สำเร็จ: '+err.message}
  finally{b.disabled=false;b.textContent='เข้าสู่ระบบ'}});
 
 /* ENTRY */
@@ -466,18 +514,39 @@ addEventListener('touchstart',e=>{const t=e.touches[0];const o=app.classList.con
 addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=Math.abs(t.clientY-ty);tx=null;if(dy>60)return;
  if(dx>60&&!app.classList.contains('open'))setNav(true);else if(dx<-60&&app.classList.contains('open'))setNav(false)},{passive:true});
 
+/* USERS (owner) */
+let U=null,uEdit=null;
+const uu={u:$('#u-user'),n:$('#u-name'),p:$('#u-pass'),a:$('#u-active')};
+const ago=t=>{if(!t)return 'ยังไม่เคยเข้าใช้';const d=new Date(t);return 'เข้าล่าสุด '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})+' '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})};
+function uReset(){uEdit=null;uu.u.value=uu.n.value=uu.p.value='';uu.a.checked=true;$('#u-title').textContent='สร้างผู้ใช้ใหม่';$('#u-go').textContent='สร้างผู้ใช้';$('#u-cancel').hidden=true;$('#u-err').textContent='';uu.p.placeholder='อย่างน้อย 4 ตัวอักษร'}
+async function uLoad(){try{U=await rpc('admin_list_users');rUsers()}catch(e){U=[];$('#u-list').innerHTML=`<div class="empty"><b style="color:var(--warn)">โหลดรายชื่อผู้ใช้ไม่ได้</b><br><span style="font-size:14px">${esc(/function|PGRST20/i.test(e.message)?'ยังไม่ได้ติดตั้งระบบผู้ใช้ในฐานข้อมูล กรุณารันไฟล์ users.sql':e.message)}</span></div>`}}
+function rUsers(){if(!U){$('#u-list').innerHTML=LOADING;uLoad();return}
+ $('#u-count').textContent=`ทั้งหมด ${U.length} บัญชี · ผู้ใช้ดูได้เฉพาะสถิติการลา`;
+ $('#u-list').innerHTML=U.length?U.map((x,i)=>{const p=PAL[(i+2)%PAL.length],nm2=x.display_name||x.username;return `<div class="erow${uEdit===x.id?' ed':''}${x.active?'':' off'}"><div class="av" style="--a:${p[0]};--b:${p[1]}">${esc(ini({first:nm2,last:''}))}</div><div><div class="nm">${esc(nm2)}${x.active?'':'<span class="tag">ปิดใช้งาน</span>'}</div><small>@${esc(x.username)} · ${ago(x.last_login)}</small></div><div class="act"><button type="button" data-ued="${esc(x.id)}" aria-label="แก้ไข ${esc(nm2)}">${IC.ed}</button><button type="button" class="del" data-urm="${esc(x.id)}" aria-label="ลบ ${esc(nm2)}">${IC.rm}</button></div></div>`}).join(''):'<div class="empty">ยังไม่มีผู้ใช้ สร้างบัญชีแรกได้จากฟอร์มด้านบน</div>'}
+$('#u-cancel').onclick=()=>{uReset();rUsers()};
+$('#u-f').addEventListener('submit',async e=>{e.preventDefault();const u=uu.u.value.trim(),n=uu.n.value.trim(),p=uu.p.value;
+ const err=!u?'กรุณาใส่ชื่อผู้ใช้':/[\s@]/.test(u)?'ชื่อผู้ใช้ห้ามมีช่องว่างหรือ @':!uEdit&&!p?'กรุณาตั้งรหัสผ่าน':p&&p.length<4?'รหัสผ่านอย่างน้อย 4 ตัวอักษร':'';
+ if(err){$('#u-err').textContent=err;return}
+ const b=$('#u-go');b.disabled=true;status('sync');
+ try{await rpc('admin_save_user',{p_id:uEdit,p_username:u,p_display_name:n,p_password:p||null,p_active:uu.a.checked});const was=uEdit;uReset();await uLoad();status('');toast(was?'แก้ไขผู้ใช้แล้ว':`สร้างผู้ใช้ ${u} แล้ว`)}
+ catch(x){status('err');$('#u-err').textContent=x.code==='23505'?'ชื่อผู้ใช้นี้มีอยู่แล้ว':/not_allowed|JWT/.test(x.message)?'ไม่มีสิทธิ์ กรุณาเข้าสู่ระบบเจ้าของอีกครั้ง':'บันทึกไม่สำเร็จ: '+x.message}
+ finally{b.disabled=false}});
+$('#u-list').addEventListener('click',e=>{const ed=e.target.closest('[data-ued]'),rm=e.target.closest('[data-urm]');
+ if(ed){const x=U.find(y=>y.id===ed.dataset.ued);uEdit=x.id;uu.u.value=x.username;uu.n.value=x.display_name||'';uu.p.value='';uu.p.placeholder='เว้นว่างถ้าไม่เปลี่ยนรหัส';uu.a.checked=x.active;$('#u-title').textContent='แก้ไข '+(x.display_name||x.username);$('#u-go').textContent='บันทึก';$('#u-cancel').hidden=false;rUsers();$('#u-f').scrollIntoView({behavior:'smooth',block:'start'})}
+ if(rm){const x=U.find(y=>y.id===rm.dataset.urm);ask(`ลบผู้ใช้ ${x.username}? ผู้ใช้นี้จะเข้าระบบไม่ได้อีก`,'ลบผู้ใช้',async()=>{try{await rpc('admin_delete_user',{p_id:x.id});if(uEdit===x.id)uReset();await uLoad();toast('ลบผู้ใช้แล้ว')}catch(er){toast('ลบไม่สำเร็จ: '+er.message)}})}});
+
 /* ROUTER */
-const V=['entry','stats','staff'];
+const V=['entry','stats','staff','users'];
 const cur=()=>{const h=location.hash.slice(1);if(!OWNER)return 'stats';return V.includes(h)?h:'entry'};
 function render(){const v=cur();
  for(const x of V)$('#v-'+x).hidden=x!==v;
  for(const a of document.querySelectorAll('.side nav a'))a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  $('#crumb').textContent=OWNER?'เจ้าของ':'โหมดผู้ชม';
  if(mq.matches)setNav(false);
- if(v==='entry')rEntry();else if(v==='stats')rStats();else rStaff();
+ if(v==='entry')rEntry();else if(v==='stats')rStats();else if(v==='users')rUsers();else rStaff();
  status()}
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#modal').hidden)$('#m-no').click();else if(!$('#login').hidden)$('#l-no').click();else if(mq.matches&&app.classList.contains('open'))setNav(false)});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#modal').hidden)$('#m-no').click();else if(mq.matches&&app.classList.contains('open'))setNav(false)});
 rRole();render();load();
 }
 </script>
