@@ -100,6 +100,7 @@ main{margin-left:0;padding-inline:16px}
     <a class="nv" href="#stats" data-v="stats"><svg viewBox="0 0 24 24"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg><span data-i="stats">สถิติการลา</span></a>
     <a class="nv" href="#cal" data-v="cal"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r=".8" fill="currentColor"/><circle cx="12" cy="14.5" r=".8" fill="currentColor"/><circle cx="15.5" cy="14.5" r=".8" fill="currentColor"/></svg><span data-i="cal">ปฏิทินวันลา</span></a>
     <a class="nv" href="#staff" data-v="staff" data-own hidden><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/></svg>รายชื่อพนักงาน</a>
+    <a class="nv" href="#hist" data-v="hist" data-own hidden><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/><path d="M12 8v4.5l3 2"/></svg>ประวัติการบันทึก</a>
     <a class="nv" href="#users" data-v="users" data-own hidden><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>ผู้ใช้งาน</a>
   </nav>
   <div class="sfoot">
@@ -314,6 +315,33 @@ main{margin-left:0;padding-inline:16px}
   <div style="margin-bottom:12px"><input type="search" id="st-q" placeholder="ค้นหาพนักงาน" aria-label="ค้นหาพนักงาน" autocomplete="off"></div>
   <div class="elist" id="st-list"></div>
 </section>
+<style>
+.hbar{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:14px}
+@media(max-width:900px){.hbar{grid-template-columns:1fr 1fr}.hbar>div:first-child{grid-column:1/-1}}
+.hsum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.hl{list-style:none;margin:0;padding:0}
+.hl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 4px;border-top:1px solid var(--line)}
+.hl li:first-child{border-top:0}
+.hl .who{font-weight:500;line-height:1.35}
+.hl .who small{font-weight:300;color:var(--mute);font-size:13px;margin-left:6px}
+.hl .when{font-size:14px;color:var(--mute)}
+.hl .nt{font-size:14px;color:var(--mute);margin:2px 0 0}
+.hl .at{font-size:12px;color:var(--mute);margin-top:2px}
+.hmore{display:block;margin:14px auto 0}
+</style>
+<section id="v-hist" hidden>
+  <div class="hd"><h1>ประวัติการบันทึก</h1><p>รายการลาและใบเตือนทั้งหมด เรียงจากที่บันทึกล่าสุด ลบรายการที่บันทึกผิดได้จากที่นี่</p></div>
+  <div class="panel hbar" style="padding:16px">
+    <div><label for="h-q">รหัสพนักงานหรือชื่อ</label><input type="search" id="h-q" placeholder="เว้นว่าง = ทุกคน" autocomplete="off"></div>
+    <div><label for="h-from">วันที่ลา ตั้งแต่</label><input type="date" id="h-from"></div>
+    <div><label for="h-to">ถึง</label><input type="date" id="h-to"></div>
+  </div>
+  <div class="panel">
+    <div class="hsum"><span id="h-count" class="mute" style="font-size:14px"></span><div class="seg" id="h-seg"></div></div>
+    <ul class="hl" id="h-list"></ul>
+    <button class="btn hmore" type="button" id="h-more" hidden>แสดงเพิ่ม</button>
+  </div>
+</section>
 <section id="v-users" hidden>
   <div class="hd"><h1>ผู้ใช้งาน</h1><p id="u-count">สร้างบัญชีและกำหนดสิทธิ์</p></div>
   <form id="u-f" class="panel" novalidate style="margin-bottom:18px">
@@ -516,8 +544,8 @@ function applyTheme(){const r=document.documentElement;
  const dk=THEME==='dark'||(THEME==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
  for(const m of document.querySelectorAll('meta[name=theme-color]'))m.content=dk?'#0c0c0b':'#f5f4f0'}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-th]');if(s){THEME=s.dataset.th;LS.set('lv-theme',THEME);applyTheme();return}const b=e.target.closest('.thm');if(!b)return;THEME=TH[(TH.indexOf(THEME)+1)%3];LS.set('lv-theme',THEME);applyTheme();toast(tr(THEME))});
-const APP={v:'1.12.0',date:'2026-12-15'};
-const CHANGES=[['1.12.0','อยู่ในระบบค้างไว้ได้ จนกว่าจะกดลงชื่อออก ถูกเปลี่ยนรหัส หรือถูกลบบัญชี'],['1.11.0','หน้าผู้ใช้งาน: เจ้าของดูและคัดลอกรหัสผ่านของทุกบัญชีได้ · ปุ่มสุ่มรหัส 5 หลัก'],['1.10.1','ปุ่มเลือกประเภทการลาเรียงสวยเท่ากัน ข้อความไม่ตกบรรทัด'],['1.10.0','ติดตั้งเป็นแอปบนคอมพิวเตอร์ได้ (Chrome / Edge / Safari) · เปิดได้แม้เน็ตหลุดชั่วคราว'],['1.9.0','ปฏิทิน: แสดงกะ D/N ปี 2570 และวันหยุดนักขัตฤกษ์พร้อมชื่อวันหยุด'],['1.8.0','ปฏิทิน: User เห็นลาพักร้อน/ลากิจล่วงหน้าของเพื่อนร่วมงาน · สรุปใต้ปฏิทินนับเฉพาะของตัวเอง'],['1.7.0','ปฏิทินวันลา ดูการลารายวันของแต่ละเดือน (ทุกสิทธิ์ · ไทย/พม่า)'],['1.6.0','ซ่อนข้อมูลใบเตือนจาก Admin และ User · ปุ่ม 1 ม.ค. – วันนี้ ในสถิติการลา'],['1.5.0','หน้าตั้งค่า รวมภาษา โทนสี และลงชื่อออก · เปลี่ยนชื่อเป็นสถิติการลา'],['1.4.0','ภาษาพม่า และโหมดสว่าง/มืด'],['1.3.0','สิทธิ์ Admin / User ผูกกับรหัสพนักงาน'],['1.2.0','บัญชีผู้ใช้ และฐานข้อมูลกลาง Supabase'],['1.1.0','ดีไซน์ใหม่ และ sidebar เลื่อนซ่อนได้'],['1.0.0','เวอร์ชันแรก บันทึกการลาและใบเตือน']];
+const APP={v:'1.13.0',date:'2026-12-15'};
+const CHANGES=[['1.13.0','เมนูประวัติการบันทึก (เฉพาะเจ้าของ) ดูรายการทั้งหมด ค้นหา กรอง และลบได้'],['1.12.0','อยู่ในระบบค้างไว้ได้ จนกว่าจะกดลงชื่อออก ถูกเปลี่ยนรหัส หรือถูกลบบัญชี'],['1.11.0','หน้าผู้ใช้งาน: เจ้าของดูและคัดลอกรหัสผ่านของทุกบัญชีได้ · ปุ่มสุ่มรหัส 5 หลัก'],['1.10.1','ปุ่มเลือกประเภทการลาเรียงสวยเท่ากัน ข้อความไม่ตกบรรทัด'],['1.10.0','ติดตั้งเป็นแอปบนคอมพิวเตอร์ได้ (Chrome / Edge / Safari) · เปิดได้แม้เน็ตหลุดชั่วคราว'],['1.9.0','ปฏิทิน: แสดงกะ D/N ปี 2570 และวันหยุดนักขัตฤกษ์พร้อมชื่อวันหยุด'],['1.8.0','ปฏิทิน: User เห็นลาพักร้อน/ลากิจล่วงหน้าของเพื่อนร่วมงาน · สรุปใต้ปฏิทินนับเฉพาะของตัวเอง'],['1.7.0','ปฏิทินวันลา ดูการลารายวันของแต่ละเดือน (ทุกสิทธิ์ · ไทย/พม่า)'],['1.6.0','ซ่อนข้อมูลใบเตือนจาก Admin และ User · ปุ่ม 1 ม.ค. – วันนี้ ในสถิติการลา'],['1.5.0','หน้าตั้งค่า รวมภาษา โทนสี และลงชื่อออก · เปลี่ยนชื่อเป็นสถิติการลา'],['1.4.0','ภาษาพม่า และโหมดสว่าง/มืด'],['1.3.0','สิทธิ์ Admin / User ผูกกับรหัสพนักงาน'],['1.2.0','บัญชีผู้ใช้ และฐานข้อมูลกลาง Supabase'],['1.1.0','ดีไซน์ใหม่ และ sidebar เลื่อนซ่อนได้'],['1.0.0','เวอร์ชันแรก บันทึกการลาและใบเตือน']];
 function rVer(){const p=document.getElementById('ver-p');if(!p)return;p.textContent='v'+APP.v;$('#ver-d').textContent=tr('updated')+' '+th(APP.date);
  $('#cl').innerHTML=CHANGES.map(([v,t])=>`<li><b>v${v}</b>${esc(t)}</li>`).join('');$('#ver-cl').hidden=LANG!=='th'}
 applyLang();applyTheme();
@@ -792,6 +820,24 @@ $('#c-next').onclick=()=>{UI.cm=shiftM(CM(),1);keepUI();rCal()};
 $('#c-today').onclick=()=>{UI.cm=ym(now);UI.cd=TODAY;keepUI();rCal()};
 $('#c-month').addEventListener('change',e=>{if(e.target.value){UI.cm=e.target.value;keepUI();rCal()}});
 
+/* HISTORY (owner) */
+let hLim=50;
+const hq=$('#h-q'),hf=$('#h-from'),ht=$('#h-to');
+const atTxt=t=>{if(!t)return '';const d=new Date(t);return 'บันทึกเมื่อ '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})+' '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})};
+function rHist(){const q=hq.value.trim().toLowerCase(),a=hf.value,b=ht.value,f=UI.hf||'all';
+ $('#h-seg').innerHTML=[['all','ทั้งหมด'],['l','วันลา'],['w','ใบเตือน']].map(([k,n])=>`<button type="button" data-hf="${k}" aria-pressed="${k===f}">${n}</button>`).join('');
+ if(!LOADED){$('#h-list').innerHTML=LOADING;$('#h-count').textContent='';$('#h-more').hidden=true;return}
+ const L=D.recs.filter(r=>{if(f!=='all'&&TY[r.type].g!==f)return false;if(a&&r.end<a)return false;if(b&&r.start>b)return false;
+  if(!q)return true;const e=EMP(r.emp);return !!e&&(e.code.toLowerCase().includes(q)||nm(e).toLowerCase().includes(q))}).sort((x,y)=>(y.ts||0)-(x.ts||0)||y.start.localeCompare(x.start));
+ $('#h-count').textContent=`${L.length} รายการ`+(L.length<D.recs.length?` จากทั้งหมด ${D.recs.length}`:'');
+ $('#h-list').innerHTML=L.length?L.slice(0,hLim).map(r=>{const e=EMP(r.emp);return `<li><div><div class="who">${esc(e?nm(e):'(ลบแล้ว)')}<small>${esc(e?e.code:'')}</small></div><div class="when">${chip(r.type)} · ${rng(r.start,r.end)} · ${unit(r)}</div>${r.note?`<p class="nt">${esc(r.note)}</p>`:''}<div class="at">${atTxt(r.ts)}</div></div><button class="x" data-hdel="${esc(r.id)}" aria-label="ลบรายการ">×</button></li>`}).join(''):'<li class="mute" style="display:block">ไม่มีรายการ</li>';
+ $('#h-more').hidden=L.length<=hLim;$('#h-more').textContent=`แสดงเพิ่ม (เหลืออีก ${Math.max(0,L.length-hLim)})`}
+for(const el of [hq,hf,ht])el.addEventListener('input',()=>{hLim=50;rHist()});
+$('#h-seg').addEventListener('click',e=>{const b=e.target.closest('[data-hf]');if(!b)return;UI.hf=b.dataset.hf;keepUI();hLim=50;rHist()});
+$('#h-more').onclick=()=>{hLim+=50;rHist()};
+$('#h-list').addEventListener('click',e=>{const b=e.target.closest('[data-hdel]');if(!b)return;const r=D.recs.find(x=>x.id===b.dataset.hdel);if(!r)return;const em=EMP(r.emp);
+ ask(`ลบรายการ ${TY[r.type].n} ของ ${em?nm(em):''} วันที่ ${rng(r.start,r.end)}?`,'ลบ',()=>run(()=>{D.recs=D.recs.filter(x=>x!==r)},()=>recDel(r),()=>D.recs.push(r),'ลบรายการแล้ว'))});
+
 /* USERS (owner) */
 let U=null,uEdit=null,uShow=false;const uOpen=new Set();
 const rnd5=()=>{const a=new Uint32Array(1);let v,n=0;do{crypto.getRandomValues(a);v=String(a[0]%100000).padStart(5,'0')}while(n++<20&&(U||[]).some(x=>x.pw_plain===v));return v};
@@ -824,14 +870,14 @@ $('#u-list').addEventListener('click',async e=>{const ed=e.target.closest('[data
  if(rm){const x=U.find(y=>y.id===rm.dataset.urm);ask(`ลบผู้ใช้ ${x.username}? ผู้ใช้นี้จะเข้าระบบไม่ได้อีก`,'ลบผู้ใช้',async()=>{try{await rpc('admin_delete_user',{p_id:x.id});if(uEdit===x.id)uReset();await uLoad();toast('ลบผู้ใช้แล้ว')}catch(er){toast('ลบไม่สำเร็จ: '+er.message)}})}});
 
 /* ROUTER */
-const V=['entry','stats','cal','staff','users'];
+const V=['entry','stats','cal','staff','hist','users'];
 const cur=()=>{const h=location.hash.slice(1),r=ROLE();if(r==='owner')return V.includes(h)?h:'entry';if(r==='admin')return h==='stats'||h==='cal'?h:'entry';return h==='cal'?'cal':'stats'};
 function render(){const v=cur();
  for(const x of V)$('#v-'+x).hidden=x!==v;
  for(const a of document.querySelectorAll('.side nav a'))a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  $('#crumb').textContent=RN[ROLE()]||'';
  if(mq.matches)setNav(false);
- if(v==='entry')rEntry();else if(v==='stats')rStats();else if(v==='users')rUsers();else if(v==='cal')rCal();else rStaff();
+ if(v==='entry')rEntry();else if(v==='stats')rStats();else if(v==='users')rUsers();else if(v==='cal')rCal();else if(v==='hist')rHist();else rStaff();
  status()}
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#modal').hidden)$('#m-no').click();else if(!$('#set').hidden)closeSet();else if(mq.matches&&app.classList.contains('open'))setNav(false)});
