@@ -322,7 +322,7 @@ main{margin-left:0;padding-inline:16px}
       <div><label for="u-role">สิทธิ์</label><select id="u-role"><option value="user">User — ดูสถิติของตัวเอง</option><option value="admin">Admin — บันทึก/ลบการลา ดูได้ทุกคน</option></select></div>
       <div><label for="u-user">ชื่อผู้ใช้ (ใช้ล็อกอิน)</label><input type="text" id="u-user" list="u-dl" placeholder="รหัสพนักงาน เช่น T6845900" autocomplete="off" autocapitalize="none" spellcheck="false"><datalist id="u-dl"></datalist><p class="uh" id="u-hint"></p></div>
       <div><label for="u-name">ชื่อที่แสดง</label><input type="text" id="u-name" placeholder="เว้นว่างได้" autocomplete="off"></div>
-      <div><label for="u-pass">รหัสผ่าน</label><input type="text" id="u-pass" placeholder="อย่างน้อย 4 ตัวอักษร" autocomplete="new-password" autocapitalize="none" spellcheck="false"></div>
+      <div><label for="u-pass">รหัสผ่าน</label><div class="pw"><input type="text" id="u-pass" placeholder="อย่างน้อย 4 ตัวอักษร" autocomplete="new-password" autocapitalize="none" spellcheck="false"><button class="btn" type="button" id="u-rnd">สุ่ม 5 หลัก</button></div></div>
     </div>
     <div class="ubar">
       <label class="chk" style="margin:0"><input type="checkbox" id="u-active" checked> เปิดใช้งาน</label>
@@ -330,6 +330,7 @@ main{margin-left:0;padding-inline:16px}
     </div>
     <p class="err" id="u-err" role="alert" style="margin-bottom:0"></p>
   </form>
+  <div class="ubar2"><button class="btn" type="button" id="u-all" aria-pressed="false">แสดงรหัสทั้งหมด</button></div>
   <div class="elist" id="u-list"></div>
 </section>
 <style>
@@ -341,6 +342,15 @@ main{margin-left:0;padding-inline:16px}
 @media(max-width:900px){.uform{grid-template-columns:1fr}}
 .ubar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
 .erow.off{opacity:.6}
+.pw{display:flex;gap:8px}
+.pw input{flex:1;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.pw .btn{padding:8px 16px;white-space:nowrap}
+.ubar2{display:flex;justify-content:flex-end;margin-bottom:10px}
+.ubar2 .btn{min-height:42px;padding:4px 18px;font-size:15px}
+.pwl{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:13px;color:var(--mute)}
+.pwv{border:0;background:none;padding:2px 0;font-size:17px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.14em;cursor:pointer}
+.pwv.dim{color:var(--mute);letter-spacing:.2em}
+.pwn{font-size:13px;color:var(--warn)}
 </style>
 <style>
 :lang(my) .bar{grid-template-columns:150px minmax(0,1fr) 60px}
@@ -506,8 +516,8 @@ function applyTheme(){const r=document.documentElement;
  const dk=THEME==='dark'||(THEME==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
  for(const m of document.querySelectorAll('meta[name=theme-color]'))m.content=dk?'#0c0c0b':'#f5f4f0'}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-th]');if(s){THEME=s.dataset.th;LS.set('lv-theme',THEME);applyTheme();return}const b=e.target.closest('.thm');if(!b)return;THEME=TH[(TH.indexOf(THEME)+1)%3];LS.set('lv-theme',THEME);applyTheme();toast(tr(THEME))});
-const APP={v:'1.10.1',date:'2026-12-12'};
-const CHANGES=[['1.10.1','ปุ่มเลือกประเภทการลาเรียงสวยเท่ากัน ข้อความไม่ตกบรรทัด'],['1.10.0','ติดตั้งเป็นแอปบนคอมพิวเตอร์ได้ (Chrome / Edge / Safari) · เปิดได้แม้เน็ตหลุดชั่วคราว'],['1.9.0','ปฏิทิน: แสดงกะ D/N ปี 2570 และวันหยุดนักขัตฤกษ์พร้อมชื่อวันหยุด'],['1.8.0','ปฏิทิน: User เห็นลาพักร้อน/ลากิจล่วงหน้าของเพื่อนร่วมงาน · สรุปใต้ปฏิทินนับเฉพาะของตัวเอง'],['1.7.0','ปฏิทินวันลา ดูการลารายวันของแต่ละเดือน (ทุกสิทธิ์ · ไทย/พม่า)'],['1.6.0','ซ่อนข้อมูลใบเตือนจาก Admin และ User · ปุ่ม 1 ม.ค. – วันนี้ ในสถิติการลา'],['1.5.0','หน้าตั้งค่า รวมภาษา โทนสี และลงชื่อออก · เปลี่ยนชื่อเป็นสถิติการลา'],['1.4.0','ภาษาพม่า และโหมดสว่าง/มืด'],['1.3.0','สิทธิ์ Admin / User ผูกกับรหัสพนักงาน'],['1.2.0','บัญชีผู้ใช้ และฐานข้อมูลกลาง Supabase'],['1.1.0','ดีไซน์ใหม่ และ sidebar เลื่อนซ่อนได้'],['1.0.0','เวอร์ชันแรก บันทึกการลาและใบเตือน']];
+const APP={v:'1.11.0',date:'2026-12-15'};
+const CHANGES=[['1.11.0','หน้าผู้ใช้งาน: เจ้าของดูและคัดลอกรหัสผ่านของทุกบัญชีได้ · ปุ่มสุ่มรหัส 5 หลัก'],['1.10.1','ปุ่มเลือกประเภทการลาเรียงสวยเท่ากัน ข้อความไม่ตกบรรทัด'],['1.10.0','ติดตั้งเป็นแอปบนคอมพิวเตอร์ได้ (Chrome / Edge / Safari) · เปิดได้แม้เน็ตหลุดชั่วคราว'],['1.9.0','ปฏิทิน: แสดงกะ D/N ปี 2570 และวันหยุดนักขัตฤกษ์พร้อมชื่อวันหยุด'],['1.8.0','ปฏิทิน: User เห็นลาพักร้อน/ลากิจล่วงหน้าของเพื่อนร่วมงาน · สรุปใต้ปฏิทินนับเฉพาะของตัวเอง'],['1.7.0','ปฏิทินวันลา ดูการลารายวันของแต่ละเดือน (ทุกสิทธิ์ · ไทย/พม่า)'],['1.6.0','ซ่อนข้อมูลใบเตือนจาก Admin และ User · ปุ่ม 1 ม.ค. – วันนี้ ในสถิติการลา'],['1.5.0','หน้าตั้งค่า รวมภาษา โทนสี และลงชื่อออก · เปลี่ยนชื่อเป็นสถิติการลา'],['1.4.0','ภาษาพม่า และโหมดสว่าง/มืด'],['1.3.0','สิทธิ์ Admin / User ผูกกับรหัสพนักงาน'],['1.2.0','บัญชีผู้ใช้ และฐานข้อมูลกลาง Supabase'],['1.1.0','ดีไซน์ใหม่ และ sidebar เลื่อนซ่อนได้'],['1.0.0','เวอร์ชันแรก บันทึกการลาและใบเตือน']];
 function rVer(){const p=document.getElementById('ver-p');if(!p)return;p.textContent='v'+APP.v;$('#ver-d').textContent=tr('updated')+' '+th(APP.date);
  $('#cl').innerHTML=CHANGES.map(([v,t])=>`<li><b>v${v}</b>${esc(t)}</li>`).join('');$('#ver-cl').hidden=LANG!=='th'}
 applyLang();applyTheme();
@@ -693,7 +703,7 @@ $('#st-f').addEventListener('submit',e=>{e.preventDefault();
   run(()=>D.emps.push(x),()=>api('employees',{method:'POST',body:empRow(x),prefer:'return=minimal'}),()=>{D.emps=D.emps.filter(y=>y!==x)},`เพิ่ม ${f} แล้ว`)}});
 const PAL=[['#c9a66b','#8a6a3a'],['#00b0f0','#0a6fa8'],['#92d050','#4f8f2a'],['#e8711b','#b2401b'],['#8b7cf6','#5b4bc4'],['#ec5f8f','#b23a68']];
 const ini=e=>{const p=nm(e).trim().split(/\s+/);return /[A-Za-z]/.test(p[0])?(p[0][0]+(p[1]?p[1][0]:'')).toUpperCase():[...p[0]].find(c=>/[ก-ฮ]/.test(c))||p[0][0]};
-const IC={ed:'<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>',rm:'<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>'};
+const IC={cp:'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',ed:'<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>',rm:'<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>'};
 $('#st-q').addEventListener('input',()=>rStaff());
 function rStaff(){if(!LOADED){$('#st-list').innerHTML=LOADING;return}$('#st-count').textContent=`ทั้งหมด ${D.emps.length} คน`;
  const n={};for(const r of D.recs)n[r.emp]=(n[r.emp]||0)+1;
@@ -778,27 +788,33 @@ $('#c-today').onclick=()=>{UI.cm=ym(now);UI.cd=TODAY;keepUI();rCal()};
 $('#c-month').addEventListener('change',e=>{if(e.target.value){UI.cm=e.target.value;keepUI();rCal()}});
 
 /* USERS (owner) */
-let U=null,uEdit=null;
+let U=null,uEdit=null,uShow=false;const uOpen=new Set();
+const rnd5=()=>{const a=new Uint32Array(1);let v,n=0;do{crypto.getRandomValues(a);v=String(a[0]%100000).padStart(5,'0')}while(n++<20&&(U||[]).some(x=>x.pw_plain===v));return v};
 const uu={u:$('#u-user'),n:$('#u-name'),p:$('#u-pass'),a:$('#u-active'),r:$('#u-role')};
 const empByCode=c=>D.emps.find(e=>e.code.toLowerCase()===String(c).trim().toLowerCase());
 function uHint(){const e=empByCode(uu.u.value),isU=uu.r.value==='user';$('#u-hint').innerHTML=e?`ตรงกับพนักงาน <b>${esc(nm(e))}</b>`:uu.u.value.trim()&&isU?'<span style="color:var(--warn)">ไม่ตรงกับรหัสพนักงานคนไหน</span>':isU?'User ต้องใช้รหัสพนักงานเป็นชื่อผู้ใช้':'Admin ใช้ชื่อผู้ใช้อะไรก็ได้';if(e&&!uu.n.value.trim())uu.n.placeholder=nm(e);else uu.n.placeholder='เว้นว่างได้'}
-uu.u.addEventListener('input',uHint);uu.r.addEventListener('change',uHint);
+uu.u.addEventListener('input',uHint);
+$('#u-rnd').onclick=()=>{uu.p.value=rnd5();$('#u-err').textContent=''};
+$('#u-all').onclick=()=>{uShow=!uShow;if(!uShow)uOpen.clear();rUsers()};uu.r.addEventListener('change',uHint);
 const ago=t=>{if(!t)return 'ยังไม่เคยเข้าใช้';const d=new Date(t);return 'เข้าล่าสุด '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})+' '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})};
 function uReset(){uEdit=null;uu.u.value=uu.n.value=uu.p.value='';uu.a.checked=true;uu.r.value='user';$('#u-title').textContent='สร้างผู้ใช้ใหม่';$('#u-go').textContent='สร้างผู้ใช้';$('#u-cancel').hidden=true;$('#u-err').textContent='';uu.p.placeholder='อย่างน้อย 4 ตัวอักษร';uHint()}
 async function uLoad(){try{U=await rpc('admin_list_users');rUsers()}catch(e){U=[];$('#u-list').innerHTML=`<div class="empty"><b style="color:var(--warn)">โหลดรายชื่อผู้ใช้ไม่ได้</b><br><span style="font-size:14px">${esc(/function|PGRST20/i.test(e.message)?'ยังไม่ได้ติดตั้งระบบผู้ใช้ในฐานข้อมูล กรุณารันไฟล์ users.sql':e.message)}</span></div>`}}
 function rUsers(){$('#u-dl').innerHTML=D.emps.map(e=>`<option value="${esc(e.code)}">${esc(nm(e))}</option>`).join('');uHint();if(!U){$('#u-list').innerHTML=LOADING;uLoad();return}
+ $('#u-all').textContent=uShow?'ซ่อนรหัส':'แสดงรหัสทั้งหมด';$('#u-all').setAttribute('aria-pressed',uShow);
  $('#u-count').textContent=`ทั้งหมด ${U.length} บัญชี · Admin ${U.filter(x=>x.role==='admin').length} · User ${U.filter(x=>x.role!=='admin').length}`;
- $('#u-list').innerHTML=U.length?U.map((x,i)=>{const p=PAL[(i+2)%PAL.length],nm2=x.display_name||x.username;return `<div class="erow${uEdit===x.id?' ed':''}${x.active?'':' off'}"><div class="av" style="--a:${p[0]};--b:${p[1]}">${esc(ini({first:nm2,last:''}))}</div><div><div class="nm">${esc(nm2)}<span class="role-${x.role==='admin'?'a':'u'}">${x.role==='admin'?'Admin':'User'}</span>${x.active?'':'<span class="tag">ปิดใช้งาน</span>'}</div><small>@${esc(x.username)}${x.role!=='admin'?(empByCode(x.username)?'':' · <span style="color:var(--warn)">ไม่ตรงรหัสพนักงาน</span>'):''} · ${ago(x.last_login)}</small></div><div class="act"><button type="button" data-ued="${esc(x.id)}" aria-label="แก้ไข ${esc(nm2)}">${IC.ed}</button><button type="button" class="del" data-urm="${esc(x.id)}" aria-label="ลบ ${esc(nm2)}">${IC.rm}</button></div></div>`}).join(''):'<div class="empty">ยังไม่มีผู้ใช้ สร้างบัญชีแรกได้จากฟอร์มด้านบน</div>'}
+ $('#u-list').innerHTML=U.length?U.map((x,i)=>{const p=PAL[(i+2)%PAL.length],nm2=x.display_name||x.username;return `<div class="erow${uEdit===x.id?' ed':''}${x.active?'':' off'}"><div class="av" style="--a:${p[0]};--b:${p[1]}">${esc(ini({first:nm2,last:''}))}</div><div><div class="nm">${esc(nm2)}<span class="role-${x.role==='admin'?'a':'u'}">${x.role==='admin'?'Admin':'User'}</span>${x.active?'':'<span class="tag">ปิดใช้งาน</span>'}</div><small>@${esc(x.username)}${x.role!=='admin'?(empByCode(x.username)?'':' · <span style="color:var(--warn)">ไม่ตรงรหัสพนักงาน</span>'):''} · ${ago(x.last_login)}</small><div class="pwl">รหัสผ่าน ${x.pw_plain?`<button type="button" class="pwv${uShow||uOpen.has(x.id)?'':' dim'}" data-usee="${esc(x.id)}" aria-label="ดูรหัสผ่าน ${esc(x.username)}">${uShow||uOpen.has(x.id)?esc(x.pw_plain):'•••••'}</button>`:'<span class="pwn">ไม่ทราบ · กดแก้ไขแล้วตั้งรหัสใหม่</span>'}</div></div><div class="act">${x.pw_plain?`<button type="button" data-ucp="${esc(x.id)}" aria-label="คัดลอกรหัส ${esc(nm2)}">${IC.cp}</button>`:''}<button type="button" data-ued="${esc(x.id)}" aria-label="แก้ไข ${esc(nm2)}">${IC.ed}</button><button type="button" class="del" data-urm="${esc(x.id)}" aria-label="ลบ ${esc(nm2)}">${IC.rm}</button></div></div>`}).join(''):'<div class="empty">ยังไม่มีผู้ใช้ สร้างบัญชีแรกได้จากฟอร์มด้านบน</div>'}
 $('#u-cancel').onclick=()=>{uReset();rUsers()};
 $('#u-f').addEventListener('submit',async e=>{e.preventDefault();const u=uu.u.value.trim(),n=uu.n.value.trim(),p=uu.p.value;
  const role=uu.r.value,em=empByCode(u);
  const err=!u?'กรุณาใส่ชื่อผู้ใช้':/[\s@]/.test(u)?'ชื่อผู้ใช้ห้ามมีช่องว่างหรือ @':role==='user'&&!em?'สิทธิ์ User ต้องใช้รหัสพนักงานที่มีในระบบเป็นชื่อผู้ใช้':!uEdit&&!p?'กรุณาตั้งรหัสผ่าน':p&&p.length<4?'รหัสผ่านอย่างน้อย 4 ตัวอักษร':'';
  if(err){$('#u-err').textContent=err;return}
  const b=$('#u-go');b.disabled=true;status('sync');
- try{await rpc('admin_save_user',{p_id:uEdit,p_username:role==='user'?em.code:u,p_display_name:n||(em?nm(em):''),p_password:p||null,p_active:uu.a.checked,p_role:role});const was=uEdit;uReset();await uLoad();status('');toast(was?'แก้ไขผู้ใช้แล้ว':`สร้างผู้ใช้ ${u} แล้ว`)}
+ try{await rpc('admin_save_user',{p_id:uEdit,p_username:role==='user'?em.code:u,p_display_name:n||(em?nm(em):''),p_password:p||null,p_active:uu.a.checked,p_role:role});const was=uEdit;uReset();await uLoad();const nu=(U||[]).find(y=>y.username.toLowerCase()===(role==='user'?em.code:u).toLowerCase());if(nu&&p)uOpen.add(nu.id);rUsers();status('');toast(was?(p?`แก้ไขผู้ใช้แล้ว · รหัสใหม่ ${p}`:'แก้ไขผู้ใช้แล้ว'):`สร้างผู้ใช้ ${u} แล้ว · รหัส ${p}`)}
  catch(x){status('err');$('#u-err').textContent=x.code==='23505'?'ชื่อผู้ใช้นี้มีอยู่แล้ว':/not_allowed|JWT/.test(x.message)?'ไม่มีสิทธิ์ กรุณาเข้าสู่ระบบเจ้าของอีกครั้ง':'บันทึกไม่สำเร็จ: '+x.message}
  finally{b.disabled=false}});
-$('#u-list').addEventListener('click',e=>{const ed=e.target.closest('[data-ued]'),rm=e.target.closest('[data-urm]');
+$('#u-list').addEventListener('click',async e=>{const ed=e.target.closest('[data-ued]'),rm=e.target.closest('[data-urm]'),see=e.target.closest('[data-usee]'),cp=e.target.closest('[data-ucp]');
+ if(see){const k=see.dataset.usee;uOpen.has(k)?uOpen.delete(k):uOpen.add(k);rUsers();return}
+ if(cp){const x=U.find(y=>y.id===cp.dataset.ucp);try{await navigator.clipboard.writeText(`ชื่อผู้ใช้ ${x.username}\nรหัสผ่าน ${x.pw_plain}`);toast('คัดลอกรหัสของ '+x.username+' แล้ว')}catch(er){toast('คัดลอกไม่ได้ · รหัส '+x.pw_plain)}return}
  if(ed){const x=U.find(y=>y.id===ed.dataset.ued);uEdit=x.id;uu.u.value=x.username;uu.n.value=x.display_name||'';uu.p.value='';uu.p.placeholder='เว้นว่างถ้าไม่เปลี่ยนรหัส';uu.a.checked=x.active;uu.r.value=x.role==='admin'?'admin':'user';uHint();$('#u-title').textContent='แก้ไข '+(x.display_name||x.username);$('#u-go').textContent='บันทึก';$('#u-cancel').hidden=false;rUsers();$('#u-f').scrollIntoView({behavior:'smooth',block:'start'})}
  if(rm){const x=U.find(y=>y.id===rm.dataset.urm);ask(`ลบผู้ใช้ ${x.username}? ผู้ใช้นี้จะเข้าระบบไม่ได้อีก`,'ลบผู้ใช้',async()=>{try{await rpc('admin_delete_user',{p_id:x.id});if(uEdit===x.id)uReset();await uLoad();toast('ลบผู้ใช้แล้ว')}catch(er){toast('ลบไม่สำเร็จ: '+er.message)}})}});
 

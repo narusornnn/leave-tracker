@@ -1,6 +1,6 @@
 // สถิติการลา — service worker: lets the app install on PC/phone and open its shell offline.
 // Only same-origin GET requests are cached; database (Supabase) calls always go to the network.
-const CACHE = 'leave-v1.10.1';
+const CACHE = 'leave-v1.11.0';
 const SHELL = ['/', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png', '/icon-180.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
