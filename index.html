@@ -242,6 +242,10 @@ main{margin-left:0;padding-inline:16px}
 .cd.today .dn{display:inline-grid;place-items:center;width:26px;height:26px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--gold);color:#161614;box-shadow:0 0 12px rgb(201 166 107/.6)}
 .cd.has{background:linear-gradient(160deg,color-mix(in srgb,var(--c0) 14%,var(--soft)),var(--soft) 70%)}
 .cd.sel{border-color:var(--gold);box-shadow:0 0 0 3px rgb(201 166 107/.18)}
+.cd.full{border-color:color-mix(in srgb,#92d050 75%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#92d050 45%,transparent)}
+.fb{font-size:11px;font-weight:600;line-height:1;padding:3px 6px;border-radius:6px;background:#92d050;color:#1d3a0a;white-space:nowrap}
+.fullb{margin:4px 0 8px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,#92d050 18%,transparent);border:1px solid color-mix(in srgb,#92d050 50%,transparent);font-size:14px;font-weight:500}
+@media(max-width:600px){.fb{font-size:9px;padding:2px 3px;border-radius:4px}}
 .dots{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:auto}
 .dt{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
 .dt i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px color-mix(in srgb,var(--c) 70%,transparent)}
@@ -544,8 +548,8 @@ function applyTheme(){const r=document.documentElement;
  const dk=THEME==='dark'||(THEME==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
  for(const m of document.querySelectorAll('meta[name=theme-color]'))m.content=dk?'#0c0c0b':'#f5f4f0'}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-th]');if(s){THEME=s.dataset.th;LS.set('lv-theme',THEME);applyTheme();return}const b=e.target.closest('.thm');if(!b)return;THEME=TH[(TH.indexOf(THEME)+1)%3];LS.set('lv-theme',THEME);applyTheme();toast(tr(THEME))});
-const APP={v:'1.13.1',date:'2026-12-15'};
-const CHANGES=[['1.13.1','ปฏิทิน: เอากะงาน D/N ปี 2570 ออกก่อน (วันหยุดยังอยู่)'],['1.13.0','เมนูประวัติการบันทึก (เฉพาะเจ้าของ) ดูรายการทั้งหมด ค้นหา กรอง และลบได้'],['1.12.0','อยู่ในระบบค้างไว้ได้ จนกว่าจะกดลงชื่อออก ถูกเปลี่ยนรหัส หรือถูกลบบัญชี'],['1.11.0','หน้าผู้ใช้งาน: เจ้าของดูและคัดลอกรหัสผ่านของทุกบัญชีได้ · ปุ่มสุ่มรหัส 5 หลัก'],['1.10.1','ปุ่มเลือกประเภทการลาเรียงสวยเท่ากัน ข้อความไม่ตกบรรทัด'],['1.10.0','ติดตั้งเป็นแอปบนคอมพิวเตอร์ได้ (Chrome / Edge / Safari) · เปิดได้แม้เน็ตหลุดชั่วคราว'],['1.9.0','ปฏิทิน: แสดงกะ D/N ปี 2570 และวันหยุดนักขัตฤกษ์พร้อมชื่อวันหยุด'],['1.8.0','ปฏิทิน: User เห็นลาพักร้อน/ลากิจล่วงหน้าของเพื่อนร่วมงาน · สรุปใต้ปฏิทินนับเฉพาะของตัวเอง'],['1.7.0','ปฏิทินวันลา ดูการลารายวันของแต่ละเดือน (ทุกสิทธิ์ · ไทย/พม่า)'],['1.6.0','ซ่อนข้อมูลใบเตือนจาก Admin และ User · ปุ่ม 1 ม.ค. – วันนี้ ในสถิติการลา'],['1.5.0','หน้าตั้งค่า รวมภาษา โทนสี และลงชื่อออก · เปลี่ยนชื่อเป็นสถิติการลา'],['1.4.0','ภาษาพม่า และโหมดสว่าง/มืด'],['1.3.0','สิทธิ์ Admin / User ผูกกับรหัสพนักงาน'],['1.2.0','บัญชีผู้ใช้ และฐานข้อมูลกลาง Supabase'],['1.1.0','ดีไซน์ใหม่ และ sidebar เลื่อนซ่อนได้'],['1.0.0','เวอร์ชันแรก บันทึกการลาและใบเตือน']];
+const APP={v:'1.14.0',date:'2026-12-15'};
+const CHANGES=[['1.14.0','ปฏิทินไม่แสดงชื่อซ้ำ · กันบันทึกรายการซ้ำ · แจ้งเมื่อวันไหนลาพักร้อนครบ 3 คน'],['1.13.1','ปฏิทิน: เอากะงาน D/N ปี 2570 ออกก่อน (วันหยุดยังอยู่)'],['1.13.0','เมนูประวัติการบันทึก (เฉพาะเจ้าของ) ดูรายการทั้งหมด ค้นหา กรอง และลบได้'],['1.12.0','อยู่ในระบบค้างไว้ได้ จนกว่าจะกดลงชื่อออก ถูกเปลี่ยนรหัส หรือถูกลบบัญชี'],['1.11.0','หน้าผู้ใช้งาน: เจ้าของดูและคัดลอกรหัสผ่านของทุกบัญชีได้ · ปุ่มสุ่มรหัส 5 หลัก'],['1.10.1','ปุ่มเลือกประเภทการลาเรียงสวยเท่ากัน ข้อความไม่ตกบรรทัด'],['1.10.0','ติดตั้งเป็นแอปบนคอมพิวเตอร์ได้ (Chrome / Edge / Safari) · เปิดได้แม้เน็ตหลุดชั่วคราว'],['1.9.0','ปฏิทิน: แสดงกะ D/N ปี 2570 และวันหยุดนักขัตฤกษ์พร้อมชื่อวันหยุด'],['1.8.0','ปฏิทิน: User เห็นลาพักร้อน/ลากิจล่วงหน้าของเพื่อนร่วมงาน · สรุปใต้ปฏิทินนับเฉพาะของตัวเอง'],['1.7.0','ปฏิทินวันลา ดูการลารายวันของแต่ละเดือน (ทุกสิทธิ์ · ไทย/พม่า)'],['1.6.0','ซ่อนข้อมูลใบเตือนจาก Admin และ User · ปุ่ม 1 ม.ค. – วันนี้ ในสถิติการลา'],['1.5.0','หน้าตั้งค่า รวมภาษา โทนสี และลงชื่อออก · เปลี่ยนชื่อเป็นสถิติการลา'],['1.4.0','ภาษาพม่า และโหมดสว่าง/มืด'],['1.3.0','สิทธิ์ Admin / User ผูกกับรหัสพนักงาน'],['1.2.0','บัญชีผู้ใช้ และฐานข้อมูลกลาง Supabase'],['1.1.0','ดีไซน์ใหม่ และ sidebar เลื่อนซ่อนได้'],['1.0.0','เวอร์ชันแรก บันทึกการลาและใบเตือน']];
 function rVer(){const p=document.getElementById('ver-p');if(!p)return;p.textContent='v'+APP.v;$('#ver-d').textContent=tr('updated')+' '+th(APP.date);
  $('#cl').innerHTML=CHANGES.map(([v,t])=>`<li><b>v${v}</b>${esc(t)}</li>`).join('');$('#ver-cl').hidden=LANG!=='th'}
 applyLang();applyTheme();
@@ -598,7 +602,7 @@ async function load(){if(!AUTH())return;status('load');
   D={emps:(emps||[]).map(toEmp),recs:(recs||[]).map(toRec),oth:oth.map(toEmp),shared:shared.map(toRec)};LOADED=true;LOADERR='';LS.set('lv-cache',JSON.stringify(D));status('');render()}
  catch(err){if(/invalid_session/.test(err.message))return signOut(tr('expired'));
   status('off');LOADERR=(err.code?err.code+': ':'')+err.message;LOADED=true;render();toast(/does not exist|relation|PGRST20/i.test(err.message)?'ยังไม่พบตารางหรือฟังก์ชันในฐานข้อมูล กรุณารันโค้ด SQL ใน Supabase':'โหลดข้อมูลไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่')}}
-const errMsg=e=>e.status===401||/JWT|row-level|permission/i.test(e.message)?'ไม่มีสิทธิ์บันทึก กรุณาเข้าสู่ระบบเจ้าของอีกครั้ง':e.code==='23505'?'ข้อมูลซ้ำ เช่น รหัสพนักงานนี้มีอยู่แล้ว':'บันทึกไม่สำเร็จ ลองอีกครั้ง';
+const errMsg=e=>/duplicate_record/.test(e.message)?'บันทึกรายการซ้ำ ไม่ได้บันทึก':e.status===401||/JWT|row-level|permission/i.test(e.message)?'ไม่มีสิทธิ์บันทึก กรุณาเข้าสู่ระบบเจ้าของอีกครั้ง':e.code==='23505'?'ข้อมูลซ้ำ เช่น รหัสพนักงานนี้มีอยู่แล้ว':'บันทึกไม่สำเร็จ ลองอีกครั้ง';
 async function run(apply,call,undo,msg){if(!CANREC())return;apply();render();status('sync');
  try{await call();LS.set('lv-cache',JSON.stringify(D));status('');if(msg)toast(msg)}
  catch(e){undo();render();if(/invalid_session/.test(e.message))return signOut(tr('expired'));status('err');toast(/not_allowed/.test(e.message)?'บัญชีนี้ไม่มีสิทธิ์ทำรายการนี้':errMsg(e))}}
@@ -650,13 +654,16 @@ function fSum(){const t=ftype(),s=fe.s.value,e=fe.e.value||s,one=s&&s===e,lv=!t|
  const em=EMP(fe.emp.value);
  if(!em||!t||!s){$('#f-sum').innerHTML='<span class="mute">เลือกพนักงาน ประเภท และวันที่</span>';return}
  if(e<s){$('#f-sum').innerHTML='<span class="mute">วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม</span>';return}
- $('#f-sum').innerHTML=`${chip(t)} <span class="mute">·</span> ${esc(nm(em))} <span class="mute">·</span> ${rng(s,e)} <span class="mute">·</span> ${unit({type:t,start:s,end:e,half:fe.half.checked})}`}
+ let warn='';if(t==='l1'){const fd=[];for(let n=dn(s);n<=dn(e)&&fd.length<5;n++){const d=new Date(n*864e5).toISOString().slice(0,10),ids=vacOn(d);ids.delete(em.id);if(ids.size>=VCAP)fd.push(th(d))}if(fd.length)warn=`<div style="color:var(--warn);font-size:14px;margin-top:6px">ลาพักร้อนครบ ${VCAP} คนแล้ว: ${fd.join(', ')}</div>`}
+ if(dupOf({emp:em.id,type:t,start:s,end:e}))warn+=`<div style="color:var(--warn);font-size:14px;margin-top:6px">มีรายการนี้อยู่แล้ว (บันทึกซ้ำไม่ได้)</div>`;
+ $('#f-sum').innerHTML=`${chip(t)} <span class="mute">·</span> ${esc(nm(em))} <span class="mute">·</span> ${rng(s,e)} <span class="mute">·</span> ${unit({type:t,start:s,end:e,half:fe.half.checked})}`+warn}
 $('#f').addEventListener('input',e=>{if(e.target===fe.s&&(!fe.e.value||fe.e.value<fe.s.value))fe.e.value=fe.s.value;$('#f-err').textContent='';fSum()});
 $('#f').addEventListener('submit',e=>{e.preventDefault();
  const t=ftype(),s=fe.s.value,en=fe.e.value||s,em=EMP(fe.emp.value);
  const err=!em?'กรุณาเลือกพนักงาน':!t?'กรุณาเลือกประเภทการลาหรือใบเตือน':!s?'กรุณาใส่วันที่':en<s?'วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม':'';
  if(err){$('#f-err').textContent=err;return}
  const r={id:uid(),emp:em.id,type:t,start:s,end:en,half:fe.half.checked&&s===en&&TY[t].g==='l',note:fe.note.value.trim(),ts:Date.now()};
+ const dp=dupOf(r);if(dp){const m=`บันทึกรายการซ้ำ · ${nm(em)} มี${TY[t].g==='w'?'ใบเตือน':''}${TY[t].n} วันที่ ${rng(dp.start,dp.end)} อยู่แล้ว ไม่ได้บันทึก`;$('#f-err').textContent=m;toast('บันทึกรายการซ้ำ ไม่ได้บันทึก');return}
  fe.note.value='';fe.half.checked=false;
  run(()=>D.recs.push(r),()=>recAdd(r),()=>{D.recs=D.recs.filter(x=>x!==r)},`บันทึก${TY[t].g==='w'?'ใบเตือน':''}${TY[t].n} · ${nm(em)}`)});
 function rEntry(){const v=fe.emp.value;
@@ -785,12 +792,18 @@ const HOL={'2027-01-01':['วันขึ้นปีใหม่','နှစ်
  '2027-12-31':['วันสิ้นปี','နှစ်ကုန်နေ့']};
 const holOf=s=>HOL[s]?HOL[s][LANG==='my'?1:0]:'';
 
+/* duplicate + vacation-cap helpers */
+const VCAP=3;
+const dupOf=r=>D.recs.find(x=>x!==r&&x.emp===r.emp&&x.type===r.type&&x.start<=r.end&&r.start<=x.end);
+const vacOn=s=>{const n=dn(s),src=D.recs.concat(D.shared||[]),ids=new Set();for(const r of src)if(r.type==='l1'&&dn(r.start)<=n&&dn(r.end)>=n)ids.add(r.emp);return ids};
+const fullTxt=()=>LANG==='my'?`အပန်းဖြေခွင့် ${VCAP} ဦး ပြည့်ပြီ`:`ลาพักร้อนครบ ${VCAP} คนแล้ว`;
+
 /* CALENDAR (all roles) */
 const ym=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
 const CM=()=>/^\d{4}-\d{2}$/.test(UI.cm||'')?UI.cm:ym(now);
 const shiftM=(s,n)=>{const[y,m]=s.split('-').map(Number);return ym(new Date(y,m-1+n,1))};
 const longDay=s=>{const d=new Date(dn(s)*864e5);return LANG==='my'?d.getUTCDate()+' '+tr('mon')[d.getUTCMonth()]+' '+d.getUTCFullYear():d.getUTCDate()+' '+tr('mon')[d.getUTCMonth()]+' '+(d.getUTCFullYear()+543)};
-function onDay(s){const n=dn(s),src=ROLE()==='user'&&s>=TODAY?D.recs.concat(D.shared||[]):D.recs;return src.filter(r=>vis(r)&&dn(r.start)<=n&&dn(r.end)>=n&&EMP(r.emp))}
+function onDay(s){const n=dn(s),src=ROLE()==='user'&&s>=TODAY?D.recs.concat(D.shared||[]):D.recs,seen=new Set();return src.filter(r=>{if(!(vis(r)&&dn(r.start)<=n&&dn(r.end)>=n&&EMP(r.emp)))return false;const k=r.emp+'|'+r.type;if(seen.has(k))return false;seen.add(k);return true})}
 const MINE=id=>ROLE()!=='user'||D.emps.some(e=>e.id===id);
 function rCal(){const m=CM(),[y,mo]=m.split('-').map(Number);
  $('#c-sub').textContent=tr(ROLE()==='user'?'calsubme':'calsub');
@@ -802,8 +815,8 @@ function rCal(){const m=CM(),[y,mo]=m.split('-').map(Number);
   if(i>=35&&!inM&&d.getDay()===0)break;
   const R=inM?onDay(s):[],by={};for(const r of R){(by[r.type]=by[r.type]||new Set()).add(r.emp)}
   const ks=T.map(t=>t.k).filter(k=>by[k]);if(inM)for(const k of ks)tot[k]=(tot[k]||0)+[...by[k]].filter(MINE).length;
-  const sh=inM?shiftOf(s):'',hn=inM?holOf(s):'';
-  cells+=`<button type="button" class="cd${inM?'':' out'}${d.getDay()===0?' sun':''}${s===TODAY?' today':''}${ks.length?' has':''}${hn?' hol':''}${UI.cd===s?' sel':''}" data-d="${s}" style="--c0:${ks.length?TY[ks[0]].c:'transparent'}" aria-label="${longDay(s)}${sh?' · '+tr('sh'+sh):''}${hn?' · '+hn:''}${R.length?' · '+R.length+' '+tr('ppl'):''}"><span class="dh"><span class="dn">${d.getDate()}</span>${sh?`<span class="sh sh${sh}">${sh}</span>`:''}</span>${hn?`<span class="hn">${esc(hn)}</span>`:''}${ks.length?`<span class="dots">${ks.map(k=>`<span class="dt" style="--c:${TY[k].c}"><i></i>${by[k].size}</span>`).join('')}</span>`:''}</button>`}
+  const sh=inM?shiftOf(s):'',hn=inM?holOf(s):'',full=inM&&(by.l1?by.l1.size:0)>=VCAP;
+  cells+=`<button type="button" class="cd${inM?'':' out'}${d.getDay()===0?' sun':''}${s===TODAY?' today':''}${ks.length?' has':''}${hn?' hol':''}${UI.cd===s?' sel':''}${full?' full':''}" data-d="${s}" style="--c0:${ks.length?TY[ks[0]].c:'transparent'}" aria-label="${longDay(s)}${sh?' · '+tr('sh'+sh):''}${hn?' · '+hn:''}${R.length?' · '+R.length+' '+tr('ppl'):''}${full?' · '+fullTxt():''}"><span class="dh"><span class="dn">${d.getDate()}</span>${sh?`<span class="sh sh${sh}">${sh}</span>`:''}${full?`<span class="fb">${LANG==='my'?'ပြည့်':'เต็ม'}</span>`:''}</span>${hn?`<span class="hn">${esc(hn)}</span>`:''}${ks.length?`<span class="dots">${ks.map(k=>`<span class="dt" style="--c:${TY[k].c}"><i></i>${by[k].size}</span>`).join('')}</span>`:''}</button>`}
  $('#c-grid').innerHTML=cells;
  const tk=T.map(t=>t.k).filter(k=>vis({type:k}));
  const hasSh=[...Array(31)].some((_,i)=>shiftOf(m+'-'+pad(i+1))),hasH=Object.keys(HOL).some(k=>k.startsWith(m));
@@ -813,7 +826,7 @@ function rCalDet(){const s=UI.cd,box=$('#c-det');if(!s||s.slice(0,7)!==CM()){box
  const R=onDay(s).sort((a,b)=>T.findIndex(t=>t.k===a.type)-T.findIndex(t=>t.k===b.type));
  box.hidden=false;
  const sh=shiftOf(s),hn=holOf(s);
- box.innerHTML=`<h3>${longDay(s)}${sh?` <span class="sh sh${sh}" style="vertical-align:3px">${sh}</span>`:''}</h3>${hn||sh?`<p style="margin:2px 0 4px;font-size:14px">${hn?`<span class="hbadge">${esc(hn)}</span> `:''}${sh?`<span class="mute">${tr('shift')} ${sh} · ${tr('sh'+sh)}</span>`:''}</p>`:''}<p class="mute" style="margin:0 0 8px;font-size:14px">${R.length?new Set(R.map(r=>r.emp)).size+' '+tr('ppl'):tr('noleave')}</p>`+R.map((r,i)=>{const e=EMP(r.emp),p=PAL[Math.max(0,D.emps.concat(D.oth||[]).indexOf(e))%PAL.length];return `<div class="crow"><div class="av sm" style="--a:${p[0]};--b:${p[1]}">${esc(ini(e))}</div><div><div class="nm">${esc(nm(e))}</div><small>${esc(e.code)}${r.start!==r.end?' · '+rng(r.start,r.end):''}${r.note?' · '+esc(r.note):''}</small></div><div style="text-align:end">${chip(r.type)}<small>${unit(r)}</small></div></div>`}).join('')}
+ box.innerHTML=`<h3>${longDay(s)}${sh?` <span class="sh sh${sh}" style="vertical-align:3px">${sh}</span>`:''}</h3>${hn||sh?`<p style="margin:2px 0 4px;font-size:14px">${hn?`<span class="hbadge">${esc(hn)}</span> `:''}${sh?`<span class="mute">${tr('shift')} ${sh} · ${tr('sh'+sh)}</span>`:''}</p>`:''}${R.filter(r=>r.type==='l1').length>=VCAP?`<p class="fullb">${fullTxt()}</p>`:''}<p class="mute" style="margin:0 0 8px;font-size:14px">${R.length?new Set(R.map(r=>r.emp)).size+' '+tr('ppl'):tr('noleave')}</p>`+R.map((r,i)=>{const e=EMP(r.emp),p=PAL[Math.max(0,D.emps.concat(D.oth||[]).indexOf(e))%PAL.length];return `<div class="crow"><div class="av sm" style="--a:${p[0]};--b:${p[1]}">${esc(ini(e))}</div><div><div class="nm">${esc(nm(e))}</div><small>${esc(e.code)}${r.start!==r.end?' · '+rng(r.start,r.end):''}${r.note?' · '+esc(r.note):''}</small></div><div style="text-align:end">${chip(r.type)}<small>${unit(r)}</small></div></div>`}).join('')}
 $('#c-grid').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;UI.cd=UI.cd===b.dataset.d?null:b.dataset.d;keepUI();rCal();if(UI.cd&&matchMedia('(max-width:860px)').matches)$('#c-det').scrollIntoView({behavior:'smooth',block:'nearest'})});
 $('#c-prev').onclick=()=>{UI.cm=shiftM(CM(),-1);keepUI();rCal()};
 $('#c-next').onclick=()=>{UI.cm=shiftM(CM(),1);keepUI();rCal()};
