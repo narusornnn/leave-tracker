@@ -261,8 +261,9 @@ main{margin-left:0;padding-inline:16px}
 .hbadge{display:inline-block;border-radius:999px;padding:1px 10px;background:rgb(0 176 240/.16);color:light-dark(#0a6fa8,#7fd9ff);font-weight:500}
 .lgk{display:flex;flex-wrap:wrap;gap:8px 16px;width:100%;padding-bottom:10px;margin-bottom:2px;border-bottom:1px dashed var(--line)}
 .lgk>span{display:inline-flex;align-items:center;gap:6px}
+.wo{display:inline-grid;place-items:center;height:18px;padding:0 6px;border-radius:6px;font-size:11px;line-height:1;font-weight:500;background:rgb(0 176 240/.16);color:light-dark(#0a6fa8,#7fd9ff)}
 .hdot{width:14px;height:14px;border-radius:4px;background:rgb(0 176 240/.3);box-shadow:inset 0 0 0 1px rgb(0 176 240/.6)}
-@media(max-width:600px){.hn{display:none}.sh{min-width:15px;height:15px;padding:0 2px;font-size:10px;border-radius:4px}.dh{gap:1px}}
+@media(max-width:600px){.hn{display:none}.sh{min-width:15px;height:15px;padding:0 2px;font-size:10px;border-radius:4px}.wo{height:15px;padding:0 2px;font-size:9px;border-radius:4px}.dh{gap:1px}}
 #c-det{margin-top:16px}
 #c-det h3{margin:0 0 4px;font-size:18px;font-weight:500}
 .crow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
@@ -351,7 +352,7 @@ main{margin-left:0;padding-inline:16px}
   <form id="u-f" class="panel" novalidate style="margin-bottom:18px">
     <h2 id="u-title">สร้างผู้ใช้ใหม่</h2>
     <div class="uform">
-      <div><label for="u-role">สิทธิ์</label><select id="u-role"><option value="user">User — ดูสถิติของตัวเอง</option><option value="admin">Admin — บันทึก/ลบการลา ดูได้ทุกคน</option></select></div>
+      <div><label for="u-role">สิทธิ์</label><select id="u-role"><option value="user">User — ดูสถิติของตัวเอง</option><option value="admin">Admin — บันทึก/ลบการลา ดูได้ทุกคน</option><option value="family">ครอบครัว — ดูเฉพาะปฏิทินกะงานและวันหยุด</option></select></div>
       <div><label for="u-user">ชื่อผู้ใช้ (ใช้ล็อกอิน)</label><input type="text" id="u-user" list="u-dl" placeholder="รหัสพนักงาน เช่น T6845900" autocomplete="off" autocapitalize="none" spellcheck="false"><datalist id="u-dl"></datalist><p class="uh" id="u-hint"></p></div>
       <div><label for="u-name">ชื่อที่แสดง</label><input type="text" id="u-name" placeholder="เว้นว่างได้" autocomplete="off"></div>
       <div><label for="u-pass">รหัสผ่าน</label><div class="pw"><input type="text" id="u-pass" placeholder="อย่างน้อย 4 ตัวอักษร" autocomplete="new-password" autocapitalize="none" spellcheck="false"><button class="btn" type="button" id="u-rnd">สุ่ม 5 หลัก</button></div></div>
@@ -522,7 +523,7 @@ const L10N={
   onlyme:'บัญชีนี้ดูได้เฉพาะข้อมูลของตัวเอง',leave:'วันลา',warn:'ใบเตือน',list:'รายการ',all:'ทั้งหมด',day:'วัน',time:'ครั้ง',half:'ครึ่งวัน',until:'ถึง',none:'ไม่มีรายการในช่วงนี้',
   alld:'ข้อมูลทั้งหมด',start:'เริ่มต้น',latest:'ล่าสุด',loading:'กำลังโหลดข้อมูล…',pick:'เลือกรหัสพนักงานหรือชื่อด้านบน',nomatch:'ไม่พบรหัสพนักงานที่ตรงกับบัญชีนี้',nomatch2:'ติดต่อเจ้าของให้ตั้งชื่อผู้ใช้เป็นรหัสพนักงานของคุณ',
   badrange:'วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม',loaderr:'ดึงข้อมูลจากฐานข้อมูลไม่ได้',notfound:'ไม่พบพนักงานนี้',many:n=>`พบ ${n} คน เลือกจากรายการหรือพิมพ์ให้เจาะจงขึ้น`,
-  owner:'เจ้าของ',admin:'Admin',userR:'User',light:'โทนสว่าง',dark:'โทนมืด',auto:'ตามเครื่อง',
+  owner:'เจ้าของ',admin:'Admin',userR:'User',family:'ครอบครัว',calsubfam:'ดูกะงานและวันหยุดของแต่ละวัน',off:'หยุด',offday:'วันหยุดประจำสัปดาห์',noshift:'ยังไม่มีข้อมูลกะงานของวันนี้',light:'โทนสว่าง',dark:'โทนมืด',auto:'ตามเครื่อง',
   types:{l1:'ลาพักร้อน',l2:'ลาป่วย',l3:'ลากิจ',l4:'ขาดงาน',w1:'วาจา',w2:'ลายลักษณ์อักษร',w3:'พักงาน'},wpre:'ใบเตือน'},
  my:{app:'ခွင့်စာရင်းအင်း',gsub:'အချက်အလက်ကြည့်ရန် အကောင့်ဝင်ပါ',user:'အသုံးပြုသူအမည်',pass:'စကားဝှက်',login:'အကောင့်ဝင်မည်',logging:'ဝင်နေသည်…',ghint:'အကောင့်မရှိသေးပါက အသုံးပြုသူအမည်နှင့် စကားဝှက်အတွက် ပိုင်ရှင်ထံ ဆက်သွယ်ပါ',
   needup:'အသုံးပြုသူအမည်နှင့် စကားဝှက် ထည့်ပါ',badup:'အသုံးပြုသူအမည် သို့မဟုတ် စကားဝှက် မှားနေသည်',net:'ချိတ်ဆက်၍မရပါ။ အင်တာနက်ကို စစ်ဆေးပါ',signedin:'အကောင့်ဝင်ပြီးပါပြီ',
@@ -531,7 +532,7 @@ const L10N={
   onlyme:'ဤအကောင့်သည် မိမိ၏ အချက်အလက်ကိုသာ ကြည့်နိုင်သည်',leave:'ခွင့်ရက်',warn:'သတိပေးစာ',list:'မှတ်တမ်းများ',all:'အားလုံး',day:'ရက်',time:'ကြိမ်',half:'နေ့တစ်ဝက်',until:'အထိ',none:'ဤကာလတွင် မှတ်တမ်းမရှိပါ',
   alld:'အချက်အလက်အားလုံး',start:'အစ',latest:'နောက်ဆုံး',loading:'ဖွင့်နေသည်…',pick:'အပေါ်တွင် ဝန်ထမ်းကုဒ် သို့မဟုတ် အမည်ကို ရွေးပါ',nomatch:'ဤအကောင့်နှင့် ကိုက်ညီသော ဝန်ထမ်းကုဒ် မတွေ့ပါ',nomatch2:'သင်၏ ဝန်ထမ်းကုဒ်ကို အသုံးပြုသူအမည်အဖြစ် သတ်မှတ်ရန် ပိုင်ရှင်ထံ ဆက်သွယ်ပါ',
   badrange:'ပြီးဆုံးရက်သည် စတင်ရက်ထက် စောလို့မရပါ',loaderr:'အချက်အလက် ဖွင့်၍မရပါ',notfound:'ဤဝန်ထမ်းကို မတွေ့ပါ',many:n=>`ဝန်ထမ်း ${n} ဦး တွေ့သည်။ စာရင်းမှ ရွေးပါ`,
-  owner:'ပိုင်ရှင်',admin:'Admin',userR:'အသုံးပြုသူ',light:'အလင်း',dark:'အမှောင်',auto:'စက်အတိုင်း',
+  owner:'ပိုင်ရှင်',admin:'Admin',userR:'အသုံးပြုသူ',family:'မိသားစု',calsubfam:'နေ့စဉ် အလုပ်ဆိုင်းနှင့် ပိတ်ရက်များကို ကြည့်ပါ',off:'ပိတ်',offday:'အပတ်စဉ် ပိတ်ရက်',noshift:'ဤနေ့အတွက် ဆိုင်းအချက်အလက် မရှိသေးပါ',light:'အလင်း',dark:'အမှောင်',auto:'စက်အတိုင်း',
   types:{l1:'နှစ်ပတ်လည်ခွင့်',l2:'ဆေးခွင့်',l3:'ရှောင်တခင်ခွင့်',l4:'အလုပ်ပျက်',w1:'နှုတ်ဖြင့်သတိပေး',w2:'စာဖြင့်သတိပေး',w3:'အလုပ်ယာယီရပ်ဆိုင်း'},wpre:''}};
 let LANG=LS.get('lv-lang')==='my'?'my':'th';
 const tr=k=>L10N[LANG][k]??L10N.th[k];
@@ -550,8 +551,8 @@ function applyTheme(){const r=document.documentElement;
  const dk=THEME==='dark'||(THEME==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
  for(const m of document.querySelectorAll('meta[name=theme-color]'))m.content=dk?'#0c0c0b':'#f5f4f0'}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-th]');if(s){THEME=s.dataset.th;LS.set('lv-theme',THEME);applyTheme();return}const b=e.target.closest('.thm');if(!b)return;THEME=TH[(TH.indexOf(THEME)+1)%3];LS.set('lv-theme',THEME);applyTheme();toast(tr(THEME))});
-const APP={v:'1.17.0',date:'2026-12-22'};
-const CHANGES=[['1.17.0','ปฏิทิน: ใส่กะงาน D/N ปี 2570 กลับมา (ตารางเดิม)'],['1.16.1','ปฏิทิน: เพิ่มวันวิสาขบูชา 20 พ.ค. 2570 ตามประกาศวันหยุดประเพณี ปี 2570 (โรงงานไส้กรอก ปราจีนบุรี)'],['1.16.0','ลาพักร้อนเต็ม 3 คน/วัน Admin บันทึกเพิ่มไม่ได้ · เจ้าของเท่านั้นเพิ่มเป็นคนที่ 4 ได้ (เต็มที่ 4 คน)'],['1.15.0','ปุ่มรีเฟรชข้อมูลในหน้าตั้งค่า · เปิดตั้งค่าจาก sidebar ที่เดียว'],['1.14.0','ปฏิทินไม่แสดงชื่อซ้ำ · กันบันทึกรายการซ้ำ · แจ้งเมื่อวันไหนลาพักร้อนครบ 3 คน'],['1.13.1','ปฏิทิน: เอากะงาน D/N ปี 2570 ออกก่อน (วันหยุดยังอยู่)'],['1.13.0','เมนูประวัติการบันทึก (เฉพาะเจ้าของ) ดูรายการทั้งหมด ค้นหา กรอง และลบได้'],['1.12.0','อยู่ในระบบค้างไว้ได้ จนกว่าจะกดลงชื่อออก ถูกเปลี่ยนรหัส หรือถูกลบบัญชี'],['1.11.0','หน้าผู้ใช้งาน: เจ้าของดูและคัดลอกรหัสผ่านของทุกบัญชีได้ · ปุ่มสุ่มรหัส 5 หลัก'],['1.10.1','ปุ่มเลือกประเภทการลาเรียงสวยเท่ากัน ข้อความไม่ตกบรรทัด'],['1.10.0','ติดตั้งเป็นแอปบนคอมพิวเตอร์ได้ (Chrome / Edge / Safari) · เปิดได้แม้เน็ตหลุดชั่วคราว'],['1.9.0','ปฏิทิน: แสดงกะ D/N ปี 2570 และวันหยุดนักขัตฤกษ์พร้อมชื่อวันหยุด'],['1.8.0','ปฏิทิน: User เห็นลาพักร้อน/ลากิจล่วงหน้าของเพื่อนร่วมงาน · สรุปใต้ปฏิทินนับเฉพาะของตัวเอง'],['1.7.0','ปฏิทินวันลา ดูการลารายวันของแต่ละเดือน (ทุกสิทธิ์ · ไทย/พม่า)'],['1.6.0','ซ่อนข้อมูลใบเตือนจาก Admin และ User · ปุ่ม 1 ม.ค. – วันนี้ ในสถิติการลา'],['1.5.0','หน้าตั้งค่า รวมภาษา โทนสี และลงชื่อออก · เปลี่ยนชื่อเป็นสถิติการลา'],['1.4.0','ภาษาพม่า และโหมดสว่าง/มืด'],['1.3.0','สิทธิ์ Admin / User ผูกกับรหัสพนักงาน'],['1.2.0','บัญชีผู้ใช้ และฐานข้อมูลกลาง Supabase'],['1.1.0','ดีไซน์ใหม่ และ sidebar เลื่อนซ่อนได้'],['1.0.0','เวอร์ชันแรก บันทึกการลาและใบเตือน']];
+const APP={v:'1.18.0',date:'2026-12-23'};
+const CHANGES=[['1.18.0','สิทธิ์ใหม่ "ครอบครัว": ดูได้เฉพาะปฏิทินกะงานและวันหยุด ไม่เห็นวันลาหรือสถิติ'],['1.17.0','ปฏิทิน: ใส่กะงาน D/N ปี 2570 กลับมา (ตารางเดิม)'],['1.16.1','ปฏิทิน: เพิ่มวันวิสาขบูชา 20 พ.ค. 2570 ตามประกาศวันหยุดประเพณี ปี 2570 (โรงงานไส้กรอก ปราจีนบุรี)'],['1.16.0','ลาพักร้อนเต็ม 3 คน/วัน Admin บันทึกเพิ่มไม่ได้ · เจ้าของเท่านั้นเพิ่มเป็นคนที่ 4 ได้ (เต็มที่ 4 คน)'],['1.15.0','ปุ่มรีเฟรชข้อมูลในหน้าตั้งค่า · เปิดตั้งค่าจาก sidebar ที่เดียว'],['1.14.0','ปฏิทินไม่แสดงชื่อซ้ำ · กันบันทึกรายการซ้ำ · แจ้งเมื่อวันไหนลาพักร้อนครบ 3 คน'],['1.13.1','ปฏิทิน: เอากะงาน D/N ปี 2570 ออกก่อน (วันหยุดยังอยู่)'],['1.13.0','เมนูประวัติการบันทึก (เฉพาะเจ้าของ) ดูรายการทั้งหมด ค้นหา กรอง และลบได้'],['1.12.0','อยู่ในระบบค้างไว้ได้ จนกว่าจะกดลงชื่อออก ถูกเปลี่ยนรหัส หรือถูกลบบัญชี'],['1.11.0','หน้าผู้ใช้งาน: เจ้าของดูและคัดลอกรหัสผ่านของทุกบัญชีได้ · ปุ่มสุ่มรหัส 5 หลัก'],['1.10.1','ปุ่มเลือกประเภทการลาเรียงสวยเท่ากัน ข้อความไม่ตกบรรทัด'],['1.10.0','ติดตั้งเป็นแอปบนคอมพิวเตอร์ได้ (Chrome / Edge / Safari) · เปิดได้แม้เน็ตหลุดชั่วคราว'],['1.9.0','ปฏิทิน: แสดงกะ D/N ปี 2570 และวันหยุดนักขัตฤกษ์พร้อมชื่อวันหยุด'],['1.8.0','ปฏิทิน: User เห็นลาพักร้อน/ลากิจล่วงหน้าของเพื่อนร่วมงาน · สรุปใต้ปฏิทินนับเฉพาะของตัวเอง'],['1.7.0','ปฏิทินวันลา ดูการลารายวันของแต่ละเดือน (ทุกสิทธิ์ · ไทย/พม่า)'],['1.6.0','ซ่อนข้อมูลใบเตือนจาก Admin และ User · ปุ่ม 1 ม.ค. – วันนี้ ในสถิติการลา'],['1.5.0','หน้าตั้งค่า รวมภาษา โทนสี และลงชื่อออก · เปลี่ยนชื่อเป็นสถิติการลา'],['1.4.0','ภาษาพม่า และโหมดสว่าง/มืด'],['1.3.0','สิทธิ์ Admin / User ผูกกับรหัสพนักงาน'],['1.2.0','บัญชีผู้ใช้ และฐานข้อมูลกลาง Supabase'],['1.1.0','ดีไซน์ใหม่ และ sidebar เลื่อนซ่อนได้'],['1.0.0','เวอร์ชันแรก บันทึกการลาและใบเตือน']];
 function rVer(){const p=document.getElementById('ver-p');if(!p)return;p.textContent='v'+APP.v;$('#ver-d').textContent=tr('updated')+' '+th(APP.date);
  $('#cl').innerHTML=CHANGES.map(([v,t])=>`<li><b>v${v}</b>${esc(t)}</li>`).join('');$('#ver-cl').hidden=LANG!=='th'}
 applyLang();applyTheme();
@@ -613,13 +614,15 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'
 /* auth: owner (Supabase Auth, email) or viewer (username created by owner) */
 let OWNER=!!sess,vs=null;try{vs=JSON.parse(LS.get('lv-vt')||'null')}catch(e){}
 const AUTH=()=>OWNER||!!vs;
-const ROLE=()=>OWNER?'owner':vs?(vs.role==='admin'?'admin':'user'):'';
+const ROLE=()=>OWNER?'owner':vs?(vs.role==='admin'||vs.role==='family'?vs.role:'user'):'';
+const FAM=()=>ROLE()==='family'; /* ครอบครัว: เห็นเฉพาะปฏิทินกะงานและวันหยุด */
 const CANREC=()=>ROLE()==='owner'||ROLE()==='admin';
 const SHOWW=()=>ROLE()==='owner';
 const vis=r=>SHOWW()||TY[r.type].g==='l';
-const RN={get owner(){return tr('owner')},get admin(){return tr('admin')},get user(){return tr('userR')}};
+const RN={get owner(){return tr('owner')},get admin(){return tr('admin')},get user(){return tr('userR')},get family(){return tr('family')}};
 function rRole(){
  for(const a of document.querySelectorAll('[data-own]'))a.hidden=a.dataset.v==='entry'?!CANREC():!OWNER;
+ $('.side nav a[data-v=stats]').hidden=FAM();
  const who=OWNER?(sess&&sess.email||''):vs?(vs.display_name||vs.username):'';
  const name=OWNER?(sess&&sess.email||'').split('@')[0]:vs?(vs.display_name||vs.username):'',sub=OWNER?(sess&&sess.email||''):vs?'@'+vs.username:'';
  const pa=ROLE()==='owner'?PAL[0]:ROLE()==='admin'?PAL[4]:PAL[1],avs=`--a:${pa[0]};--b:${pa[1]}`,ii=name?esc(ini({first:name,last:''})):'';
@@ -645,7 +648,7 @@ $('#g-f').addEventListener('submit',async e=>{e.preventDefault();const u=$('#g-u
  const b=$('#g-go');b.disabled=true;b.textContent=tr('logging');$('#g-err').textContent='';
  try{if(u.includes('@')){const j=await authReq('token?grant_type=password',{email:u,password:pw});keepSess(mkSess(j));OWNER=true;location.hash='#entry'}
   else{const j=await rpc('viewer_login',{p_username:u,p_password:pw});if(!j){$('#g-err').textContent=tr('badup');return}
-   vs=j;LS.set('lv-vt',JSON.stringify(j));location.hash=j.role==='admin'?'#entry':'#stats'}
+   vs=j;LS.set('lv-vt',JSON.stringify(j));location.hash=j.role==='admin'?'#entry':j.role==='family'?'#cal':'#stats'}
   $('#g-p').value='';rRole();render();load();toast(tr('signedin'))}
  catch(err){$('#g-err').textContent=/invalid/i.test(err.message+err.code)?tr('badup'):/fetch|network/i.test(err.message)?tr('net'):/function|PGRST20/i.test(err.message)?'ยังไม่ได้ติดตั้งระบบผู้ใช้ในฐานข้อมูล (รันไฟล์ users.sql)':'เข้าสู่ระบบไม่สำเร็จ: '+err.message}
  finally{b.disabled=false;b.textContent=tr('login')}});
@@ -790,6 +793,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|anthropi
 /* SHIFTS + HOLIDAYS (from the company rota) */
 const SHIFTS={2027:'NN-DDDDDD-DDDDDD-NNNNNN-NNNNNN-DDDDDD-DDDDDD-NNNNNN-NNNNNN-DDDDDD-DDDDDD-NNNNNN-NNNNNN-DDDDDD-DDDDDD-NNNNNN-NNNNNN-DDDDDD-NNNNNN-NNNNNN-DDDDDD-DDDDDD-NNNNNN-NNNNNN-DDDDDD-DDDDDD-NNNNNN-NNNNNN-DDDDDD-DDDDDD-NNNNNN-DDDDDD-DDDDDD-NNNNNN-NNNNNN-DDDDDD-DDDDDD-NNNNNN-NNNNNN-DDDDDD-NNNNNN-NNNNNN-DDDDDD-DDDDDD-DDDDDD-DDDDDD-NNNNNN-NNNNNN-DDDDDD-DDDDDD-NNNNNN-NNNNNN-DDDDD'};
 const shiftOf=s=>{const y=+s.slice(0,4),c=SHIFTS[y];if(!c)return '';const i=Math.round((Date.UTC(y,+s.slice(5,7)-1,+s.slice(8,10))-Date.UTC(y,0,1))/864e5);const x=c[i];return x==='D'||x==='N'?x:''};
+const offOf=s=>!!SHIFTS[+s.slice(0,4)]&&!shiftOf(s); /* '-' ในตารางกะ = วันหยุดประจำสัปดาห์ */
 const HOL={'2027-01-01':['วันขึ้นปีใหม่','နှစ်သစ်ကူးနေ့'],'2027-02-22':['ชดเชยวันมาฆบูชา','မာဃပူဇော်နေ့ အစားထိုးပိတ်ရက်'],
  '2027-04-13':['วันสงกรานต์','သင်္ကြန်'],'2027-04-14':['วันสงกรานต์','သင်္ကြန်'],'2027-04-15':['วันสงกรานต์','သင်္ကြန်'],
  '2027-05-01':['วันแรงงานแห่งชาติ','အလုပ်သမားနေ့'],'2027-05-20':['วันวิสาขบูชา','ကဆုန်လပြည့် ဗုဒ္ဓနေ့'],
@@ -811,10 +815,10 @@ const ym=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
 const CM=()=>/^\d{4}-\d{2}$/.test(UI.cm||'')?UI.cm:ym(now);
 const shiftM=(s,n)=>{const[y,m]=s.split('-').map(Number);return ym(new Date(y,m-1+n,1))};
 const longDay=s=>{const d=new Date(dn(s)*864e5);return LANG==='my'?d.getUTCDate()+' '+tr('mon')[d.getUTCMonth()]+' '+d.getUTCFullYear():d.getUTCDate()+' '+tr('mon')[d.getUTCMonth()]+' '+(d.getUTCFullYear()+543)};
-function onDay(s){const n=dn(s),src=ROLE()==='user'&&s>=TODAY?D.recs.concat(D.shared||[]):D.recs,seen=new Set();return src.filter(r=>{if(!(vis(r)&&dn(r.start)<=n&&dn(r.end)>=n&&EMP(r.emp)))return false;const k=r.emp+'|'+r.type;if(seen.has(k))return false;seen.add(k);return true})}
+function onDay(s){if(FAM())return [];const n=dn(s),src=ROLE()==='user'&&s>=TODAY?D.recs.concat(D.shared||[]):D.recs,seen=new Set();return src.filter(r=>{if(!(vis(r)&&dn(r.start)<=n&&dn(r.end)>=n&&EMP(r.emp)))return false;const k=r.emp+'|'+r.type;if(seen.has(k))return false;seen.add(k);return true})}
 const MINE=id=>ROLE()!=='user'||D.emps.some(e=>e.id===id);
 function rCal(){const m=CM(),[y,mo]=m.split('-').map(Number);
- $('#c-sub').textContent=tr(ROLE()==='user'?'calsubme':'calsub');
+ $('#c-sub').textContent=tr(FAM()?'calsubfam':ROLE()==='user'?'calsubme':'calsub');
  $('#c-title').textContent=tr('mon')[mo-1]+' '+(LANG==='my'?y:y+543);$('#c-month').value=m;$('#c-today').setAttribute('aria-pressed',String(m===ym(now)));
  $('#c-wk').innerHTML=tr('wd').map(w=>`<div>${w}</div>`).join('');
  if(!LOADED){$('#c-grid').innerHTML='';$('#c-leg').innerHTML=LOADING_();return}
@@ -823,17 +827,18 @@ function rCal(){const m=CM(),[y,mo]=m.split('-').map(Number);
   if(i>=35&&!inM&&d.getDay()===0)break;
   const R=inM?onDay(s):[],by={};for(const r of R){(by[r.type]=by[r.type]||new Set()).add(r.emp)}
   const ks=T.map(t=>t.k).filter(k=>by[k]);if(inM)for(const k of ks)tot[k]=(tot[k]||0)+[...by[k]].filter(MINE).length;
-  const sh=inM?shiftOf(s):'',hn=inM?holOf(s):'',vn=inM&&by.l1?by.l1.size:0,full=vn>=VCAP;
-  cells+=`<button type="button" class="cd${inM?'':' out'}${d.getDay()===0?' sun':''}${s===TODAY?' today':''}${ks.length?' has':''}${hn?' hol':''}${UI.cd===s?' sel':''}${full?' full':''}" data-d="${s}" style="--c0:${ks.length?TY[ks[0]].c:'transparent'}" aria-label="${longDay(s)}${sh?' · '+tr('sh'+sh):''}${hn?' · '+hn:''}${R.length?' · '+R.length+' '+tr('ppl'):''}${full?' · '+fullTxt(vn):''}"><span class="dh"><span class="dn">${d.getDate()}</span>${sh?`<span class="sh sh${sh}">${sh}</span>`:''}${full?`<span class="fb">${LANG==='my'?'ပြည့်':'เต็ม'}${vn>VCAP?' '+vn:''}</span>`:''}</span>${hn?`<span class="hn">${esc(hn)}</span>`:''}${ks.length?`<span class="dots">${ks.map(k=>`<span class="dt" style="--c:${TY[k].c}"><i></i>${by[k].size}</span>`).join('')}</span>`:''}</button>`}
+  const sh=inM?shiftOf(s):'',hn=inM?holOf(s):'',of=inM&&FAM()&&offOf(s),vn=inM&&by.l1?by.l1.size:0,full=vn>=VCAP;
+  cells+=`<button type="button" class="cd${inM?'':' out'}${d.getDay()===0?' sun':''}${s===TODAY?' today':''}${ks.length?' has':''}${hn?' hol':''}${UI.cd===s?' sel':''}${full?' full':''}" data-d="${s}" style="--c0:${ks.length?TY[ks[0]].c:'transparent'}" aria-label="${longDay(s)}${sh?' · '+tr('sh'+sh):''}${of?' · '+tr('offday'):''}${hn?' · '+hn:''}${R.length?' · '+R.length+' '+tr('ppl'):''}${full?' · '+fullTxt(vn):''}"><span class="dh"><span class="dn">${d.getDate()}</span>${sh?`<span class="sh sh${sh}">${sh}</span>`:''}${of?`<span class="wo">${tr('off')}</span>`:''}${full?`<span class="fb">${LANG==='my'?'ပြည့်':'เต็ม'}${vn>VCAP?' '+vn:''}</span>`:''}</span>${hn?`<span class="hn">${esc(hn)}</span>`:''}${ks.length?`<span class="dots">${ks.map(k=>`<span class="dt" style="--c:${TY[k].c}"><i></i>${by[k].size}</span>`).join('')}</span>`:''}</button>`}
  $('#c-grid').innerHTML=cells;
  const tk=T.map(t=>t.k).filter(k=>vis({type:k}));
- const hasSh=[...Array(31)].some((_,i)=>shiftOf(m+'-'+pad(i+1))),hasH=Object.keys(HOL).some(k=>k.startsWith(m));
- $('#c-leg').innerHTML=(hasSh||hasH?`<span class="lgk">${hasSh?`<span><span class="sh shD">D</span>${tr('shD')}</span><span><span class="sh shN">N</span>${tr('shN')}</span>`:''}${hasH?`<span><i class="hdot"></i>${tr('hol')}</span>`:''}</span>`:'')+`<span class="mute">${tr(ROLE()==='user'?'monthme':'monthtot')}</span>`+tk.map(k=>`<span class="tp" style="--c:${TY[k].c}"><i></i>${TY[k].g==='w'?tr('wpre'):''}${tn(k)}<b>${tot[k]||0}</b></span>`).join('');
+ const hasSh=[...Array(31)].some((_,i)=>shiftOf(m+'-'+pad(i+1))),hasH=Object.keys(HOL).some(k=>k.startsWith(m)),fam=FAM();
+ $('#c-leg').innerHTML=(hasSh||hasH?`<span class="lgk">${hasSh?`<span><span class="sh shD">D</span>${tr('shD')}</span><span><span class="sh shN">N</span>${tr('shN')}</span>${fam?`<span><span class="wo">${tr('off')}</span>${tr('offday')}</span>`:''}`:''}${hasH?`<span><i class="hdot"></i>${tr('hol')}</span>`:''}</span>`:'')+(fam?'':`<span class="mute">${tr(ROLE()==='user'?'monthme':'monthtot')}</span>`+tk.map(k=>`<span class="tp" style="--c:${TY[k].c}"><i></i>${TY[k].g==='w'?tr('wpre'):''}${tn(k)}<b>${tot[k]||0}</b></span>`).join(''));
  rCalDet()}
 function rCalDet(){const s=UI.cd,box=$('#c-det');if(!s||s.slice(0,7)!==CM()){box.hidden=true;return}
  const R=onDay(s).sort((a,b)=>T.findIndex(t=>t.k===a.type)-T.findIndex(t=>t.k===b.type));
  box.hidden=false;
  const sh=shiftOf(s),hn=holOf(s);
+ if(FAM()){box.innerHTML=`<h3>${longDay(s)}</h3><p style="margin:2px 0 0">${hn?`<span class="hbadge">${esc(hn)}</span> `:''}${sh?`<span class="sh sh${sh}">${sh}</span> ${tr('sh'+sh)}`:offOf(s)?`<span class="hbadge">${tr('offday')}</span>`:hn?'':`<span class="mute">${tr('noshift')}</span>`}</p>`;return}
  box.innerHTML=`<h3>${longDay(s)}${sh?` <span class="sh sh${sh}" style="vertical-align:3px">${sh}</span>`:''}</h3>${hn||sh?`<p style="margin:2px 0 4px;font-size:14px">${hn?`<span class="hbadge">${esc(hn)}</span> `:''}${sh?`<span class="mute">${tr('shift')} ${sh} · ${tr('sh'+sh)}</span>`:''}</p>`:''}${R.filter(r=>r.type==='l1').length>=VCAP?`<p class="fullb">${fullTxt(R.filter(r=>r.type==='l1').length)}</p>`:''}<p class="mute" style="margin:0 0 8px;font-size:14px">${R.length?new Set(R.map(r=>r.emp)).size+' '+tr('ppl'):tr('noleave')}</p>`+R.map((r,i)=>{const e=EMP(r.emp),p=PAL[Math.max(0,D.emps.concat(D.oth||[]).indexOf(e))%PAL.length];return `<div class="crow"><div class="av sm" style="--a:${p[0]};--b:${p[1]}">${esc(ini(e))}</div><div><div class="nm">${esc(nm(e))}</div><small>${esc(e.code)}${r.start!==r.end?' · '+rng(r.start,r.end):''}${r.note?' · '+esc(r.note):''}</small></div><div style="text-align:end">${chip(r.type)}<small>${unit(r)}</small></div></div>`}).join('')}
 $('#c-grid').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;UI.cd=UI.cd===b.dataset.d?null:b.dataset.d;keepUI();rCal();if(UI.cd&&matchMedia('(max-width:860px)').matches)$('#c-det').scrollIntoView({behavior:'smooth',block:'nearest'})});
 $('#c-prev').onclick=()=>{UI.cm=shiftM(CM(),-1);keepUI();rCal()};
@@ -864,7 +869,7 @@ let U=null,uEdit=null,uShow=false;const uOpen=new Set();
 const rnd5=()=>{const a=new Uint32Array(1);let v,n=0;do{crypto.getRandomValues(a);v=String(a[0]%100000).padStart(5,'0')}while(n++<20&&(U||[]).some(x=>x.pw_plain===v));return v};
 const uu={u:$('#u-user'),n:$('#u-name'),p:$('#u-pass'),a:$('#u-active'),r:$('#u-role')};
 const empByCode=c=>D.emps.find(e=>e.code.toLowerCase()===String(c).trim().toLowerCase());
-function uHint(){const e=empByCode(uu.u.value),isU=uu.r.value==='user';$('#u-hint').innerHTML=e?`ตรงกับพนักงาน <b>${esc(nm(e))}</b>`:uu.u.value.trim()&&isU?'<span style="color:var(--warn)">ไม่ตรงกับรหัสพนักงานคนไหน</span>':isU?'User ต้องใช้รหัสพนักงานเป็นชื่อผู้ใช้':'Admin ใช้ชื่อผู้ใช้อะไรก็ได้';if(e&&!uu.n.value.trim())uu.n.placeholder=nm(e);else uu.n.placeholder='เว้นว่างได้'}
+function uHint(){const e=empByCode(uu.u.value),isU=uu.r.value==='user',isF=uu.r.value==='family';$('#u-hint').innerHTML=isF?'ครอบครัวใช้ชื่อผู้ใช้อะไรก็ได้ เห็นเฉพาะกะงานและวันหยุด':e?`ตรงกับพนักงาน <b>${esc(nm(e))}</b>`:uu.u.value.trim()&&isU?'<span style="color:var(--warn)">ไม่ตรงกับรหัสพนักงานคนไหน</span>':isU?'User ต้องใช้รหัสพนักงานเป็นชื่อผู้ใช้':'Admin ใช้ชื่อผู้ใช้อะไรก็ได้';if(e&&!isF&&!uu.n.value.trim())uu.n.placeholder=nm(e);else uu.n.placeholder='เว้นว่างได้'}
 uu.u.addEventListener('input',uHint);
 $('#u-rnd').onclick=()=>{uu.p.value=rnd5();$('#u-err').textContent=''};
 $('#u-all').onclick=()=>{uShow=!uShow;if(!uShow)uOpen.clear();rUsers()};uu.r.addEventListener('change',uHint);
@@ -873,26 +878,26 @@ function uReset(){uEdit=null;uu.u.value=uu.n.value=uu.p.value='';uu.a.checked=tr
 async function uLoad(){try{U=await rpc('admin_list_users');rUsers()}catch(e){U=[];$('#u-list').innerHTML=`<div class="empty"><b style="color:var(--warn)">โหลดรายชื่อผู้ใช้ไม่ได้</b><br><span style="font-size:14px">${esc(/function|PGRST20/i.test(e.message)?'ยังไม่ได้ติดตั้งระบบผู้ใช้ในฐานข้อมูล กรุณารันไฟล์ users.sql':e.message)}</span></div>`}}
 function rUsers(){$('#u-dl').innerHTML=D.emps.map(e=>`<option value="${esc(e.code)}">${esc(nm(e))}</option>`).join('');uHint();if(!U){$('#u-list').innerHTML=LOADING;uLoad();return}
  $('#u-all').textContent=uShow?'ซ่อนรหัส':'แสดงรหัสทั้งหมด';$('#u-all').setAttribute('aria-pressed',uShow);
- $('#u-count').textContent=`ทั้งหมด ${U.length} บัญชี · Admin ${U.filter(x=>x.role==='admin').length} · User ${U.filter(x=>x.role!=='admin').length}`;
- $('#u-list').innerHTML=U.length?U.map((x,i)=>{const p=PAL[(i+2)%PAL.length],nm2=x.display_name||x.username;return `<div class="erow${uEdit===x.id?' ed':''}${x.active?'':' off'}"><div class="av" style="--a:${p[0]};--b:${p[1]}">${esc(ini({first:nm2,last:''}))}</div><div><div class="nm">${esc(nm2)}<span class="role-${x.role==='admin'?'a':'u'}">${x.role==='admin'?'Admin':'User'}</span>${x.active?'':'<span class="tag">ปิดใช้งาน</span>'}</div><small>@${esc(x.username)}${x.role!=='admin'?(empByCode(x.username)?'':' · <span style="color:var(--warn)">ไม่ตรงรหัสพนักงาน</span>'):''} · ${ago(x.last_login)}</small><div class="pwl">รหัสผ่าน ${x.pw_plain?`<button type="button" class="pwv${uShow||uOpen.has(x.id)?'':' dim'}" data-usee="${esc(x.id)}" aria-label="ดูรหัสผ่าน ${esc(x.username)}">${uShow||uOpen.has(x.id)?esc(x.pw_plain):'•••••'}</button>`:'<span class="pwn">ไม่ทราบ · กดแก้ไขแล้วตั้งรหัสใหม่</span>'}</div></div><div class="act">${x.pw_plain?`<button type="button" data-ucp="${esc(x.id)}" aria-label="คัดลอกรหัส ${esc(nm2)}">${IC.cp}</button>`:''}<button type="button" data-ued="${esc(x.id)}" aria-label="แก้ไข ${esc(nm2)}">${IC.ed}</button><button type="button" class="del" data-urm="${esc(x.id)}" aria-label="ลบ ${esc(nm2)}">${IC.rm}</button></div></div>`}).join(''):'<div class="empty">ยังไม่มีผู้ใช้ สร้างบัญชีแรกได้จากฟอร์มด้านบน</div>'}
+ $('#u-count').textContent=`ทั้งหมด ${U.length} บัญชี · Admin ${U.filter(x=>x.role==='admin').length} · User ${U.filter(x=>x.role==='user').length} · ครอบครัว ${U.filter(x=>x.role==='family').length}`;
+ $('#u-list').innerHTML=U.length?U.map((x,i)=>{const p=PAL[(i+2)%PAL.length],nm2=x.display_name||x.username;return `<div class="erow${uEdit===x.id?' ed':''}${x.active?'':' off'}"><div class="av" style="--a:${p[0]};--b:${p[1]}">${esc(ini({first:nm2,last:''}))}</div><div><div class="nm">${esc(nm2)}<span class="role-${x.role==='admin'?'a':'u'}">${x.role==='admin'?'Admin':x.role==='family'?'ครอบครัว':'User'}</span>${x.active?'':'<span class="tag">ปิดใช้งาน</span>'}</div><small>@${esc(x.username)}${x.role==='user'?(empByCode(x.username)?'':' · <span style="color:var(--warn)">ไม่ตรงรหัสพนักงาน</span>'):''} · ${ago(x.last_login)}</small><div class="pwl">รหัสผ่าน ${x.pw_plain?`<button type="button" class="pwv${uShow||uOpen.has(x.id)?'':' dim'}" data-usee="${esc(x.id)}" aria-label="ดูรหัสผ่าน ${esc(x.username)}">${uShow||uOpen.has(x.id)?esc(x.pw_plain):'•••••'}</button>`:'<span class="pwn">ไม่ทราบ · กดแก้ไขแล้วตั้งรหัสใหม่</span>'}</div></div><div class="act">${x.pw_plain?`<button type="button" data-ucp="${esc(x.id)}" aria-label="คัดลอกรหัส ${esc(nm2)}">${IC.cp}</button>`:''}<button type="button" data-ued="${esc(x.id)}" aria-label="แก้ไข ${esc(nm2)}">${IC.ed}</button><button type="button" class="del" data-urm="${esc(x.id)}" aria-label="ลบ ${esc(nm2)}">${IC.rm}</button></div></div>`}).join(''):'<div class="empty">ยังไม่มีผู้ใช้ สร้างบัญชีแรกได้จากฟอร์มด้านบน</div>'}
 $('#u-cancel').onclick=()=>{uReset();rUsers()};
 $('#u-f').addEventListener('submit',async e=>{e.preventDefault();const u=uu.u.value.trim(),n=uu.n.value.trim(),p=uu.p.value;
  const role=uu.r.value,em=empByCode(u);
  const err=!u?'กรุณาใส่ชื่อผู้ใช้':/[\s@]/.test(u)?'ชื่อผู้ใช้ห้ามมีช่องว่างหรือ @':role==='user'&&!em?'สิทธิ์ User ต้องใช้รหัสพนักงานที่มีในระบบเป็นชื่อผู้ใช้':!uEdit&&!p?'กรุณาตั้งรหัสผ่าน':p&&p.length<4?'รหัสผ่านอย่างน้อย 4 ตัวอักษร':'';
  if(err){$('#u-err').textContent=err;return}
  const b=$('#u-go');b.disabled=true;status('sync');
- try{await rpc('admin_save_user',{p_id:uEdit,p_username:role==='user'?em.code:u,p_display_name:n||(em?nm(em):''),p_password:p||null,p_active:uu.a.checked,p_role:role});const was=uEdit;uReset();await uLoad();const nu=(U||[]).find(y=>y.username.toLowerCase()===(role==='user'?em.code:u).toLowerCase());if(nu&&p)uOpen.add(nu.id);rUsers();status('');toast(was?(p?`แก้ไขผู้ใช้แล้ว · รหัสใหม่ ${p}`:'แก้ไขผู้ใช้แล้ว'):`สร้างผู้ใช้ ${u} แล้ว · รหัส ${p}`)}
- catch(x){status('err');$('#u-err').textContent=x.code==='23505'?'ชื่อผู้ใช้นี้มีอยู่แล้ว':/not_allowed|JWT/.test(x.message)?'ไม่มีสิทธิ์ กรุณาเข้าสู่ระบบเจ้าของอีกครั้ง':'บันทึกไม่สำเร็จ: '+x.message}
+ try{await rpc('admin_save_user',{p_id:uEdit,p_username:role==='user'?em.code:u,p_display_name:n||(em&&role!=='family'?nm(em):''),p_password:p||null,p_active:uu.a.checked,p_role:role});const was=uEdit;uReset();await uLoad();const nu=(U||[]).find(y=>y.username.toLowerCase()===(role==='user'?em.code:u).toLowerCase());if(nu&&p)uOpen.add(nu.id);rUsers();status('');toast(was?(p?`แก้ไขผู้ใช้แล้ว · รหัสใหม่ ${p}`:'แก้ไขผู้ใช้แล้ว'):`สร้างผู้ใช้ ${u} แล้ว · รหัส ${p}`)}
+ catch(x){status('err');$('#u-err').textContent=/bad_role/.test(x.message)?'ฐานข้อมูลยังไม่รองรับสิทธิ์นี้ กรุณารันไฟล์ patch-1.18.sql ใน Supabase':x.code==='23505'?'ชื่อผู้ใช้นี้มีอยู่แล้ว':/not_allowed|JWT/.test(x.message)?'ไม่มีสิทธิ์ กรุณาเข้าสู่ระบบเจ้าของอีกครั้ง':'บันทึกไม่สำเร็จ: '+x.message}
  finally{b.disabled=false}});
 $('#u-list').addEventListener('click',async e=>{const ed=e.target.closest('[data-ued]'),rm=e.target.closest('[data-urm]'),see=e.target.closest('[data-usee]'),cp=e.target.closest('[data-ucp]');
  if(see){const k=see.dataset.usee;uOpen.has(k)?uOpen.delete(k):uOpen.add(k);rUsers();return}
  if(cp){const x=U.find(y=>y.id===cp.dataset.ucp);try{await navigator.clipboard.writeText(`ชื่อผู้ใช้ ${x.username}\nรหัสผ่าน ${x.pw_plain}`);toast('คัดลอกรหัสของ '+x.username+' แล้ว')}catch(er){toast('คัดลอกไม่ได้ · รหัส '+x.pw_plain)}return}
- if(ed){const x=U.find(y=>y.id===ed.dataset.ued);uEdit=x.id;uu.u.value=x.username;uu.n.value=x.display_name||'';uu.p.value='';uu.p.placeholder='เว้นว่างถ้าไม่เปลี่ยนรหัส';uu.a.checked=x.active;uu.r.value=x.role==='admin'?'admin':'user';uHint();$('#u-title').textContent='แก้ไข '+(x.display_name||x.username);$('#u-go').textContent='บันทึก';$('#u-cancel').hidden=false;rUsers();$('#u-f').scrollIntoView({behavior:'smooth',block:'start'})}
+ if(ed){const x=U.find(y=>y.id===ed.dataset.ued);uEdit=x.id;uu.u.value=x.username;uu.n.value=x.display_name||'';uu.p.value='';uu.p.placeholder='เว้นว่างถ้าไม่เปลี่ยนรหัส';uu.a.checked=x.active;uu.r.value=x.role;uHint();$('#u-title').textContent='แก้ไข '+(x.display_name||x.username);$('#u-go').textContent='บันทึก';$('#u-cancel').hidden=false;rUsers();$('#u-f').scrollIntoView({behavior:'smooth',block:'start'})}
  if(rm){const x=U.find(y=>y.id===rm.dataset.urm);ask(`ลบผู้ใช้ ${x.username}? ผู้ใช้นี้จะเข้าระบบไม่ได้อีก`,'ลบผู้ใช้',async()=>{try{await rpc('admin_delete_user',{p_id:x.id});if(uEdit===x.id)uReset();await uLoad();toast('ลบผู้ใช้แล้ว')}catch(er){toast('ลบไม่สำเร็จ: '+er.message)}})}});
 
 /* ROUTER */
 const V=['entry','stats','cal','staff','hist','users'];
-const cur=()=>{const h=location.hash.slice(1),r=ROLE();if(r==='owner')return V.includes(h)?h:'entry';if(r==='admin')return h==='stats'||h==='cal'?h:'entry';return h==='cal'?'cal':'stats'};
+const cur=()=>{const h=location.hash.slice(1),r=ROLE();if(r==='owner')return V.includes(h)?h:'entry';if(r==='admin')return h==='stats'||h==='cal'?h:'entry';return h==='cal'||r==='family'?'cal':'stats'};
 function render(){const v=cur();
  for(const x of V)$('#v-'+x).hidden=x!==v;
  for(const a of document.querySelectorAll('.side nav a'))a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
