@@ -500,7 +500,7 @@ const keepUI=()=>{try{sessionStorage.setItem('lv-ui',JSON.stringify(UI))}catch(e
 
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const now=new Date();const TODAY=iso(now);
+let now=new Date(),TODAY=iso(now); /* อัปเดตเมื่อข้ามวัน ดู dayTick() */
 const dn=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
 const MYM=['ဇန်နဝါရီ','ဖေဖော်ဝါရီ','မတ်','ဧပြီ','မေ','ဇွန်','ဇူလိုင်','ဩဂုတ်','စက်တင်ဘာ','အောက်တိုဘာ','နိုဝင်ဘာ','ဒီဇင်ဘာ'];
 const th=s=>{const d=new Date(dn(s)*864e5);try{return LANG==='my'?d.getUTCDate()+' '+MYM[d.getUTCMonth()]+' '+d.getUTCFullYear():d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit',timeZone:'UTC'})}catch(e){return s}};
@@ -551,8 +551,8 @@ function applyTheme(){const r=document.documentElement;
  const dk=THEME==='dark'||(THEME==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
  for(const m of document.querySelectorAll('meta[name=theme-color]'))m.content=dk?'#0c0c0b':'#f5f4f0'}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-th]');if(s){THEME=s.dataset.th;LS.set('lv-theme',THEME);applyTheme();return}const b=e.target.closest('.thm');if(!b)return;THEME=TH[(TH.indexOf(THEME)+1)%3];LS.set('lv-theme',THEME);applyTheme();toast(tr(THEME))});
-const APP={v:'1.18.0',date:'2026-12-23'};
-const CHANGES=[['1.18.0','สิทธิ์ใหม่ "ครอบครัว": ดูได้เฉพาะปฏิทินกะงานและวันหยุด ไม่เห็นวันลาหรือสถิติ'],['1.17.0','ปฏิทิน: ใส่กะงาน D/N ปี 2570 กลับมา (ตารางเดิม)'],['1.16.1','ปฏิทิน: เพิ่มวันวิสาขบูชา 20 พ.ค. 2570 ตามประกาศวันหยุดประเพณี ปี 2570 (โรงงานไส้กรอก ปราจีนบุรี)'],['1.16.0','ลาพักร้อนเต็ม 3 คน/วัน Admin บันทึกเพิ่มไม่ได้ · เจ้าของเท่านั้นเพิ่มเป็นคนที่ 4 ได้ (เต็มที่ 4 คน)'],['1.15.0','ปุ่มรีเฟรชข้อมูลในหน้าตั้งค่า · เปิดตั้งค่าจาก sidebar ที่เดียว'],['1.14.0','ปฏิทินไม่แสดงชื่อซ้ำ · กันบันทึกรายการซ้ำ · แจ้งเมื่อวันไหนลาพักร้อนครบ 3 คน'],['1.13.1','ปฏิทิน: เอากะงาน D/N ปี 2570 ออกก่อน (วันหยุดยังอยู่)'],['1.13.0','เมนูประวัติการบันทึก (เฉพาะเจ้าของ) ดูรายการทั้งหมด ค้นหา กรอง และลบได้'],['1.12.0','อยู่ในระบบค้างไว้ได้ จนกว่าจะกดลงชื่อออก ถูกเปลี่ยนรหัส หรือถูกลบบัญชี'],['1.11.0','หน้าผู้ใช้งาน: เจ้าของดูและคัดลอกรหัสผ่านของทุกบัญชีได้ · ปุ่มสุ่มรหัส 5 หลัก'],['1.10.1','ปุ่มเลือกประเภทการลาเรียงสวยเท่ากัน ข้อความไม่ตกบรรทัด'],['1.10.0','ติดตั้งเป็นแอปบนคอมพิวเตอร์ได้ (Chrome / Edge / Safari) · เปิดได้แม้เน็ตหลุดชั่วคราว'],['1.9.0','ปฏิทิน: แสดงกะ D/N ปี 2570 และวันหยุดนักขัตฤกษ์พร้อมชื่อวันหยุด'],['1.8.0','ปฏิทิน: User เห็นลาพักร้อน/ลากิจล่วงหน้าของเพื่อนร่วมงาน · สรุปใต้ปฏิทินนับเฉพาะของตัวเอง'],['1.7.0','ปฏิทินวันลา ดูการลารายวันของแต่ละเดือน (ทุกสิทธิ์ · ไทย/พม่า)'],['1.6.0','ซ่อนข้อมูลใบเตือนจาก Admin และ User · ปุ่ม 1 ม.ค. – วันนี้ ในสถิติการลา'],['1.5.0','หน้าตั้งค่า รวมภาษา โทนสี และลงชื่อออก · เปลี่ยนชื่อเป็นสถิติการลา'],['1.4.0','ภาษาพม่า และโหมดสว่าง/มืด'],['1.3.0','สิทธิ์ Admin / User ผูกกับรหัสพนักงาน'],['1.2.0','บัญชีผู้ใช้ และฐานข้อมูลกลาง Supabase'],['1.1.0','ดีไซน์ใหม่ และ sidebar เลื่อนซ่อนได้'],['1.0.0','เวอร์ชันแรก บันทึกการลาและใบเตือน']];
+const APP={v:'1.19.0',date:'2026-12-26'};
+const CHANGES=[['1.19.0','แก้บัค: กันวันลาคนละประเภททับวันกัน · ลาครึ่งวันสองช่วงในวันเดียวได้ และปฏิทินนับเป็น 0.5 · พิมพ์ปี พ.ศ. แปลงเป็น ค.ศ. ให้ · แก้รหัสพนักงานแล้วชื่อผู้ใช้เปลี่ยนตาม · บันทึกไม่สำเร็จหมายเหตุไม่หาย · เปิดค้างข้ามวันแล้ววันที่ถูกต้อง · ลงชื่อออกแล้วไม่เหลือข้อมูลในเครื่อง และไม่ทำให้เครื่องอื่นหลุด'],['1.18.0','สิทธิ์ใหม่ "ครอบครัว": ดูได้เฉพาะปฏิทินกะงานและวันหยุด ไม่เห็นวันลาหรือสถิติ'],['1.17.0','ปฏิทิน: ใส่กะงาน D/N ปี 2570 กลับมา (ตารางเดิม)'],['1.16.1','ปฏิทิน: เพิ่มวันวิสาขบูชา 20 พ.ค. 2570 ตามประกาศวันหยุดประเพณี ปี 2570 (โรงงานไส้กรอก ปราจีนบุรี)'],['1.16.0','ลาพักร้อนเต็ม 3 คน/วัน Admin บันทึกเพิ่มไม่ได้ · เจ้าของเท่านั้นเพิ่มเป็นคนที่ 4 ได้ (เต็มที่ 4 คน)'],['1.15.0','ปุ่มรีเฟรชข้อมูลในหน้าตั้งค่า · เปิดตั้งค่าจาก sidebar ที่เดียว'],['1.14.0','ปฏิทินไม่แสดงชื่อซ้ำ · กันบันทึกรายการซ้ำ · แจ้งเมื่อวันไหนลาพักร้อนครบ 3 คน'],['1.13.1','ปฏิทิน: เอากะงาน D/N ปี 2570 ออกก่อน (วันหยุดยังอยู่)'],['1.13.0','เมนูประวัติการบันทึก (เฉพาะเจ้าของ) ดูรายการทั้งหมด ค้นหา กรอง และลบได้'],['1.12.0','อยู่ในระบบค้างไว้ได้ จนกว่าจะกดลงชื่อออก ถูกเปลี่ยนรหัส หรือถูกลบบัญชี'],['1.11.0','หน้าผู้ใช้งาน: เจ้าของดูและคัดลอกรหัสผ่านของทุกบัญชีได้ · ปุ่มสุ่มรหัส 5 หลัก'],['1.10.1','ปุ่มเลือกประเภทการลาเรียงสวยเท่ากัน ข้อความไม่ตกบรรทัด'],['1.10.0','ติดตั้งเป็นแอปบนคอมพิวเตอร์ได้ (Chrome / Edge / Safari) · เปิดได้แม้เน็ตหลุดชั่วคราว'],['1.9.0','ปฏิทิน: แสดงกะ D/N ปี 2570 และวันหยุดนักขัตฤกษ์พร้อมชื่อวันหยุด'],['1.8.0','ปฏิทิน: User เห็นลาพักร้อน/ลากิจล่วงหน้าของเพื่อนร่วมงาน · สรุปใต้ปฏิทินนับเฉพาะของตัวเอง'],['1.7.0','ปฏิทินวันลา ดูการลารายวันของแต่ละเดือน (ทุกสิทธิ์ · ไทย/พม่า)'],['1.6.0','ซ่อนข้อมูลใบเตือนจาก Admin และ User · ปุ่ม 1 ม.ค. – วันนี้ ในสถิติการลา'],['1.5.0','หน้าตั้งค่า รวมภาษา โทนสี และลงชื่อออก · เปลี่ยนชื่อเป็นสถิติการลา'],['1.4.0','ภาษาพม่า และโหมดสว่าง/มืด'],['1.3.0','สิทธิ์ Admin / User ผูกกับรหัสพนักงาน'],['1.2.0','บัญชีผู้ใช้ และฐานข้อมูลกลาง Supabase'],['1.1.0','ดีไซน์ใหม่ และ sidebar เลื่อนซ่อนได้'],['1.0.0','เวอร์ชันแรก บันทึกการลาและใบเตือน']];
 function rVer(){const p=document.getElementById('ver-p');if(!p)return;p.textContent='v'+APP.v;$('#ver-d').textContent=tr('updated')+' '+th(APP.date);
  $('#cl').innerHTML=CHANGES.map(([v,t])=>`<li><b>v${v}</b>${esc(t)}</li>`).join('');$('#ver-cl').hidden=LANG!=='th'}
 applyLang();applyTheme();
@@ -572,16 +572,18 @@ const mkSess=j=>({access_token:j.access_token,refresh_token:j.refresh_token,expi
 async function authReq(q,body,tok){const h={apikey:KEY,'Content-Type':'application/json'};if(tok)h.Authorization='Bearer '+tok;
  const r=await fetch(SB+'/auth/v1/'+q,{method:'POST',headers:h,body:JSON.stringify(body||{})});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error_description||j.msg||j.message||('HTTP '+r.status)),{code:j.error_code||j.error||r.status,status:r.status});return j}
 let refreshing=null;
+let SID=0; /* +1 ทุกครั้งที่ออกจากระบบ: คำตอบที่มาถึงหลังจากนั้นต้องทิ้ง ห้ามเก็บลงเครื่อง */
 // owner stays signed in until logout: refresh quietly; sign out only when Supabase rejects the refresh token
 // (password changed, account deleted, signed out elsewhere). Offline or server hiccups keep the session.
 const fresh=()=>{try{const L=JSON.parse(LS.get('lv-sess')||'null');if(L&&sess&&L.refresh_token!==sess.refresh_token&&L.expires_at>=sess.expires_at)sess=L}catch(e){}return sess&&Date.now()/1000<sess.expires_at-60};
 async function token(){if(!sess)return null;
  if(fresh())return sess.access_token;
- refreshing=refreshing||authReq('token?grant_type=refresh_token',{refresh_token:sess.refresh_token}).then(j=>{keepSess(mkSess(j))},e=>{
-  if(fresh())return;
-  if(e&&e.status>=400&&e.status<500&&e.status!==429)signOut('รหัสผ่านถูกเปลี่ยนหรือบัญชีถูกลบ กรุณาเข้าสู่ระบบอีกครั้ง')}).finally(()=>{refreshing=null});
+ const sid=SID;
+ refreshing=refreshing||authReq('token?grant_type=refresh_token',{refresh_token:sess.refresh_token}).then(j=>{if(sid===SID)keepSess(mkSess(j))},e=>{
+  if(sid!==SID||fresh())return;
+  if(e&&e.status>=400&&e.status<500&&e.status!==429)signOut('เซสชันหมดอายุหรือรหัสผ่านถูกเปลี่ยน กรุณาเข้าสู่ระบบอีกครั้ง')}).finally(()=>{refreshing=null});
  await refreshing;return sess&&sess.access_token}
-async function api(path,{method='GET',body,prefer,range}={}){const t=await token();const h={apikey:KEY};
+async function api(path,{method='GET',body,prefer,range}={}){const had=!!sess,t=await token();if(had&&!t)throw Object.assign(new Error('signed_out'),{code:'signed_out'});const h={apikey:KEY};
  if(t)h.Authorization='Bearer '+t;if(body)h['Content-Type']='application/json';if(prefer)h.Prefer=prefer;if(range)h.Range=range;
  const r=await fetch(SB+'/rest/v1/'+path,{method,headers:h,body:body?JSON.stringify(body):undefined});
  if(!r.ok){const j=await r.json().catch(()=>({}));throw Object.assign(new Error(j.message||('HTTP '+r.status)),{code:j.code,status:r.status})}
@@ -597,19 +599,34 @@ function status(s){if(s!==undefined)state=s;const el=$('#sync');if(!el)return;
 const rpc=(fn,args)=>api('rpc/'+fn,{method:'POST',body:args||{}});
 const recAdd=r=>OWNER?api('leave_records',{method:'POST',body:recRow(r),prefer:'return=minimal'}):rpc('staff_add_record',{p_token:vs.token,p_id:r.id,p_emp_id:r.emp,p_type:r.type,p_start:r.start,p_end:r.end,p_half:r.half,p_note:r.note});
 const recDel=r=>OWNER?api('leave_records?id=eq.'+encodeURIComponent(r.id),{method:'DELETE'}):rpc('staff_delete_record',{p_token:vs.token,p_id:r.id});
-async function load(){if(!AUTH())return;status('load');
+let LSEQ=0,WV=0;const WR=new Set(); /* WR = การบันทึกที่ยังไม่เสร็จ, WV = นับทุกครั้งที่เริ่ม/จบการบันทึก */
+async function load(){const seq=++LSEQ,sid=SID,old=()=>sid!==SID||seq!==LSEQ;
+ while(WR.size)await Promise.allSettled([...WR]);
+ if(old()||!AUTH())return;const wv=WV;status('load');
  try{let emps,recs=[],oth=[],shared=[];
   if(OWNER){emps=await api('employees?select=id,code,first_name,last_name,sort&order=sort.asc,code.asc');
    let off=0;for(;;){const p=await api('leave_records?select=id,emp_id,type,start_date,end_date,half,note,created_at&order=start_date.desc,id.asc',{range:off+'-'+(off+999)});recs=recs.concat(p||[]);if(!p||p.length<1000)break;off+=1000}}
-  else{const j=await rpc('viewer_data',{p_token:vs.token});emps=j.employees;recs=j.records;oth=j.others||[];shared=j.shared||[];if(j.role&&j.role!==vs.role){vs.role=j.role;LS.set('lv-vt',JSON.stringify(vs));rRole()}}
+  else{const j=await rpc('viewer_data',{p_token:vs.token});if(old())return;emps=j.employees;recs=j.records;oth=j.others||[];shared=j.shared||[];if(j.role&&j.role!==vs.role){vs.role=j.role;LS.set('lv-vt',JSON.stringify(vs));rRole()}}
+  if(old())return;if(wv!==WV)return load(); /* มีการบันทึกระหว่างโหลด ข้อมูลชุดนี้เก่าแล้ว */
   D={emps:(emps||[]).map(toEmp),recs:(recs||[]).map(toRec),oth:oth.map(toEmp),shared:shared.map(toRec)};LOADED=true;LOADERR='';LS.set('lv-cache',JSON.stringify(D));status('');render()}
- catch(err){if(/invalid_session/.test(err.message))return signOut(tr('expired'));
+ catch(err){if(old())return;if(/invalid_session/.test(err.message))return signOut(tr('expired'));
   status('off');LOADERR=(err.code?err.code+': ':'')+err.message;LOADED=true;render();toast(/does not exist|relation|PGRST20/i.test(err.message)?'ยังไม่พบตารางหรือฟังก์ชันในฐานข้อมูล กรุณารันโค้ด SQL ใน Supabase':'โหลดข้อมูลไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่')}}
-const errMsg=e=>/duplicate_record/.test(e.message)?'บันทึกรายการซ้ำ ไม่ได้บันทึก':/vacation_full/.test(e.message)?'ลาพักร้อนวันนั้นเต็มแล้ว ไม่ได้บันทึก':e.status===401||/JWT|row-level|permission/i.test(e.message)?'ไม่มีสิทธิ์บันทึก กรุณาเข้าสู่ระบบเจ้าของอีกครั้ง':e.code==='23505'?'ข้อมูลซ้ำ เช่น รหัสพนักงานนี้มีอยู่แล้ว':'บันทึกไม่สำเร็จ ลองอีกครั้ง';
-async function run(apply,call,undo,msg){if(!CANREC())return;apply();render();status('sync');
- try{await call();LS.set('lv-cache',JSON.stringify(D));status('');if(msg)toast(msg)}
- catch(e){undo();render();if(/invalid_session/.test(e.message))return signOut(tr('expired'));status('err');toast(/not_allowed/.test(e.message)?'บัญชีนี้ไม่มีสิทธิ์ทำรายการนี้':errMsg(e))}}
-addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&AUTH())load()});
+const errMsg=e=>/duplicate_record/.test(e.message)?'มีรายการในช่วงวันนี้อยู่แล้ว ไม่ได้บันทึก':/vacation_full/.test(e.message)?'ลาพักร้อนวันนั้นเต็มแล้ว ไม่ได้บันทึก':e.status===401||/JWT|row-level|permission/i.test(e.message)?'ไม่มีสิทธิ์บันทึก กรุณาเข้าสู่ระบบเจ้าของอีกครั้ง':e.code==='23505'?'ข้อมูลซ้ำ เช่น รหัสพนักงานนี้มีอยู่แล้ว':'บันทึกไม่สำเร็จ ลองอีกครั้ง';
+async function run(apply,call,undo,msg){if(!CANREC())return;const sid=SID;apply();render();status('sync');
+ WV++;const w=call();WR.add(w);
+ try{try{await w}finally{WR.delete(w);WV++}
+  if(sid!==SID)return;LS.set('lv-cache',JSON.stringify(D));status('');if(msg)toast(msg)}
+ catch(e){if(sid!==SID)return;undo();render();if(/invalid_session/.test(e.message))return signOut(tr('expired'));status('err');toast(/not_allowed/.test(e.message)?'บัญชีนี้ไม่มีสิทธิ์ทำรายการนี้':errMsg(e))}}
+/* เปิดแอปค้างข้ามเที่ยงคืน: เลื่อน "วันนี้" และค่าเริ่มต้นที่ยังไม่ได้แก้ตามไปด้วย */
+const mon1=d=>iso(new Date(d.getFullYear(),d.getMonth(),1)),monE=d=>iso(new Date(d.getFullYear(),d.getMonth()+1,0)),jan1=d=>iso(new Date(d.getFullYear(),0,1));
+function dayTick(){const n=new Date(),t=iso(n);if(t===TODAY)return false;const o=now,ot=TODAY;now=n;TODAY=t;
+ if(fe.s.value===ot&&fe.e.value===ot)fe.s.value=fe.e.value=t;
+ if(sf.value===mon1(o)&&st.value===monE(o)){sf.value=mon1(n);st.value=monE(n)}
+ else if(sf.value===jan1(o)&&st.value===ot){sf.value=jan1(n);st.value=t}
+ if(UI.cd===ot)UI.cd=t;if(UI.cm===ym(o))UI.cm=ym(n);keepUI();
+ if(AUTH()){render();load()}return true}
+setInterval(dayTick,30e3);
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!dayTick()&&AUTH())load()});
 
 /* auth: owner (Supabase Auth, email) or viewer (username created by owner) */
 let OWNER=!!sess,vs=null;try{vs=JSON.parse(LS.get('lv-vt')||'null')}catch(e){}
@@ -631,10 +648,10 @@ function rRole(){
  $('#pf-u').textContent=sub;$('#pf-sync-g').hidden=!CANREC();
  $('#auth-t').textContent=tr('logout');
  $('#gate').hidden=AUTH();document.documentElement.classList.toggle('locked',!AUTH());status()}
-function signOut(msg){const t=sess&&sess.access_token,v=vs&&vs.token;
+function signOut(msg){SID++;const t=sess&&sess.access_token,v=vs&&vs.token;
  keepSess(null);OWNER=false;vs=null;LS.del('lv-vt');LS.del('lv-cache');D={emps:[],recs:[]};LOADED=false;U=null;UI={};keepUI();sq.value='';
  location.hash='';rRole();render();$('#g-p').value='';if(msg)toast(msg);
- if(t)authReq('logout',{},t).catch(()=>{});if(v)rpc('viewer_logout',{p_token:v}).catch(()=>{})}
+ if(t)authReq('logout?scope=local',{},t).catch(()=>{});if(v)rpc('viewer_logout',{p_token:v}).catch(()=>{})}
 const openSet=()=>{rVer();rInst();$('#set').hidden=false;status();$('#set-x').focus()},closeSet=()=>{$('#set').hidden=true};
 $('#set-open').onclick=openSet;$('#set-x').onclick=closeSet;
 $('#set').addEventListener('click',e=>{if(e.target.id==='set')closeSet()});
@@ -642,7 +659,7 @@ $('#auth').onclick=()=>{closeSet();$('#m-no').textContent=tr('cancel');ask(tr('l
 $('#m-no').addEventListener('click',()=>{$('#m-no').textContent='ยกเลิก'});
 $('#refresh').onclick=async()=>{const b=$('#refresh');if(b.disabled)return;b.disabled=true;b.classList.add('spin');$('#refresh-t').textContent=tr('refreshing');
  U=null;try{await load()}finally{b.disabled=false;b.classList.remove('spin');$('#refresh-t').textContent=tr('refresh')}
- if(!LOADERR){toast(tr('refreshed'));closeSet()}};
+ if(AUTH()&&!LOADERR){toast(tr('refreshed'));closeSet()}};
 $('#g-f').addEventListener('submit',async e=>{e.preventDefault();const u=$('#g-u').value.trim(),pw=$('#g-p').value;
  if(!u||!pw){$('#g-err').textContent=tr('needup');return}
  const b=$('#g-go');b.disabled=true;b.textContent=tr('logging');$('#g-err').textContent='';
@@ -656,25 +673,31 @@ $('#g-f').addEventListener('submit',async e=>{e.preventDefault();const u=$('#g-u
 /* ENTRY */
 const fe={emp:$('#f-emp'),s:$('#f-s'),e:$('#f-e'),half:$('#f-half'),note:$('#f-note')};
 fe.s.value=fe.e.value=TODAY;
+/* พิมพ์ปี พ.ศ. ในช่องวันที่: แปลงเป็น ค.ศ. ให้ทันที (ทำก่อนตัวฟังอื่น) */
+const beFix=e=>{const x=e.target;if(x.type!=='date'||!x.value)return;const y=+x.value.slice(0,4);if(y>=2500&&y<2700)x.value=(y-543)+x.value.slice(4)};
+for(const ev of ['input','change'])document.addEventListener(ev,beFix,true);
+const badYear=d=>{const y=+d.slice(0,4);return y<2000||y>now.getFullYear()+5};
 const ftype=()=>$('#f input[name=type]:checked')?.value||'';
+const tname=r=>(TY[r.type].g==='w'?'ใบเตือน':'')+TY[r.type].n;
 function fSum(){const t=ftype(),s=fe.s.value,e=fe.e.value||s,one=s&&s===e,lv=!t||TY[t].g==='l';
  fe.half.disabled=!(one&&lv);if(fe.half.disabled)fe.half.checked=false;$('#f-halfw').style.opacity=fe.half.disabled?.4:1;
  const em=EMP(fe.emp.value);
  if(!em||!t||!s){$('#f-sum').innerHTML='<span class="mute">เลือกพนักงาน ประเภท และวันที่</span>';return}
+ if(badYear(s)||badYear(e)){$('#f-sum').innerHTML='<span class="mute">ปีไม่ถูกต้อง กรุณาตรวจสอบวันที่</span>';return}
  if(e<s){$('#f-sum').innerHTML='<span class="mute">วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม</span>';return}
  let warn='';if(t==='l1'){const f4=vacFull({start:s,end:e},em.id,VMAX),f3=vacFull({start:s,end:e},em.id,VCAP).filter(d=>!f4.includes(d)),W=(m,L)=>L.length?`<div style="color:var(--warn);font-size:14px;margin-top:6px">${m}: ${L.slice(0,5).map(th).join(', ')}${L.length>5?' …':''}</div>`:'';warn=W(`ลาพักร้อนครบ ${VMAX} คนแล้ว (บันทึกเพิ่มไม่ได้)`,f4)+W(OWNER?`ลาพักร้อนครบ ${VCAP} คนแล้ว · เจ้าของเพิ่มเป็นคนที่ ${VMAX} ได้`:`ลาพักร้อนครบ ${VCAP} คนแล้ว (เฉพาะเจ้าของเพิ่มคนที่ ${VMAX} ได้)`,f3)}
- if(dupOf({emp:em.id,type:t,start:s,end:e}))warn+=`<div style="color:var(--warn);font-size:14px;margin-top:6px">มีรายการนี้อยู่แล้ว (บันทึกซ้ำไม่ได้)</div>`;
+ const dp=dupOf({emp:em.id,type:t,start:s,end:e,half:fe.half.checked});if(dp)warn+=`<div style="color:var(--warn);font-size:14px;margin-top:6px">มี${tname(dp)} ${rng(dp.start,dp.end)} (${unit(dp)}) อยู่แล้ว บันทึกทับไม่ได้</div>`;
  $('#f-sum').innerHTML=`${chip(t)} <span class="mute">·</span> ${esc(nm(em))} <span class="mute">·</span> ${rng(s,e)} <span class="mute">·</span> ${unit({type:t,start:s,end:e,half:fe.half.checked})}`+warn}
 $('#f').addEventListener('input',e=>{if(e.target===fe.s&&(!fe.e.value||fe.e.value<fe.s.value))fe.e.value=fe.s.value;$('#f-err').textContent='';fSum()});
 $('#f').addEventListener('submit',e=>{e.preventDefault();
  const t=ftype(),s=fe.s.value,en=fe.e.value||s,em=EMP(fe.emp.value);
- const err=!em?'กรุณาเลือกพนักงาน':!t?'กรุณาเลือกประเภทการลาหรือใบเตือน':!s?'กรุณาใส่วันที่':en<s?'วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม':'';
+ const err=!em?'กรุณาเลือกพนักงาน':!t?'กรุณาเลือกประเภทการลาหรือใบเตือน':!s?'กรุณาใส่วันที่':badYear(s)||badYear(en)?'ปีไม่ถูกต้อง กรุณาตรวจสอบวันที่':en<s?'วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม':'';
  if(err){$('#f-err').textContent=err;return}
  const r={id:uid(),emp:em.id,type:t,start:s,end:en,half:fe.half.checked&&s===en&&TY[t].g==='l',note:fe.note.value.trim(),ts:Date.now()};
  if(t==='l1'){const f=vacFull(r,em.id,OWNER?VMAX:VCAP);if(f.length){const m=OWNER?`ลาพักร้อนวันที่ ${f.slice(0,5).map(th).join(', ')} ครบ ${VMAX} คนแล้ว บันทึกเพิ่มไม่ได้`:`ลาพักร้อนวันที่ ${f.slice(0,5).map(th).join(', ')} ครบ ${VCAP} คนแล้ว เฉพาะเจ้าของเท่านั้นที่เพิ่มคนที่ ${VMAX} ได้`;$('#f-err').textContent=m;toast(OWNER?`ลาพักร้อนครบ ${VMAX} คนแล้ว`:`ลาพักร้อนครบ ${VCAP} คนแล้ว`);return}}
- const dp=dupOf(r);if(dp){const m=`บันทึกรายการซ้ำ · ${nm(em)} มี${TY[t].g==='w'?'ใบเตือน':''}${TY[t].n} วันที่ ${rng(dp.start,dp.end)} อยู่แล้ว ไม่ได้บันทึก`;$('#f-err').textContent=m;toast('บันทึกรายการซ้ำ ไม่ได้บันทึก');return}
+ const dp=dupOf(r);if(dp){const m=`${nm(em)} มี${tname(dp)} วันที่ ${rng(dp.start,dp.end)} (${unit(dp)}) อยู่แล้ว ไม่ได้บันทึก`;$('#f-err').textContent=m;toast('มีรายการในช่วงวันนี้อยู่แล้ว ไม่ได้บันทึก');return}
  fe.note.value='';fe.half.checked=false;
- run(()=>D.recs.push(r),()=>recAdd(r),()=>{D.recs=D.recs.filter(x=>x!==r)},`บันทึก${TY[t].g==='w'?'ใบเตือน':''}${TY[t].n} · ${nm(em)}`)});
+ run(()=>D.recs.push(r),()=>recAdd(r),()=>{D.recs=D.recs.filter(x=>x!==r);if(fe.emp.value===r.emp&&!fe.note.value){fe.note.value=r.note;if(r.half&&fe.s.value===r.start&&fe.e.value===r.end)fe.half.checked=true}},`บันทึก${TY[t].g==='w'?'ใบเตือน':''}${TY[t].n} · ${nm(em)}`)});
 function rEntry(){const v=fe.emp.value;
  for(const x of document.querySelectorAll('.wgrp'))x.hidden=!SHOWW();
  if(!SHOWW()){const c=$('#f input[name=type]:checked');if(c&&TY[c.value].g==='w')c.checked=false}
@@ -747,7 +770,7 @@ $('#st-f').addEventListener('submit',e=>{e.preventDefault();
  const err=!code?'กรุณาใส่รหัสพนักงาน':!f?'กรุณาใส่ชื่อ':D.emps.some(x=>x.code.toUpperCase()===code&&x.id!==editing)?'รหัสนี้มีอยู่แล้ว':'';
  if(err){$('#st-err').textContent=err;return}
  if(editing){const x=EMP(editing),old={code:x.code,first:x.first,last:x.last};stReset();
-  run(()=>Object.assign(x,{code,first:f,last:l}),()=>api('employees?id=eq.'+encodeURIComponent(x.id),{method:'PATCH',body:{code,first_name:f,last_name:l},prefer:'return=minimal'}),()=>Object.assign(x,old),'แก้ไขข้อมูลพนักงานแล้ว')}
+  run(()=>Object.assign(x,{code,first:f,last:l}),()=>api('employees?id=eq.'+encodeURIComponent(x.id),{method:'PATCH',body:{code,first_name:f,last_name:l},prefer:'return=minimal'}).then(()=>{U=null}),()=>Object.assign(x,old),'แก้ไขข้อมูลพนักงานแล้ว')}
  else{const x={id:'e'+uid(),code,first:f,last:l,sort:Math.max(0,...D.emps.map(y=>y.sort||0))+1};stReset();sc.focus();
   run(()=>D.emps.push(x),()=>api('employees',{method:'POST',body:empRow(x),prefer:'return=minimal'}),()=>{D.emps=D.emps.filter(y=>y!==x)},`เพิ่ม ${f} แล้ว`)}});
 const PAL=[['#c9a66b','#8a6a3a'],['#00b0f0','#0a6fa8'],['#92d050','#4f8f2a'],['#e8711b','#b2401b'],['#8b7cf6','#5b4bc4'],['#ec5f8f','#b23a68']];
@@ -806,7 +829,9 @@ const holOf=s=>HOL[s]?HOL[s][LANG==='my'?1:0]:'';
 /* duplicate + vacation-cap helpers */
 const VCAP=3,VMAX=4; /* ลาพักร้อน: ปกติ 3 คน/วัน · เจ้าของเท่านั้นเพิ่มเป็น 4 ได้ */
 const vacFull=(s,emp,cap)=>{const out=[];for(let n=dn(s.start);n<=dn(s.end);n++){const d=new Date(n*864e5).toISOString().slice(0,10),ids=vacOn(d);ids.delete(emp);if(ids.size>=cap)out.push(d)}return out};
-const dupOf=r=>D.recs.find(x=>x!==r&&x.emp===r.emp&&x.type===r.type&&x.start<=r.end&&r.start<=x.end);
+/* รายการที่ชนกัน: ใบเตือน = ประเภทเดียวกันทับวันกัน · วันลา = ทับวันกันทุกประเภท ยกเว้นครึ่งวัน + ครึ่งวัน (รวมไม่เกิน 1 วัน) */
+const dupOf=r=>{const w=TY[r.type].g==='w',L=D.recs.filter(x=>x!==r&&x.emp===r.emp&&x.start<=r.end&&r.start<=x.end&&(w?x.type===r.type:TY[x.type].g==='l'));
+ return L.find(x=>w||!(r.half&&x.half))||(L.length>1?L[0]:undefined)};
 const vacOn=s=>{const n=dn(s),src=D.recs.concat(D.shared||[]),ids=new Set();for(const r of src)if(r.type==='l1'&&dn(r.start)<=n&&dn(r.end)>=n)ids.add(r.emp);return ids};
 const fullTxt=(n=VCAP)=>{n=Math.max(VCAP,n);return LANG==='my'?`အပန်းဖြေခွင့် ${n} ဦး ပြည့်ပြီ`:`ลาพักร้อนครบ ${n} คนแล้ว`};
 
@@ -815,7 +840,7 @@ const ym=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
 const CM=()=>/^\d{4}-\d{2}$/.test(UI.cm||'')?UI.cm:ym(now);
 const shiftM=(s,n)=>{const[y,m]=s.split('-').map(Number);return ym(new Date(y,m-1+n,1))};
 const longDay=s=>{const d=new Date(dn(s)*864e5);return LANG==='my'?d.getUTCDate()+' '+tr('mon')[d.getUTCMonth()]+' '+d.getUTCFullYear():d.getUTCDate()+' '+tr('mon')[d.getUTCMonth()]+' '+(d.getUTCFullYear()+543)};
-function onDay(s){if(FAM())return [];const n=dn(s),src=ROLE()==='user'&&s>=TODAY?D.recs.concat(D.shared||[]):D.recs,seen=new Set();return src.filter(r=>{if(!(vis(r)&&dn(r.start)<=n&&dn(r.end)>=n&&EMP(r.emp)))return false;const k=r.emp+'|'+r.type;if(seen.has(k))return false;seen.add(k);return true})}
+function onDay(s){if(FAM())return [];const n=dn(s),src=ROLE()==='user'&&s>=TODAY?D.recs.concat(D.shared||[]):D.recs,seen=new Set();return src.filter(r=>{if(!(vis(r)&&dn(r.start)<=n&&dn(r.end)>=n&&EMP(r.emp)))return false;const k=r.emp+'|'+r.type+(r.half?'|'+r.id:'');if(seen.has(k))return false;seen.add(k);return true})}
 const MINE=id=>ROLE()!=='user'||D.emps.some(e=>e.id===id);
 function rCal(){const m=CM(),[y,mo]=m.split('-').map(Number);
  $('#c-sub').textContent=tr(FAM()?'calsubfam':ROLE()==='user'?'calsubme':'calsub');
@@ -826,20 +851,20 @@ function rCal(){const m=CM(),[y,mo]=m.split('-').map(Number);
  for(let i=0;i<42;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),s=iso(d),inM=d.getMonth()===mo-1;
   if(i>=35&&!inM&&d.getDay()===0)break;
   const R=inM?onDay(s):[],by={};for(const r of R){(by[r.type]=by[r.type]||new Set()).add(r.emp)}
-  const ks=T.map(t=>t.k).filter(k=>by[k]);if(inM)for(const k of ks)tot[k]=(tot[k]||0)+[...by[k]].filter(MINE).length;
+  const ks=T.map(t=>t.k).filter(k=>by[k]);if(inM)for(const k of ks)tot[k]=(tot[k]||0)+R.filter(r=>r.type===k&&MINE(r.emp)).reduce((a,r)=>a+(r.half?.5:1),0);
   const sh=inM?shiftOf(s):'',hn=inM?holOf(s):'',of=inM&&FAM()&&offOf(s),vn=inM&&by.l1?by.l1.size:0,full=vn>=VCAP;
-  cells+=`<button type="button" class="cd${inM?'':' out'}${d.getDay()===0?' sun':''}${s===TODAY?' today':''}${ks.length?' has':''}${hn?' hol':''}${UI.cd===s?' sel':''}${full?' full':''}" data-d="${s}" style="--c0:${ks.length?TY[ks[0]].c:'transparent'}" aria-label="${longDay(s)}${sh?' · '+tr('sh'+sh):''}${of?' · '+tr('offday'):''}${hn?' · '+hn:''}${R.length?' · '+R.length+' '+tr('ppl'):''}${full?' · '+fullTxt(vn):''}"><span class="dh"><span class="dn">${d.getDate()}</span>${sh?`<span class="sh sh${sh}">${sh}</span>`:''}${of?`<span class="wo">${tr('off')}</span>`:''}${full?`<span class="fb">${LANG==='my'?'ပြည့်':'เต็ม'}${vn>VCAP?' '+vn:''}</span>`:''}</span>${hn?`<span class="hn">${esc(hn)}</span>`:''}${ks.length?`<span class="dots">${ks.map(k=>`<span class="dt" style="--c:${TY[k].c}"><i></i>${by[k].size}</span>`).join('')}</span>`:''}</button>`}
+  cells+=`<button type="button" class="cd${inM?'':' out'}${d.getDay()===0?' sun':''}${s===TODAY?' today':''}${ks.length?' has':''}${hn?' hol':''}${UI.cd===s?' sel':''}${full?' full':''}" data-d="${s}" style="--c0:${ks.length?TY[ks[0]].c:'transparent'}" aria-label="${longDay(s)}${sh?' · '+tr('sh'+sh):''}${of?' · '+tr('offday'):''}${hn?' · '+hn:''}${R.length?' · '+new Set(R.map(r=>r.emp)).size+' '+tr('ppl'):''}${full?' · '+fullTxt(vn):''}"><span class="dh"><span class="dn">${d.getDate()}</span>${sh?`<span class="sh sh${sh}">${sh}</span>`:''}${of?`<span class="wo">${tr('off')}</span>`:''}${full?`<span class="fb">${LANG==='my'?'ပြည့်':'เต็ม'}${vn>VCAP?' '+vn:''}</span>`:''}</span>${hn?`<span class="hn">${esc(hn)}</span>`:''}${ks.length?`<span class="dots">${ks.map(k=>`<span class="dt" style="--c:${TY[k].c}"><i></i>${by[k].size}</span>`).join('')}</span>`:''}</button>`}
  $('#c-grid').innerHTML=cells;
  const tk=T.map(t=>t.k).filter(k=>vis({type:k}));
  const hasSh=[...Array(31)].some((_,i)=>shiftOf(m+'-'+pad(i+1))),hasH=Object.keys(HOL).some(k=>k.startsWith(m)),fam=FAM();
- $('#c-leg').innerHTML=(hasSh||hasH?`<span class="lgk">${hasSh?`<span><span class="sh shD">D</span>${tr('shD')}</span><span><span class="sh shN">N</span>${tr('shN')}</span>${fam?`<span><span class="wo">${tr('off')}</span>${tr('offday')}</span>`:''}`:''}${hasH?`<span><i class="hdot"></i>${tr('hol')}</span>`:''}</span>`:'')+(fam?'':`<span class="mute">${tr(ROLE()==='user'?'monthme':'monthtot')}</span>`+tk.map(k=>`<span class="tp" style="--c:${TY[k].c}"><i></i>${TY[k].g==='w'?tr('wpre'):''}${tn(k)}<b>${tot[k]||0}</b></span>`).join(''));
+ $('#c-leg').innerHTML=(hasSh||hasH?`<span class="lgk">${hasSh?`<span><span class="sh shD">D</span>${tr('shD')}</span><span><span class="sh shN">N</span>${tr('shN')}</span>${fam?`<span><span class="wo">${tr('off')}</span>${tr('offday')}</span>`:''}`:''}${hasH?`<span><i class="hdot"></i>${tr('hol')}</span>`:''}</span>`:'')+(fam?'':`<span class="mute">${tr(ROLE()==='user'?'monthme':'monthtot')}</span>`+tk.map(k=>`<span class="tp" style="--c:${TY[k].c}"><i></i>${TY[k].g==='w'?tr('wpre'):''}${tn(k)}<b>${num(tot[k]||0)}</b></span>`).join(''));
  rCalDet()}
 function rCalDet(){const s=UI.cd,box=$('#c-det');if(!s||s.slice(0,7)!==CM()){box.hidden=true;return}
  const R=onDay(s).sort((a,b)=>T.findIndex(t=>t.k===a.type)-T.findIndex(t=>t.k===b.type));
  box.hidden=false;
- const sh=shiftOf(s),hn=holOf(s);
+ const sh=shiftOf(s),hn=holOf(s),vn=new Set(R.filter(r=>r.type==='l1').map(r=>r.emp)).size;
  if(FAM()){box.innerHTML=`<h3>${longDay(s)}</h3><p style="margin:2px 0 0">${hn?`<span class="hbadge">${esc(hn)}</span> `:''}${sh?`<span class="sh sh${sh}">${sh}</span> ${tr('sh'+sh)}`:offOf(s)?`<span class="hbadge">${tr('offday')}</span>`:hn?'':`<span class="mute">${tr('noshift')}</span>`}</p>`;return}
- box.innerHTML=`<h3>${longDay(s)}${sh?` <span class="sh sh${sh}" style="vertical-align:3px">${sh}</span>`:''}</h3>${hn||sh?`<p style="margin:2px 0 4px;font-size:14px">${hn?`<span class="hbadge">${esc(hn)}</span> `:''}${sh?`<span class="mute">${tr('shift')} ${sh} · ${tr('sh'+sh)}</span>`:''}</p>`:''}${R.filter(r=>r.type==='l1').length>=VCAP?`<p class="fullb">${fullTxt(R.filter(r=>r.type==='l1').length)}</p>`:''}<p class="mute" style="margin:0 0 8px;font-size:14px">${R.length?new Set(R.map(r=>r.emp)).size+' '+tr('ppl'):tr('noleave')}</p>`+R.map((r,i)=>{const e=EMP(r.emp),p=PAL[Math.max(0,D.emps.concat(D.oth||[]).indexOf(e))%PAL.length];return `<div class="crow"><div class="av sm" style="--a:${p[0]};--b:${p[1]}">${esc(ini(e))}</div><div><div class="nm">${esc(nm(e))}</div><small>${esc(e.code)}${r.start!==r.end?' · '+rng(r.start,r.end):''}${r.note?' · '+esc(r.note):''}</small></div><div style="text-align:end">${chip(r.type)}<small>${unit(r)}</small></div></div>`}).join('')}
+ box.innerHTML=`<h3>${longDay(s)}${sh?` <span class="sh sh${sh}" style="vertical-align:3px">${sh}</span>`:''}</h3>${hn||sh?`<p style="margin:2px 0 4px;font-size:14px">${hn?`<span class="hbadge">${esc(hn)}</span> `:''}${sh?`<span class="mute">${tr('shift')} ${sh} · ${tr('sh'+sh)}</span>`:''}</p>`:''}${vn>=VCAP?`<p class="fullb">${fullTxt(vn)}</p>`:''}<p class="mute" style="margin:0 0 8px;font-size:14px">${R.length?new Set(R.map(r=>r.emp)).size+' '+tr('ppl'):tr('noleave')}</p>`+R.map((r,i)=>{const e=EMP(r.emp),p=PAL[Math.max(0,D.emps.concat(D.oth||[]).indexOf(e))%PAL.length];return `<div class="crow"><div class="av sm" style="--a:${p[0]};--b:${p[1]}">${esc(ini(e))}</div><div><div class="nm">${esc(nm(e))}</div><small>${esc(e.code)}${r.start!==r.end?' · '+rng(r.start,r.end):''}${r.note?' · '+esc(r.note):''}</small></div><div style="text-align:end">${chip(r.type)}<small>${unit(r)}</small></div></div>`}).join('')}
 $('#c-grid').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;UI.cd=UI.cd===b.dataset.d?null:b.dataset.d;keepUI();rCal();if(UI.cd&&matchMedia('(max-width:860px)').matches)$('#c-det').scrollIntoView({behavior:'smooth',block:'nearest'})});
 $('#c-prev').onclick=()=>{UI.cm=shiftM(CM(),-1);keepUI();rCal()};
 $('#c-next').onclick=()=>{UI.cm=shiftM(CM(),1);keepUI();rCal()};
@@ -875,7 +900,7 @@ $('#u-rnd').onclick=()=>{uu.p.value=rnd5();$('#u-err').textContent=''};
 $('#u-all').onclick=()=>{uShow=!uShow;if(!uShow)uOpen.clear();rUsers()};uu.r.addEventListener('change',uHint);
 const ago=t=>{if(!t)return 'ยังไม่เคยเข้าใช้';const d=new Date(t);return 'เข้าล่าสุด '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})+' '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})};
 function uReset(){uEdit=null;uu.u.value=uu.n.value=uu.p.value='';uu.a.checked=true;uu.r.value='user';$('#u-title').textContent='สร้างผู้ใช้ใหม่';$('#u-go').textContent='สร้างผู้ใช้';$('#u-cancel').hidden=true;$('#u-err').textContent='';uu.p.placeholder='อย่างน้อย 4 ตัวอักษร';uHint()}
-async function uLoad(){try{U=await rpc('admin_list_users');rUsers()}catch(e){U=[];$('#u-list').innerHTML=`<div class="empty"><b style="color:var(--warn)">โหลดรายชื่อผู้ใช้ไม่ได้</b><br><span style="font-size:14px">${esc(/function|PGRST20/i.test(e.message)?'ยังไม่ได้ติดตั้งระบบผู้ใช้ในฐานข้อมูล กรุณารันไฟล์ users.sql':e.message)}</span></div>`}}
+async function uLoad(){const sid=SID;try{const L=await rpc('admin_list_users');if(sid!==SID)return;U=L;rUsers()}catch(e){if(sid!==SID)return;U=[];$('#u-list').innerHTML=`<div class="empty"><b style="color:var(--warn)">โหลดรายชื่อผู้ใช้ไม่ได้</b><br><span style="font-size:14px">${esc(/function|PGRST20/i.test(e.message)?'ยังไม่ได้ติดตั้งระบบผู้ใช้ในฐานข้อมูล กรุณารันไฟล์ users.sql':e.message)}</span></div>`}}
 function rUsers(){$('#u-dl').innerHTML=D.emps.map(e=>`<option value="${esc(e.code)}">${esc(nm(e))}</option>`).join('');uHint();if(!U){$('#u-list').innerHTML=LOADING;uLoad();return}
  $('#u-all').textContent=uShow?'ซ่อนรหัส':'แสดงรหัสทั้งหมด';$('#u-all').setAttribute('aria-pressed',uShow);
  $('#u-count').textContent=`ทั้งหมด ${U.length} บัญชี · Admin ${U.filter(x=>x.role==='admin').length} · User ${U.filter(x=>x.role==='user').length} · ครอบครัว ${U.filter(x=>x.role==='family').length}`;
